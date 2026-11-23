@@ -1,0 +1,4114 @@
+{
+  "project_root": "/Users/leo/Desktop/UMIS",
+  "selection_required": true,
+  "model_selection_required": true,
+  "confirmation_required": true,
+  "user_confirmed": true,
+  "target_pages": 60,
+  "lines_per_page": 55,
+  "target_lines": 3300,
+  "estimated_selected_lines": 5778,
+  "estimated_selected_pages": 106,
+  "estimated_all_candidate_lines": 96296,
+  "estimated_all_candidate_pages": 1751,
+  "supplement_rule": "模型优先选择能体现软件核心功能和真实运行逻辑的源码；不足60页时再从其他相关源码中补充；候选源码仍不足时才生成全部代码材料。",
+  "confirmation_stage": "code-selection",
+  "next_action": "请由模型填写 草稿/代码文件选择.json 的抽取选择和选择理由，再让用户确认；确认后运行 confirm_stage.py --stage code-selection。",
+  "instructions": "The script only inventories source files. The model must choose selected/model_reason before user confirmation. Selected files are extracted in full with blank-only lines removed and long lines wrapped to deterministic physical lines.",
+  "files": [
+    {
+      "path": "src/App.tsx",
+      "selected": false,
+      "line_count": 341,
+      "material_line_count": 324,
+      "priority": 0,
+      "selection_tier": "frontend",
+      "evidence": "入口文件证据",
+      "model_reason": "煤矿运行使用的共用文件，同时含其他场景分支；为保持本次节选聚焦矿山功能而不选，不改写或剪裁原文件。"
+    },
+    {
+      "path": "src/main.tsx",
+      "selected": true,
+      "line_count": 10,
+      "material_line_count": 9,
+      "priority": 0,
+      "selection_tier": "frontend",
+      "evidence": "入口文件证据",
+      "model_reason": "软件启动入口，保留页面装载的原始连接关系。"
+    },
+    {
+      "path": "src/api/aiApi.test.ts",
+      "selected": false,
+      "line_count": 307,
+      "material_line_count": 301,
+      "priority": 30,
+      "selection_tier": "frontend",
+      "evidence": "数据交互文件证据",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "src/api/aiApi.ts",
+      "selected": false,
+      "line_count": 596,
+      "material_line_count": 570,
+      "priority": 30,
+      "selection_tier": "frontend",
+      "evidence": "数据交互文件证据",
+      "model_reason": "煤矿运行使用的共用文件，同时含其他场景分支；为保持本次节选聚焦矿山功能而不选，不改写或剪裁原文件。"
+    },
+    {
+      "path": "src/api/alertApi.scenario.test.ts",
+      "selected": false,
+      "line_count": 19,
+      "material_line_count": 15,
+      "priority": 30,
+      "selection_tier": "frontend",
+      "evidence": "数据交互文件证据",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "src/api/alertApi.ts",
+      "selected": true,
+      "line_count": 56,
+      "material_line_count": 54,
+      "priority": 30,
+      "selection_tier": "frontend",
+      "evidence": "数据交互文件证据",
+      "model_reason": "煤矿场景告警查询与模拟数据读取。"
+    },
+    {
+      "path": "src/api/config.ts",
+      "selected": true,
+      "line_count": 35,
+      "material_line_count": 31,
+      "priority": 30,
+      "selection_tier": "frontend",
+      "evidence": "数据交互文件证据",
+      "model_reason": "MOCK/LIVE模式与外部服务地址配置，体现默认模拟运行边界。"
+    },
+    {
+      "path": "src/api/fractureApi.ts",
+      "selected": false,
+      "line_count": 56,
+      "material_line_count": 55,
+      "priority": 30,
+      "selection_tier": "frontend",
+      "evidence": "数据交互文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/api/httpClient.ts",
+      "selected": true,
+      "line_count": 98,
+      "material_line_count": 84,
+      "priority": 30,
+      "selection_tier": "frontend",
+      "evidence": "数据交互文件证据",
+      "model_reason": "煤矿数据请求所用的超时、响应与错误处理。"
+    },
+    {
+      "path": "src/api/index.ts",
+      "selected": false,
+      "line_count": 14,
+      "material_line_count": 13,
+      "priority": 30,
+      "selection_tier": "frontend",
+      "evidence": "数据交互文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/api/llmTools.ts",
+      "selected": false,
+      "line_count": 446,
+      "material_line_count": 433,
+      "priority": 30,
+      "selection_tier": "frontend",
+      "evidence": "数据交互文件证据",
+      "model_reason": "煤矿运行使用的共用文件，同时含其他场景分支；为保持本次节选聚焦矿山功能而不选，不改写或剪裁原文件。"
+    },
+    {
+      "path": "src/api/mineClient.ts",
+      "selected": true,
+      "line_count": 100,
+      "material_line_count": 95,
+      "priority": 30,
+      "selection_tier": "frontend",
+      "evidence": "数据交互文件证据",
+      "model_reason": "矿山监控图片与独立Mine推理服务的请求适配，不含外部识别模型。"
+    },
+    {
+      "path": "src/api/monitorApi.ts",
+      "selected": true,
+      "line_count": 183,
+      "material_line_count": 178,
+      "priority": 30,
+      "selection_tier": "frontend",
+      "evidence": "数据交互文件证据",
+      "model_reason": "矿山监控器列表、类别汇总、模拟识别及服务请求。"
+    },
+    {
+      "path": "src/api/normalizers.test.ts",
+      "selected": false,
+      "line_count": 216,
+      "material_line_count": 202,
+      "priority": 30,
+      "selection_tier": "frontend",
+      "evidence": "数据交互文件证据",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "src/api/normalizers.ts",
+      "selected": false,
+      "line_count": 458,
+      "material_line_count": 473,
+      "priority": 30,
+      "selection_tier": "frontend",
+      "evidence": "数据交互文件证据",
+      "model_reason": "煤矿运行使用的共用文件，同时含其他场景分支；为保持本次节选聚焦矿山功能而不选，不改写或剪裁原文件。"
+    },
+    {
+      "path": "src/api/poiApi.ts",
+      "selected": false,
+      "line_count": 27,
+      "material_line_count": 25,
+      "priority": 30,
+      "selection_tier": "frontend",
+      "evidence": "数据交互文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/api/robotApi.ts",
+      "selected": false,
+      "line_count": 101,
+      "material_line_count": 96,
+      "priority": 30,
+      "selection_tier": "frontend",
+      "evidence": "数据交互文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/api/sceneApi.ts",
+      "selected": false,
+      "line_count": 105,
+      "material_line_count": 99,
+      "priority": 30,
+      "selection_tier": "frontend",
+      "evidence": "数据交互文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/store/useSceneStore.dataSource.test.ts",
+      "selected": false,
+      "line_count": 56,
+      "material_line_count": 45,
+      "priority": 40,
+      "selection_tier": "frontend",
+      "evidence": "状态或数据文件证据",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "src/store/useSceneStore.findings.test.ts",
+      "selected": false,
+      "line_count": 35,
+      "material_line_count": 32,
+      "priority": 40,
+      "selection_tier": "frontend",
+      "evidence": "状态或数据文件证据",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "src/store/useSceneStore.locale.test.ts",
+      "selected": false,
+      "line_count": 13,
+      "material_line_count": 11,
+      "priority": 40,
+      "selection_tier": "frontend",
+      "evidence": "状态或数据文件证据",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "src/store/useSceneStore.selection.test.ts",
+      "selected": false,
+      "line_count": 211,
+      "material_line_count": 189,
+      "priority": 40,
+      "selection_tier": "frontend",
+      "evidence": "状态或数据文件证据",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "src/store/useSceneStore.ts",
+      "selected": false,
+      "line_count": 621,
+      "material_line_count": 592,
+      "priority": 40,
+      "selection_tier": "frontend",
+      "evidence": "状态或数据文件证据",
+      "model_reason": "煤矿运行使用的共用文件，同时含其他场景分支；为保持本次节选聚焦矿山功能而不选，不改写或剪裁原文件。"
+    },
+    {
+      "path": "src/components/chat/ChatInput.tsx",
+      "selected": false,
+      "line_count": 46,
+      "material_line_count": 44,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/components/chat/ChatMessage.tsx",
+      "selected": false,
+      "line_count": 43,
+      "material_line_count": 50,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/components/chat/ChatPanel.tsx",
+      "selected": false,
+      "line_count": 376,
+      "material_line_count": 361,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "煤矿运行使用的共用文件，同时含其他场景分支；为保持本次节选聚焦矿山功能而不选，不改写或剪裁原文件。"
+    },
+    {
+      "path": "src/components/chat/QuickCommands.tsx",
+      "selected": false,
+      "line_count": 35,
+      "material_line_count": 36,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/components/control-panel/AIActionAuditPanel.tsx",
+      "selected": true,
+      "line_count": 68,
+      "material_line_count": 69,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "煤矿助手动作的结果显示与部分撤销逻辑。"
+    },
+    {
+      "path": "src/components/control-panel/AlertFeed.tsx",
+      "selected": true,
+      "line_count": 244,
+      "material_line_count": 247,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "矿山告警等级筛选、确认与空间定位交互。"
+    },
+    {
+      "path": "src/components/control-panel/ConfidenceSlider.tsx",
+      "selected": true,
+      "line_count": 51,
+      "material_line_count": 51,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "场景置信度显示参数及估算过滤数量的原始逻辑。"
+    },
+    {
+      "path": "src/components/control-panel/ControlPanel.tsx",
+      "selected": true,
+      "line_count": 72,
+      "material_line_count": 72,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "矿山主控舱面板的实际组合关系。"
+    },
+    {
+      "path": "src/components/control-panel/FractureDetailPanel.tsx",
+      "selected": false,
+      "line_count": 903,
+      "material_line_count": 1056,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "煤矿运行使用的共用文件，同时含其他场景分支；为保持本次节选聚焦矿山功能而不选，不改写或剪裁原文件。"
+    },
+    {
+      "path": "src/components/control-panel/GasThresholdSlider.tsx",
+      "selected": true,
+      "line_count": 61,
+      "material_line_count": 61,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "瓦斯红线滑块和色标显示，保持源码原有参数。"
+    },
+    {
+      "path": "src/components/control-panel/LayerToggle.tsx",
+      "selected": false,
+      "line_count": 122,
+      "material_line_count": 124,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "煤矿运行使用的共用文件，同时含其他场景分支；为保持本次节选聚焦矿山功能而不选，不改写或剪裁原文件。"
+    },
+    {
+      "path": "src/components/control-panel/MissionSnapshotPanel.tsx",
+      "selected": false,
+      "line_count": 138,
+      "material_line_count": 151,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "煤矿运行使用的共用文件，同时含其他场景分支；为保持本次节选聚焦矿山功能而不选，不改写或剪裁原文件。"
+    },
+    {
+      "path": "src/components/control-panel/MonitorDetailPanel.tsx",
+      "selected": true,
+      "line_count": 181,
+      "material_line_count": 202,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "煤矿监控图片、类别计数、刷新、耗时及错误反馈。"
+    },
+    {
+      "path": "src/components/control-panel/MonitorFleet.tsx",
+      "selected": true,
+      "line_count": 124,
+      "material_line_count": 147,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "监控器编号和状态筛选、设备列表及状态统计。"
+    },
+    {
+      "path": "src/components/control-panel/RobotFleet.tsx",
+      "selected": false,
+      "line_count": 272,
+      "material_line_count": 282,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "煤矿运行使用的共用文件，同时含其他场景分支；为保持本次节选聚焦矿山功能而不选，不改写或剪裁原文件。"
+    },
+    {
+      "path": "src/components/control-panel/RoleDashboard.tsx",
+      "selected": true,
+      "line_count": 134,
+      "material_line_count": 146,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "巡检任务的管理、安全、工程及时间线视图。"
+    },
+    {
+      "path": "src/components/control-panel/SensorTrends.tsx",
+      "selected": true,
+      "line_count": 237,
+      "material_line_count": 250,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "煤矿气体与温度的全局、区域及时间范围查看。"
+    },
+    {
+      "path": "src/components/control-panel/SystemStatus.tsx",
+      "selected": false,
+      "line_count": 76,
+      "material_line_count": 83,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/components/control-panel/ToolActions.tsx",
+      "selected": false,
+      "line_count": 113,
+      "material_line_count": 111,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/components/findings/CoverageSummaryCard.tsx",
+      "selected": true,
+      "line_count": 68,
+      "material_line_count": 71,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "已测和未探明覆盖统计及可信边界图例。"
+    },
+    {
+      "path": "src/components/findings/EvidenceCard.tsx",
+      "selected": true,
+      "line_count": 50,
+      "material_line_count": 53,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "风险等级、置信度和证据值展示。"
+    },
+    {
+      "path": "src/components/findings/FindingList.tsx",
+      "selected": true,
+      "line_count": 22,
+      "material_line_count": 20,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "风险发现卡片组织与当前显示范围。"
+    },
+    {
+      "path": "src/components/findings/TruthBoundaryBadge.tsx",
+      "selected": true,
+      "line_count": 19,
+      "material_line_count": 18,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "实测、插值、AI推断、未探明等标签显示。"
+    },
+    {
+      "path": "src/components/findings/TruthBoundaryLegend.tsx",
+      "selected": true,
+      "line_count": 41,
+      "material_line_count": 46,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "矿山风险证据的数据可信边界说明。"
+    },
+    {
+      "path": "src/components/layout/ComplianceBar.tsx",
+      "selected": false,
+      "line_count": 25,
+      "material_line_count": 30,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/components/layout/ExportHub.tsx",
+      "selected": true,
+      "line_count": 620,
+      "material_line_count": 662,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "煤矿成果预检、格式选择、导出进度及记录；不含各行业专用场景实现。"
+    },
+    {
+      "path": "src/components/layout/MainLayout.tsx",
+      "selected": false,
+      "line_count": 122,
+      "material_line_count": 123,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "煤矿运行使用的共用文件，同时含其他场景分支；为保持本次节选聚焦矿山功能而不选，不改写或剪裁原文件。"
+    },
+    {
+      "path": "src/components/layout/MeasurementToolbar.tsx",
+      "selected": true,
+      "line_count": 126,
+      "material_line_count": 125,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "F1至F4工具入口、操作提示及标注清除。"
+    },
+    {
+      "path": "src/components/layout/ScenarioSelector.tsx",
+      "selected": false,
+      "line_count": 240,
+      "material_line_count": 262,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "煤矿运行使用的共用文件，同时含其他场景分支；为保持本次节选聚焦矿山功能而不选，不改写或剪裁原文件。"
+    },
+    {
+      "path": "src/components/layout/SceneSwitchProgress.tsx",
+      "selected": false,
+      "line_count": 44,
+      "material_line_count": 41,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/components/layout/SettingsDialog.tsx",
+      "selected": false,
+      "line_count": 208,
+      "material_line_count": 222,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/components/layout/TopBar.tsx",
+      "selected": false,
+      "line_count": 117,
+      "material_line_count": 127,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/components/onboarding/OnboardingTour.tsx",
+      "selected": false,
+      "line_count": 186,
+      "material_line_count": 189,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/components/scene/AIMarkers3D.tsx",
+      "selected": false,
+      "line_count": 199,
+      "material_line_count": 189,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/components/scene/AnnotationOverlay.tsx",
+      "selected": true,
+      "line_count": 192,
+      "material_line_count": 207,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "场景内已保存标注的绘制与显示。"
+    },
+    {
+      "path": "src/components/scene/CameraInfo.tsx",
+      "selected": false,
+      "line_count": 48,
+      "material_line_count": 45,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/components/scene/DeckGlHeatmap.tsx",
+      "selected": false,
+      "line_count": 165,
+      "material_line_count": 149,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/components/scene/DistanceMeasureTool.tsx",
+      "selected": true,
+      "line_count": 256,
+      "material_line_count": 256,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "空间测距、高差、角度和方位展示。"
+    },
+    {
+      "path": "src/components/scene/FractureNetwork.tsx",
+      "selected": false,
+      "line_count": 1207,
+      "material_line_count": 1180,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "煤矿运行使用的共用文件，同时含其他场景分支；为保持本次节选聚焦矿山功能而不选，不改写或剪裁原文件。"
+    },
+    {
+      "path": "src/components/scene/HighlightRegion.tsx",
+      "selected": false,
+      "line_count": 56,
+      "material_line_count": 53,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/components/scene/MeasurementSnapIndicator.tsx",
+      "selected": true,
+      "line_count": 45,
+      "material_line_count": 44,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "量测拾取位置和吸附反馈。"
+    },
+    {
+      "path": "src/components/scene/MonitorMarkers.tsx",
+      "selected": true,
+      "line_count": 47,
+      "material_line_count": 49,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "矿山监控点的三维标记与详情定位。"
+    },
+    {
+      "path": "src/components/scene/PlaybackController.tsx",
+      "selected": true,
+      "line_count": 178,
+      "material_line_count": 180,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "矿山探测过程的模拟播放、进度和倍速控制。"
+    },
+    {
+      "path": "src/components/scene/POIMarkers.tsx",
+      "selected": false,
+      "line_count": 119,
+      "material_line_count": 114,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "煤矿运行使用的共用文件，同时含其他场景分支；为保持本次节选聚焦矿山功能而不选，不改写或剪裁原文件。"
+    },
+    {
+      "path": "src/components/scene/PotreeViewer.tsx",
+      "selected": false,
+      "line_count": 401,
+      "material_line_count": 354,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/components/scene/ProfileLineTool.tsx",
+      "selected": true,
+      "line_count": 572,
+      "material_line_count": 580,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "煤矿场景两点剖切、近线测点汇总与剖面结果。"
+    },
+    {
+      "path": "src/components/scene/ReactorContainment.tsx",
+      "selected": false,
+      "line_count": 114,
+      "material_line_count": 117,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "核设施专用结构，不属于本次矿山范围。"
+    },
+    {
+      "path": "src/components/scene/RefineryVessels.tsx",
+      "selected": false,
+      "line_count": 166,
+      "material_line_count": 164,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "炼化密闭空间专用结构，不属于本次矿山范围。"
+    },
+    {
+      "path": "src/components/scene/RobotDetailDialog.tsx",
+      "selected": false,
+      "line_count": 137,
+      "material_line_count": 145,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "煤矿运行使用的共用文件，同时含其他场景分支；为保持本次节选聚焦矿山功能而不选，不改写或剪裁原文件。"
+    },
+    {
+      "path": "src/components/scene/RobotMarkers.tsx",
+      "selected": false,
+      "line_count": 301,
+      "material_line_count": 285,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "煤矿运行使用的共用文件，同时含其他场景分支；为保持本次节选聚焦矿山功能而不选，不改写或剪裁原文件。"
+    },
+    {
+      "path": "src/components/scene/RockMass.tsx",
+      "selected": false,
+      "line_count": 248,
+      "material_line_count": 236,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "煤矿运行使用的共用文件，同时含其他场景分支；为保持本次节选聚焦矿山功能而不选，不改写或剪裁原文件。"
+    },
+    {
+      "path": "src/components/scene/ScenarioStructureLayer.tsx",
+      "selected": false,
+      "line_count": 547,
+      "material_line_count": 574,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "煤矿运行使用的共用文件，同时含其他场景分支；为保持本次节选聚焦矿山功能而不选，不改写或剪裁原文件。"
+    },
+    {
+      "path": "src/components/scene/Scene3DCanvas.tsx",
+      "selected": false,
+      "line_count": 1211,
+      "material_line_count": 1174,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "煤矿运行使用的共用文件，同时含其他场景分支；为保持本次节选聚焦矿山功能而不选，不改写或剪裁原文件。"
+    },
+    {
+      "path": "src/components/scene/SceneErrorBoundary.tsx",
+      "selected": false,
+      "line_count": 49,
+      "material_line_count": 45,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/components/scene/TextAnnotationTool.tsx",
+      "selected": true,
+      "line_count": 113,
+      "material_line_count": 111,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "三维位置选取、非空文字校验和标注保存。"
+    },
+    {
+      "path": "src/components/scene/useCanvasInteraction.ts",
+      "selected": true,
+      "line_count": 216,
+      "material_line_count": 201,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "量测工具共用的鼠标位置拾取与事件交互。"
+    },
+    {
+      "path": "src/components/scene/VolumeMeasure.tsx",
+      "selected": true,
+      "line_count": 397,
+      "material_line_count": 417,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "空间框选、几何体积及区域测点统计。"
+    },
+    {
+      "path": "src/components/scene/WatermarkOverlay.tsx",
+      "selected": false,
+      "line_count": 39,
+      "material_line_count": 36,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/components/ui/badge.tsx",
+      "selected": false,
+      "line_count": 28,
+      "material_line_count": 25,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/components/ui/button.tsx",
+      "selected": false,
+      "line_count": 41,
+      "material_line_count": 44,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/components/ui/card.tsx",
+      "selected": false,
+      "line_count": 36,
+      "material_line_count": 36,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/components/ui/dialog.tsx",
+      "selected": false,
+      "line_count": 86,
+      "material_line_count": 81,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/components/ui/progress.tsx",
+      "selected": false,
+      "line_count": 22,
+      "material_line_count": 21,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/components/ui/scroll-area.tsx",
+      "selected": false,
+      "line_count": 43,
+      "material_line_count": 42,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/components/ui/separator.tsx",
+      "selected": false,
+      "line_count": 23,
+      "material_line_count": 21,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/components/ui/Skeleton.tsx",
+      "selected": false,
+      "line_count": 47,
+      "material_line_count": 45,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/components/ui/slider.tsx",
+      "selected": false,
+      "line_count": 22,
+      "material_line_count": 25,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/components/ui/switch.tsx",
+      "selected": false,
+      "line_count": 28,
+      "material_line_count": 30,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/components/ui/tooltip.tsx",
+      "selected": false,
+      "line_count": 28,
+      "material_line_count": 26,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/hooks/useAlerts.ts",
+      "selected": false,
+      "line_count": 38,
+      "material_line_count": 35,
+      "priority": 60,
+      "selection_tier": "frontend",
+      "evidence": "通用能力文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/hooks/usePOIs.ts",
+      "selected": false,
+      "line_count": 52,
+      "material_line_count": 42,
+      "priority": 60,
+      "selection_tier": "frontend",
+      "evidence": "通用能力文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/hooks/useQuickCommands.ts",
+      "selected": false,
+      "line_count": 22,
+      "material_line_count": 17,
+      "priority": 60,
+      "selection_tier": "frontend",
+      "evidence": "通用能力文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/hooks/useRobots.ts",
+      "selected": false,
+      "line_count": 278,
+      "material_line_count": 260,
+      "priority": 60,
+      "selection_tier": "frontend",
+      "evidence": "通用能力文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/hooks/useSceneNodes.ts",
+      "selected": false,
+      "line_count": 55,
+      "material_line_count": 45,
+      "priority": 60,
+      "selection_tier": "frontend",
+      "evidence": "通用能力文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/hooks/useSceneStats.ts",
+      "selected": false,
+      "line_count": 35,
+      "material_line_count": 31,
+      "priority": 60,
+      "selection_tier": "frontend",
+      "evidence": "通用能力文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/hooks/useSensorTrend.ts",
+      "selected": false,
+      "line_count": 58,
+      "material_line_count": 54,
+      "priority": 60,
+      "selection_tier": "frontend",
+      "evidence": "通用能力文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/lib/alertLocale.test.ts",
+      "selected": false,
+      "line_count": 42,
+      "material_line_count": 39,
+      "priority": 60,
+      "selection_tier": "frontend",
+      "evidence": "通用能力文件证据",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "src/lib/alertLocale.ts",
+      "selected": false,
+      "line_count": 117,
+      "material_line_count": 114,
+      "priority": 60,
+      "selection_tier": "frontend",
+      "evidence": "通用能力文件证据",
+      "model_reason": "煤矿运行使用的共用文件，同时含其他场景分支；为保持本次节选聚焦矿山功能而不选，不改写或剪裁原文件。"
+    },
+    {
+      "path": "src/lib/exportCSV.ts",
+      "selected": false,
+      "line_count": 168,
+      "material_line_count": 165,
+      "priority": 60,
+      "selection_tier": "frontend",
+      "evidence": "通用能力文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/lib/exportLAS.test.ts",
+      "selected": false,
+      "line_count": 79,
+      "material_line_count": 76,
+      "priority": 60,
+      "selection_tier": "frontend",
+      "evidence": "通用能力文件证据",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "src/lib/exportLAS.ts",
+      "selected": false,
+      "line_count": 333,
+      "material_line_count": 305,
+      "priority": 60,
+      "selection_tier": "frontend",
+      "evidence": "通用能力文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/lib/exportOBJ.ts",
+      "selected": false,
+      "line_count": 301,
+      "material_line_count": 268,
+      "priority": 60,
+      "selection_tier": "frontend",
+      "evidence": "通用能力文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/lib/llmSettings.ts",
+      "selected": false,
+      "line_count": 48,
+      "material_line_count": 43,
+      "priority": 60,
+      "selection_tier": "frontend",
+      "evidence": "通用能力文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/lib/measurementPicking.test.ts",
+      "selected": false,
+      "line_count": 85,
+      "material_line_count": 77,
+      "priority": 60,
+      "selection_tier": "frontend",
+      "evidence": "通用能力文件证据",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "src/lib/measurementPicking.ts",
+      "selected": true,
+      "line_count": 90,
+      "material_line_count": 81,
+      "priority": 60,
+      "selection_tier": "frontend",
+      "evidence": "通用能力文件证据",
+      "model_reason": "测点与路径吸附选择，为煤矿量测提供几何处理。"
+    },
+    {
+      "path": "src/lib/mockAI.ts",
+      "selected": false,
+      "line_count": 1128,
+      "material_line_count": 1347,
+      "priority": 60,
+      "selection_tier": "frontend",
+      "evidence": "通用能力文件证据",
+      "model_reason": "煤矿运行使用的共用文件，同时含其他场景分支；为保持本次节选聚焦矿山功能而不选，不改写或剪裁原文件。"
+    },
+    {
+      "path": "src/lib/mockAI.underground.test.ts",
+      "selected": false,
+      "line_count": 88,
+      "material_line_count": 84,
+      "priority": 60,
+      "selection_tier": "frontend",
+      "evidence": "通用能力文件证据",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "src/lib/pdfExport.ts",
+      "selected": false,
+      "line_count": 381,
+      "material_line_count": 420,
+      "priority": 60,
+      "selection_tier": "frontend",
+      "evidence": "通用能力文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/lib/playbackEngine.test.ts",
+      "selected": false,
+      "line_count": 27,
+      "material_line_count": 23,
+      "priority": 60,
+      "selection_tier": "frontend",
+      "evidence": "通用能力文件证据",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "src/lib/playbackEngine.ts",
+      "selected": false,
+      "line_count": 659,
+      "material_line_count": 581,
+      "priority": 60,
+      "selection_tier": "frontend",
+      "evidence": "通用能力文件证据",
+      "model_reason": "煤矿运行使用的共用文件，同时含其他场景分支；为保持本次节选聚焦矿山功能而不选，不改写或剪裁原文件。"
+    },
+    {
+      "path": "src/lib/robotTelemetryCopy.test.ts",
+      "selected": false,
+      "line_count": 25,
+      "material_line_count": 23,
+      "priority": 60,
+      "selection_tier": "frontend",
+      "evidence": "通用能力文件证据",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "src/lib/robotTelemetryCopy.ts",
+      "selected": false,
+      "line_count": 57,
+      "material_line_count": 54,
+      "priority": 60,
+      "selection_tier": "frontend",
+      "evidence": "通用能力文件证据",
+      "model_reason": "煤矿运行使用的共用文件，同时含其他场景分支；为保持本次节选聚焦矿山功能而不选，不改写或剪裁原文件。"
+    },
+    {
+      "path": "src/lib/scenarioSelectorCopy.ts",
+      "selected": false,
+      "line_count": 53,
+      "material_line_count": 59,
+      "priority": 60,
+      "selection_tier": "frontend",
+      "evidence": "通用能力文件证据",
+      "model_reason": "煤矿运行使用的共用文件，同时含其他场景分支；为保持本次节选聚焦矿山功能而不选，不改写或剪裁原文件。"
+    },
+    {
+      "path": "src/lib/sceneColors.ts",
+      "selected": false,
+      "line_count": 210,
+      "material_line_count": 190,
+      "priority": 60,
+      "selection_tier": "frontend",
+      "evidence": "通用能力文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/lib/sceneControlCopy.test.ts",
+      "selected": false,
+      "line_count": 41,
+      "material_line_count": 35,
+      "priority": 60,
+      "selection_tier": "frontend",
+      "evidence": "通用能力文件证据",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "src/lib/sceneControlCopy.ts",
+      "selected": false,
+      "line_count": 67,
+      "material_line_count": 65,
+      "priority": 60,
+      "selection_tier": "frontend",
+      "evidence": "通用能力文件证据",
+      "model_reason": "煤矿运行使用的共用文件，同时含其他场景分支；为保持本次节选聚焦矿山功能而不选，不改写或剪裁原文件。"
+    },
+    {
+      "path": "src/lib/sceneMeasureConfig.test.ts",
+      "selected": false,
+      "line_count": 24,
+      "material_line_count": 20,
+      "priority": 60,
+      "selection_tier": "frontend",
+      "evidence": "通用能力文件证据",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "src/lib/sceneMeasureConfig.ts",
+      "selected": false,
+      "line_count": 275,
+      "material_line_count": 265,
+      "priority": 60,
+      "selection_tier": "frontend",
+      "evidence": "通用能力文件证据",
+      "model_reason": "煤矿运行使用的共用文件，同时含其他场景分支；为保持本次节选聚焦矿山功能而不选，不改写或剪裁原文件。"
+    },
+    {
+      "path": "src/lib/sceneSemantics.test.ts",
+      "selected": false,
+      "line_count": 60,
+      "material_line_count": 60,
+      "priority": 60,
+      "selection_tier": "frontend",
+      "evidence": "通用能力文件证据",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "src/lib/sceneSemantics.ts",
+      "selected": false,
+      "line_count": 500,
+      "material_line_count": 540,
+      "priority": 60,
+      "selection_tier": "frontend",
+      "evidence": "通用能力文件证据",
+      "model_reason": "煤矿运行使用的共用文件，同时含其他场景分支；为保持本次节选聚焦矿山功能而不选，不改写或剪裁原文件。"
+    },
+    {
+      "path": "src/lib/sensorSanitizer.test.ts",
+      "selected": false,
+      "line_count": 68,
+      "material_line_count": 67,
+      "priority": 60,
+      "selection_tier": "frontend",
+      "evidence": "通用能力文件证据",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "src/lib/sensorSanitizer.ts",
+      "selected": false,
+      "line_count": 33,
+      "material_line_count": 32,
+      "priority": 60,
+      "selection_tier": "frontend",
+      "evidence": "通用能力文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/lib/taskLocale.test.ts",
+      "selected": false,
+      "line_count": 23,
+      "material_line_count": 28,
+      "priority": 60,
+      "selection_tier": "frontend",
+      "evidence": "通用能力文件证据",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "src/lib/taskLocale.ts",
+      "selected": false,
+      "line_count": 114,
+      "material_line_count": 112,
+      "priority": 60,
+      "selection_tier": "frontend",
+      "evidence": "通用能力文件证据",
+      "model_reason": "煤矿运行使用的共用文件，同时含其他场景分支；为保持本次节选聚焦矿山功能而不选，不改写或剪裁原文件。"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "selected": false,
+      "line_count": 6,
+      "material_line_count": 5,
+      "priority": 60,
+      "selection_tier": "frontend",
+      "evidence": "通用能力文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "potree/resources/models/stanford_bunny_reduced.mtl",
+      "selected": false,
+      "line_count": 13,
+      "material_line_count": 12,
+      "priority": 70,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/models/stanford_bunny_reduced.mtl",
+      "selected": false,
+      "line_count": 13,
+      "material_line_count": 12,
+      "priority": 70,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "assets/exportCSV-DPRwJlj2.js",
+      "selected": false,
+      "line_count": 3,
+      "material_line_count": 38,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "assets/exportOBJ-B3q-yh00.js",
+      "selected": false,
+      "line_count": 3,
+      "material_line_count": 50,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "assets/mockDataGenerator-BfGJ3K4y.js",
+      "selected": false,
+      "line_count": 1,
+      "material_line_count": 30,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "assets/poiData-CC6Aln5L.js",
+      "selected": false,
+      "line_count": 1,
+      "material_line_count": 15,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "check-underground-connect.mjs",
+      "selected": false,
+      "line_count": 68,
+      "material_line_count": 64,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "index.html",
+      "selected": false,
+      "line_count": 18,
+      "material_line_count": 18,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "potree/lazylibs/sql.js/sql-wasm.js",
+      "selected": false,
+      "line_count": 209,
+      "material_line_count": 718,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/profile.html",
+      "selected": false,
+      "line_count": 121,
+      "material_line_count": 116,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/index.html",
+      "selected": false,
+      "line_count": 620,
+      "material_line_count": 531,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/sidebar.html",
+      "selected": false,
+      "line_count": 278,
+      "material_line_count": 249,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/workers/2.0/DecoderWorker.js",
+      "selected": false,
+      "line_count": 303,
+      "material_line_count": 236,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/workers/2.0/DecoderWorker_brotli.js",
+      "selected": false,
+      "line_count": 2496,
+      "material_line_count": 4099,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/workers/BinaryDecoderWorker.js",
+      "selected": false,
+      "line_count": 444,
+      "material_line_count": 370,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/workers/EptBinaryDecoderWorker.js",
+      "selected": false,
+      "line_count": 213,
+      "material_line_count": 180,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/workers/LASDecoderWorker.js",
+      "selected": false,
+      "line_count": 344,
+      "material_line_count": 282,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/lazylibs/sql.js/sql-wasm.js",
+      "selected": false,
+      "line_count": 209,
+      "material_line_count": 718,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/profile.html",
+      "selected": false,
+      "line_count": 121,
+      "material_line_count": 116,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/index.html",
+      "selected": false,
+      "line_count": 620,
+      "material_line_count": 531,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/sidebar.html",
+      "selected": false,
+      "line_count": 278,
+      "material_line_count": 249,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/workers/2.0/DecoderWorker.js",
+      "selected": false,
+      "line_count": 303,
+      "material_line_count": 236,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/workers/2.0/DecoderWorker_brotli.js",
+      "selected": false,
+      "line_count": 2496,
+      "material_line_count": 4099,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/workers/BinaryDecoderWorker.js",
+      "selected": false,
+      "line_count": 444,
+      "material_line_count": 370,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/workers/EptBinaryDecoderWorker.js",
+      "selected": false,
+      "line_count": 213,
+      "material_line_count": 180,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/workers/LASDecoderWorker.js",
+      "selected": false,
+      "line_count": 344,
+      "material_line_count": 282,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "scripts/check-all-connect.mjs",
+      "selected": false,
+      "line_count": 56,
+      "material_line_count": 62,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "scripts/convert-wrl-to-obj.mjs",
+      "selected": false,
+      "line_count": 84,
+      "material_line_count": 76,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "scripts/full-test.mjs",
+      "selected": false,
+      "line_count": 442,
+      "material_line_count": 452,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "scripts/run-node-tests-lib.test.ts",
+      "selected": false,
+      "line_count": 21,
+      "material_line_count": 19,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "scripts/run-node-tests-lib.ts",
+      "selected": false,
+      "line_count": 36,
+      "material_line_count": 31,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "scripts/run-node-tests-runner.test.ts",
+      "selected": false,
+      "line_count": 19,
+      "material_line_count": 15,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "scripts/run-node-tests-runner.ts",
+      "selected": false,
+      "line_count": 27,
+      "material_line_count": 24,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "scripts/run-node-tests.mjs",
+      "selected": false,
+      "line_count": 33,
+      "material_line_count": 28,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "scripts/ui-regression.mjs",
+      "selected": false,
+      "line_count": 463,
+      "material_line_count": 451,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/App.devBootstrap.test.ts",
+      "selected": false,
+      "line_count": 15,
+      "material_line_count": 15,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "src/App.devTestApi.test.ts",
+      "selected": false,
+      "line_count": 27,
+      "material_line_count": 25,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "src/data/alertDataGenerator.scenario.test.ts",
+      "selected": false,
+      "line_count": 61,
+      "material_line_count": 59,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "src/data/alertDataGenerator.ts",
+      "selected": false,
+      "line_count": 186,
+      "material_line_count": 181,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "煤矿运行使用的共用文件，同时含其他场景分支；为保持本次节选聚焦矿山功能而不选，不改写或剪裁原文件。"
+    },
+    {
+      "path": "src/data/anomalySeeding.test.ts",
+      "selected": false,
+      "line_count": 65,
+      "material_line_count": 67,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "src/data/anomalySeeding.ts",
+      "selected": false,
+      "line_count": 147,
+      "material_line_count": 145,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "煤矿运行使用的共用文件，同时含其他场景分支；为保持本次节选聚焦矿山功能而不选，不改写或剪裁原文件。"
+    },
+    {
+      "path": "src/data/coalMineTopology.test.ts",
+      "selected": false,
+      "line_count": 83,
+      "material_line_count": 87,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "src/data/fractureDataGenerator.ts",
+      "selected": false,
+      "line_count": 713,
+      "material_line_count": 698,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "煤矿运行使用的共用文件，同时含其他场景分支；为保持本次节选聚焦矿山功能而不选，不改写或剪裁原文件。"
+    },
+    {
+      "path": "src/data/mockDataGenerator.ts",
+      "selected": false,
+      "line_count": 230,
+      "material_line_count": 205,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/data/nuclearDataGenerator.ts",
+      "selected": false,
+      "line_count": 286,
+      "material_line_count": 319,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "核设施专用模拟数据，不纳入。"
+    },
+    {
+      "path": "src/data/pipelineDataGenerator.ts",
+      "selected": false,
+      "line_count": 632,
+      "material_line_count": 581,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "管道专用模拟数据，不纳入。"
+    },
+    {
+      "path": "src/data/poiData.ts",
+      "selected": false,
+      "line_count": 81,
+      "material_line_count": 80,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "煤矿运行使用的共用文件，同时含其他场景分支；为保持本次节选聚焦矿山功能而不选，不改写或剪裁原文件。"
+    },
+    {
+      "path": "src/data/refineryDataGenerator.ts",
+      "selected": false,
+      "line_count": 210,
+      "material_line_count": 284,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "炼化专用模拟数据，不纳入。"
+    },
+    {
+      "path": "src/data/robotDataGenerator.scenario.test.ts",
+      "selected": false,
+      "line_count": 70,
+      "material_line_count": 63,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "src/data/robotDataGenerator.ts",
+      "selected": false,
+      "line_count": 594,
+      "material_line_count": 583,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "煤矿运行使用的共用文件，同时含其他场景分支；为保持本次节选聚焦矿山功能而不选，不改写或剪裁原文件。"
+    },
+    {
+      "path": "src/data/sensorTrendGenerator.test.ts",
+      "selected": false,
+      "line_count": 67,
+      "material_line_count": 67,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "src/data/sensorTrendGenerator.ts",
+      "selected": false,
+      "line_count": 249,
+      "material_line_count": 233,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "煤矿运行使用的共用文件，同时含其他场景分支；为保持本次节选聚焦矿山功能而不选，不改写或剪裁原文件。"
+    },
+    {
+      "path": "src/data/undergroundDataGenerator.test.ts",
+      "selected": false,
+      "line_count": 16,
+      "material_line_count": 17,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "src/data/undergroundDataGenerator.ts",
+      "selected": false,
+      "line_count": 536,
+      "material_line_count": 492,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "地下暗流专用模拟数据，不纳入。"
+    },
+    {
+      "path": "src/domain/accessControl.test.ts",
+      "selected": false,
+      "line_count": 14,
+      "material_line_count": 12,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "src/domain/accessControl.ts",
+      "selected": true,
+      "line_count": 38,
+      "material_line_count": 36,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "顶部角色与部分界面动作可用性判断，不将其解释为账号认证。"
+    },
+    {
+      "path": "src/domain/aiActionPolicy.test.ts",
+      "selected": false,
+      "line_count": 63,
+      "material_line_count": 56,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "src/domain/aiActionPolicy.ts",
+      "selected": true,
+      "line_count": 108,
+      "material_line_count": 100,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "煤矿助手动作允许、拦截、复核提示及撤销生成。"
+    },
+    {
+      "path": "src/domain/exportHistory.test.ts",
+      "selected": false,
+      "line_count": 20,
+      "material_line_count": 18,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "src/domain/exportHistory.ts",
+      "selected": true,
+      "line_count": 44,
+      "material_line_count": 40,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "当前会话导出记录构造与状态。"
+    },
+    {
+      "path": "src/domain/exportPreflight.test.ts",
+      "selected": false,
+      "line_count": 49,
+      "material_line_count": 46,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "src/domain/exportPreflight.ts",
+      "selected": true,
+      "line_count": 83,
+      "material_line_count": 74,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "数据体量、可信边界和低置信项导出预检。"
+    },
+    {
+      "path": "src/domain/findingCoverage.test.ts",
+      "selected": false,
+      "line_count": 102,
+      "material_line_count": 98,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "src/domain/findingCoverage.ts",
+      "selected": true,
+      "line_count": 62,
+      "material_line_count": 57,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "探索覆盖与低置信项汇总。"
+    },
+    {
+      "path": "src/domain/findingFactory.test.ts",
+      "selected": false,
+      "line_count": 72,
+      "material_line_count": 64,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "src/domain/findingFactory.ts",
+      "selected": true,
+      "line_count": 115,
+      "material_line_count": 109,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "由告警与助手标记生成可追溯的风险证据。"
+    },
+    {
+      "path": "src/domain/findingSchemas.test.ts",
+      "selected": false,
+      "line_count": 34,
+      "material_line_count": 32,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "src/domain/findingSchemas.ts",
+      "selected": true,
+      "line_count": 37,
+      "material_line_count": 37,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "风险发现数据校验规则。"
+    },
+    {
+      "path": "src/domain/findingTypes.test.ts",
+      "selected": false,
+      "line_count": 15,
+      "material_line_count": 13,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "src/domain/findingTypes.ts",
+      "selected": true,
+      "line_count": 56,
+      "material_line_count": 53,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "风险发现、证据来源和可信边界结构。"
+    },
+    {
+      "path": "src/domain/i18nCatalog.test.ts",
+      "selected": false,
+      "line_count": 33,
+      "material_line_count": 35,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "src/domain/i18nCatalog.ts",
+      "selected": false,
+      "line_count": 433,
+      "material_line_count": 446,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "煤矿运行使用的共用文件，同时含其他场景分支；为保持本次节选聚焦矿山功能而不选，不改写或剪裁原文件。"
+    },
+    {
+      "path": "src/domain/missionHistory.test.ts",
+      "selected": false,
+      "line_count": 42,
+      "material_line_count": 37,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "src/domain/missionHistory.ts",
+      "selected": true,
+      "line_count": 79,
+      "material_line_count": 79,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "巡检任务状态及概览摘要计算。"
+    },
+    {
+      "path": "src/domain/monitorInference.ts",
+      "selected": true,
+      "line_count": 196,
+      "material_line_count": 188,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "矿山物体类别、本地模拟推理、缓存和外部结果归一化。"
+    },
+    {
+      "path": "src/domain/riskSummary.test.ts",
+      "selected": false,
+      "line_count": 91,
+      "material_line_count": 84,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "src/domain/riskSummary.ts",
+      "selected": false,
+      "line_count": 242,
+      "material_line_count": 269,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "煤矿运行使用的共用文件，同时含其他场景分支；为保持本次节选聚焦矿山功能而不选，不改写或剪裁原文件。"
+    },
+    {
+      "path": "src/domain/roleDashboard.test.ts",
+      "selected": false,
+      "line_count": 121,
+      "material_line_count": 118,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "src/domain/roleDashboard.ts",
+      "selected": true,
+      "line_count": 150,
+      "material_line_count": 145,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "设备在线、风险队列、覆盖及时间线汇总。"
+    },
+    {
+      "path": "src/domain/sceneDataset.test.ts",
+      "selected": false,
+      "line_count": 83,
+      "material_line_count": 79,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "src/domain/sceneDataset.ts",
+      "selected": false,
+      "line_count": 159,
+      "material_line_count": 149,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "煤矿运行使用的共用文件，同时含其他场景分支；为保持本次节选聚焦矿山功能而不选，不改写或剪裁原文件。"
+    },
+    {
+      "path": "src/domain/sceneMetricSummary.test.ts",
+      "selected": false,
+      "line_count": 68,
+      "material_line_count": 66,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "src/domain/sceneMetricSummary.ts",
+      "selected": false,
+      "line_count": 51,
+      "material_line_count": 46,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "煤矿运行使用的共用文件，同时含其他场景分支；为保持本次节选聚焦矿山功能而不选，不改写或剪裁原文件。"
+    },
+    {
+      "path": "src/domain/topologyAudit.test.ts",
+      "selected": false,
+      "line_count": 27,
+      "material_line_count": 25,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "测试代码，仅作功能证据，不抽入申报代码材料。"
+    },
+    {
+      "path": "src/domain/topologyAudit.ts",
+      "selected": false,
+      "line_count": 262,
+      "material_line_count": 260,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "煤矿运行使用的共用文件，同时含其他场景分支；为保持本次节选聚焦矿山功能而不选，不改写或剪裁原文件。"
+    },
+    {
+      "path": "src/types/api.ts",
+      "selected": false,
+      "line_count": 167,
+      "material_line_count": 151,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "煤矿运行使用的共用文件，同时含其他场景分支；为保持本次节选聚焦矿山功能而不选，不改写或剪裁原文件。"
+    },
+    {
+      "path": "src/types/index.ts",
+      "selected": false,
+      "line_count": 337,
+      "material_line_count": 306,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "煤矿运行使用的共用文件，同时含其他场景分支；为保持本次节选聚焦矿山功能而不选，不改写或剪裁原文件。"
+    },
+    {
+      "path": "src/types/potree.d.ts",
+      "selected": false,
+      "line_count": 93,
+      "material_line_count": 85,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "src/vite-env.d.ts",
+      "selected": false,
+      "line_count": 1,
+      "material_line_count": 1,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "构建工具环境声明，不作业务源码计量。"
+    },
+    {
+      "path": "potree/potree.css",
+      "selected": false,
+      "line_count": 795,
+      "material_line_count": 628,
+      "priority": 90,
+      "selection_tier": "frontend",
+      "evidence": "样式文件证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/potree.css",
+      "selected": false,
+      "line_count": 795,
+      "material_line_count": 628,
+      "priority": 90,
+      "selection_tier": "frontend",
+      "evidence": "样式文件证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "src/App.css",
+      "selected": false,
+      "line_count": 42,
+      "material_line_count": 37,
+      "priority": 90,
+      "selection_tier": "frontend",
+      "evidence": "样式文件证据",
+      "model_reason": "未被当前入口引用的模板样式，不计入煤矿适用源码。"
+    },
+    {
+      "path": "src/index.css",
+      "selected": false,
+      "line_count": 121,
+      "material_line_count": 111,
+      "priority": 90,
+      "selection_tier": "frontend",
+      "evidence": "样式文件证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "after-profile-click.yaml",
+      "selected": false,
+      "line_count": 4348,
+      "material_line_count": 4380,
+      "priority": 95,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "chat-test.yaml",
+      "selected": false,
+      "line_count": 4263,
+      "material_line_count": 4292,
+      "priority": 95,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "text-snap.yaml",
+      "selected": false,
+      "line_count": 4383,
+      "material_line_count": 4415,
+      "priority": 95,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "potree/lazylibs/sql.js/AUTHORS",
+      "selected": false,
+      "line_count": 6,
+      "material_line_count": 6,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/add.svg",
+      "selected": false,
+      "line_count": 74,
+      "material_line_count": 79,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/annotation.svg",
+      "selected": false,
+      "line_count": 157,
+      "material_line_count": 162,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/area.svg",
+      "selected": false,
+      "line_count": 99,
+      "material_line_count": 104,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/area_backup.svg",
+      "selected": false,
+      "line_count": 119,
+      "material_line_count": 124,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/arrow_ccw.svg",
+      "selected": false,
+      "line_count": 114,
+      "material_line_count": 127,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/arrow_cw.svg",
+      "selected": false,
+      "line_count": 114,
+      "material_line_count": 127,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/arrow_down.svg",
+      "selected": false,
+      "line_count": 114,
+      "material_line_count": 125,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/arrow_left.svg",
+      "selected": false,
+      "line_count": 114,
+      "material_line_count": 125,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/arrow_right.svg",
+      "selected": false,
+      "line_count": 114,
+      "material_line_count": 125,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/arrow_up.svg",
+      "selected": false,
+      "line_count": 113,
+      "material_line_count": 124,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/assign.svg",
+      "selected": false,
+      "line_count": 74,
+      "material_line_count": 79,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/azimuth.svg",
+      "selected": false,
+      "line_count": 91,
+      "material_line_count": 101,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/back.svg",
+      "selected": false,
+      "line_count": 103,
+      "material_line_count": 111,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/bottom.svg",
+      "selected": false,
+      "line_count": 121,
+      "material_line_count": 131,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/camera_animation.svg",
+      "selected": false,
+      "line_count": 171,
+      "material_line_count": 216,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/circle.svg",
+      "selected": false,
+      "line_count": 81,
+      "material_line_count": 83,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/circled_dot.svg",
+      "selected": false,
+      "line_count": 74,
+      "material_line_count": 79,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/clip-plane-x.svg",
+      "selected": false,
+      "line_count": 62,
+      "material_line_count": 66,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/clip-plane-y.svg",
+      "selected": false,
+      "line_count": 61,
+      "material_line_count": 65,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/clip-plane-z.svg",
+      "selected": false,
+      "line_count": 62,
+      "material_line_count": 66,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/clip-polygon.svg",
+      "selected": false,
+      "line_count": 99,
+      "material_line_count": 105,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/clip-screen.svg",
+      "selected": false,
+      "line_count": 93,
+      "material_line_count": 98,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/clip_volume.svg",
+      "selected": false,
+      "line_count": 130,
+      "material_line_count": 143,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/close.svg",
+      "selected": false,
+      "line_count": 70,
+      "material_line_count": 71,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/cloud.svg",
+      "selected": false,
+      "line_count": 66,
+      "material_line_count": 74,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/copy.svg",
+      "selected": false,
+      "line_count": 106,
+      "material_line_count": 112,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/distance.svg",
+      "selected": false,
+      "line_count": 85,
+      "material_line_count": 87,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/earth_controls.svg",
+      "selected": false,
+      "line_count": 174,
+      "material_line_count": 188,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/eye.svg",
+      "selected": false,
+      "line_count": 77,
+      "material_line_count": 82,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/eye_2.svg",
+      "selected": false,
+      "line_count": 72,
+      "material_line_count": 103,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/eye_crossed.svg",
+      "selected": false,
+      "line_count": 93,
+      "material_line_count": 100,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/file_dxf.svg",
+      "selected": false,
+      "line_count": 161,
+      "material_line_count": 308,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/file_dxf_2d.svg",
+      "selected": false,
+      "line_count": 66,
+      "material_line_count": 100,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/file_dxf_3d.svg",
+      "selected": false,
+      "line_count": 55,
+      "material_line_count": 100,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/file_geojson.svg",
+      "selected": false,
+      "line_count": 170,
+      "material_line_count": 339,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/flip_y_z.svg",
+      "selected": false,
+      "line_count": 101,
+      "material_line_count": 115,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/focus.svg",
+      "selected": false,
+      "line_count": 173,
+      "material_line_count": 180,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/fps_controls.svg",
+      "selected": false,
+      "line_count": 117,
+      "material_line_count": 347,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/front.svg",
+      "selected": false,
+      "line_count": 103,
+      "material_line_count": 110,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/goto.svg",
+      "selected": false,
+      "line_count": 143,
+      "material_line_count": 157,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/height.svg",
+      "selected": false,
+      "line_count": 110,
+      "material_line_count": 116,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/helicopter_controls.svg",
+      "selected": false,
+      "line_count": 267,
+      "material_line_count": 394,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/image_preview.php",
+      "selected": false,
+      "line_count": 24,
+      "material_line_count": 15,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/left.svg",
+      "selected": false,
+      "line_count": 108,
+      "material_line_count": 117,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/menu_button.svg",
+      "selected": false,
+      "line_count": 95,
+      "material_line_count": 108,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/menu_icon.svg",
+      "selected": false,
+      "line_count": 83,
+      "material_line_count": 82,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/navigation_cube.svg",
+      "selected": false,
+      "line_count": 62,
+      "material_line_count": 90,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/orbit_controls.svg",
+      "selected": false,
+      "line_count": 108,
+      "material_line_count": 231,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/orthographic-camera.svg",
+      "selected": false,
+      "line_count": 62,
+      "material_line_count": 68,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/perspective-camera.svg",
+      "selected": false,
+      "line_count": 62,
+      "material_line_count": 71,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/picture.svg",
+      "selected": false,
+      "line_count": 121,
+      "material_line_count": 143,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/point.svg",
+      "selected": false,
+      "line_count": 73,
+      "material_line_count": 73,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/profile.svg",
+      "selected": false,
+      "line_count": 145,
+      "material_line_count": 147,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/remove.svg",
+      "selected": false,
+      "line_count": 185,
+      "material_line_count": 207,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/reset_tools.svg",
+      "selected": false,
+      "line_count": 185,
+      "material_line_count": 207,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/return_number.svg",
+      "selected": false,
+      "line_count": 80,
+      "material_line_count": 116,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/rgb.svg",
+      "selected": false,
+      "line_count": 140,
+      "material_line_count": 147,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/right.svg",
+      "selected": false,
+      "line_count": 108,
+      "material_line_count": 117,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/rotate.svg",
+      "selected": false,
+      "line_count": 136,
+      "material_line_count": 143,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/scale.svg",
+      "selected": false,
+      "line_count": 144,
+      "material_line_count": 144,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/sphere.svg",
+      "selected": false,
+      "line_count": 123,
+      "material_line_count": 126,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/sphere_distances.svg",
+      "selected": false,
+      "line_count": 154,
+      "material_line_count": 156,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/target.svg",
+      "selected": false,
+      "line_count": 156,
+      "material_line_count": 157,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/top.svg",
+      "selected": false,
+      "line_count": 108,
+      "material_line_count": 117,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/translate.svg",
+      "selected": false,
+      "line_count": 148,
+      "material_line_count": 148,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/triangle.svg",
+      "selected": false,
+      "line_count": 111,
+      "material_line_count": 119,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/volume.svg",
+      "selected": false,
+      "line_count": 150,
+      "material_line_count": 159,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/icons/vr_button.svg",
+      "selected": false,
+      "line_count": 82,
+      "material_line_count": 93,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/images/child_indices.svg",
+      "selected": false,
+      "line_count": 325,
+      "material_line_count": 396,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/images/compas.svg",
+      "selected": false,
+      "line_count": 135,
+      "material_line_count": 193,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/images/vr_controller_help.svg",
+      "selected": false,
+      "line_count": 7620,
+      "material_line_count": 7678,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/lang/ca/translation.json",
+      "selected": false,
+      "line_count": 108,
+      "material_line_count": 109,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/lang/de/translation.json",
+      "selected": false,
+      "line_count": 69,
+      "material_line_count": 69,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/lang/dev/ns.common.json",
+      "selected": false,
+      "line_count": 7,
+      "material_line_count": 7,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/lang/dev/ns.special.json",
+      "selected": false,
+      "line_count": 6,
+      "material_line_count": 6,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/lang/dev/translation.json",
+      "selected": false,
+      "line_count": 6,
+      "material_line_count": 6,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/lang/en-US/ns.common.json",
+      "selected": false,
+      "line_count": 6,
+      "material_line_count": 6,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/lang/en-US/ns.special.json",
+      "selected": false,
+      "line_count": 6,
+      "material_line_count": 6,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/lang/en-US/translation.json",
+      "selected": false,
+      "line_count": 6,
+      "material_line_count": 6,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/lang/en/ns.common.json",
+      "selected": false,
+      "line_count": 7,
+      "material_line_count": 7,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/lang/en/ns.special.json",
+      "selected": false,
+      "line_count": 6,
+      "material_line_count": 6,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/lang/en/translation.json",
+      "selected": false,
+      "line_count": 106,
+      "material_line_count": 107,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/lang/es/translation.json",
+      "selected": false,
+      "line_count": 90,
+      "material_line_count": 91,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/lang/fr/translation.json",
+      "selected": false,
+      "line_count": 58,
+      "material_line_count": 58,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/lang/it/translation.json",
+      "selected": false,
+      "line_count": 99,
+      "material_line_count": 99,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/lang/jp/translation.json",
+      "selected": false,
+      "line_count": 66,
+      "material_line_count": 66,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/lang/se/translation.json",
+      "selected": false,
+      "line_count": 98,
+      "material_line_count": 98,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/lang/zh/translation.json",
+      "selected": false,
+      "line_count": 106,
+      "material_line_count": 106,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "potree/resources/logo.svg",
+      "selected": false,
+      "line_count": 91,
+      "material_line_count": 98,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/lazylibs/sql.js/AUTHORS",
+      "selected": false,
+      "line_count": 6,
+      "material_line_count": 6,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/add.svg",
+      "selected": false,
+      "line_count": 74,
+      "material_line_count": 79,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/annotation.svg",
+      "selected": false,
+      "line_count": 157,
+      "material_line_count": 162,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/area.svg",
+      "selected": false,
+      "line_count": 99,
+      "material_line_count": 104,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/area_backup.svg",
+      "selected": false,
+      "line_count": 119,
+      "material_line_count": 124,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/arrow_ccw.svg",
+      "selected": false,
+      "line_count": 114,
+      "material_line_count": 127,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/arrow_cw.svg",
+      "selected": false,
+      "line_count": 114,
+      "material_line_count": 127,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/arrow_down.svg",
+      "selected": false,
+      "line_count": 114,
+      "material_line_count": 125,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/arrow_left.svg",
+      "selected": false,
+      "line_count": 114,
+      "material_line_count": 125,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/arrow_right.svg",
+      "selected": false,
+      "line_count": 114,
+      "material_line_count": 125,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/arrow_up.svg",
+      "selected": false,
+      "line_count": 113,
+      "material_line_count": 124,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/assign.svg",
+      "selected": false,
+      "line_count": 74,
+      "material_line_count": 79,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/azimuth.svg",
+      "selected": false,
+      "line_count": 91,
+      "material_line_count": 101,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/back.svg",
+      "selected": false,
+      "line_count": 103,
+      "material_line_count": 111,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/bottom.svg",
+      "selected": false,
+      "line_count": 121,
+      "material_line_count": 131,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/camera_animation.svg",
+      "selected": false,
+      "line_count": 171,
+      "material_line_count": 216,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/circle.svg",
+      "selected": false,
+      "line_count": 81,
+      "material_line_count": 83,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/circled_dot.svg",
+      "selected": false,
+      "line_count": 74,
+      "material_line_count": 79,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/clip-plane-x.svg",
+      "selected": false,
+      "line_count": 62,
+      "material_line_count": 66,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/clip-plane-y.svg",
+      "selected": false,
+      "line_count": 61,
+      "material_line_count": 65,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/clip-plane-z.svg",
+      "selected": false,
+      "line_count": 62,
+      "material_line_count": 66,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/clip-polygon.svg",
+      "selected": false,
+      "line_count": 99,
+      "material_line_count": 105,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/clip-screen.svg",
+      "selected": false,
+      "line_count": 93,
+      "material_line_count": 98,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/clip_volume.svg",
+      "selected": false,
+      "line_count": 130,
+      "material_line_count": 143,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/close.svg",
+      "selected": false,
+      "line_count": 70,
+      "material_line_count": 71,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/cloud.svg",
+      "selected": false,
+      "line_count": 66,
+      "material_line_count": 74,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/copy.svg",
+      "selected": false,
+      "line_count": 106,
+      "material_line_count": 112,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/distance.svg",
+      "selected": false,
+      "line_count": 85,
+      "material_line_count": 87,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/earth_controls.svg",
+      "selected": false,
+      "line_count": 174,
+      "material_line_count": 188,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/eye.svg",
+      "selected": false,
+      "line_count": 77,
+      "material_line_count": 82,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/eye_2.svg",
+      "selected": false,
+      "line_count": 72,
+      "material_line_count": 103,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/eye_crossed.svg",
+      "selected": false,
+      "line_count": 93,
+      "material_line_count": 100,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/file_dxf.svg",
+      "selected": false,
+      "line_count": 161,
+      "material_line_count": 308,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/file_dxf_2d.svg",
+      "selected": false,
+      "line_count": 66,
+      "material_line_count": 100,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/file_dxf_3d.svg",
+      "selected": false,
+      "line_count": 55,
+      "material_line_count": 100,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/file_geojson.svg",
+      "selected": false,
+      "line_count": 170,
+      "material_line_count": 339,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/flip_y_z.svg",
+      "selected": false,
+      "line_count": 101,
+      "material_line_count": 115,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/focus.svg",
+      "selected": false,
+      "line_count": 173,
+      "material_line_count": 180,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/fps_controls.svg",
+      "selected": false,
+      "line_count": 117,
+      "material_line_count": 347,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/front.svg",
+      "selected": false,
+      "line_count": 103,
+      "material_line_count": 110,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/goto.svg",
+      "selected": false,
+      "line_count": 143,
+      "material_line_count": 157,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/height.svg",
+      "selected": false,
+      "line_count": 110,
+      "material_line_count": 116,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/helicopter_controls.svg",
+      "selected": false,
+      "line_count": 267,
+      "material_line_count": 394,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/image_preview.php",
+      "selected": false,
+      "line_count": 24,
+      "material_line_count": 15,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/left.svg",
+      "selected": false,
+      "line_count": 108,
+      "material_line_count": 117,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/menu_button.svg",
+      "selected": false,
+      "line_count": 95,
+      "material_line_count": 108,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/menu_icon.svg",
+      "selected": false,
+      "line_count": 83,
+      "material_line_count": 82,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/navigation_cube.svg",
+      "selected": false,
+      "line_count": 62,
+      "material_line_count": 90,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/orbit_controls.svg",
+      "selected": false,
+      "line_count": 108,
+      "material_line_count": 231,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/orthographic-camera.svg",
+      "selected": false,
+      "line_count": 62,
+      "material_line_count": 68,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/perspective-camera.svg",
+      "selected": false,
+      "line_count": 62,
+      "material_line_count": 71,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/picture.svg",
+      "selected": false,
+      "line_count": 121,
+      "material_line_count": 143,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/point.svg",
+      "selected": false,
+      "line_count": 73,
+      "material_line_count": 73,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/profile.svg",
+      "selected": false,
+      "line_count": 145,
+      "material_line_count": 147,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/remove.svg",
+      "selected": false,
+      "line_count": 185,
+      "material_line_count": 207,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/reset_tools.svg",
+      "selected": false,
+      "line_count": 185,
+      "material_line_count": 207,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/return_number.svg",
+      "selected": false,
+      "line_count": 80,
+      "material_line_count": 116,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/rgb.svg",
+      "selected": false,
+      "line_count": 140,
+      "material_line_count": 147,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/right.svg",
+      "selected": false,
+      "line_count": 108,
+      "material_line_count": 117,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/rotate.svg",
+      "selected": false,
+      "line_count": 136,
+      "material_line_count": 143,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/scale.svg",
+      "selected": false,
+      "line_count": 144,
+      "material_line_count": 144,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/sphere.svg",
+      "selected": false,
+      "line_count": 123,
+      "material_line_count": 126,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/sphere_distances.svg",
+      "selected": false,
+      "line_count": 154,
+      "material_line_count": 156,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/target.svg",
+      "selected": false,
+      "line_count": 156,
+      "material_line_count": 157,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/top.svg",
+      "selected": false,
+      "line_count": 108,
+      "material_line_count": 117,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/translate.svg",
+      "selected": false,
+      "line_count": 148,
+      "material_line_count": 148,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/triangle.svg",
+      "selected": false,
+      "line_count": 111,
+      "material_line_count": 119,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/volume.svg",
+      "selected": false,
+      "line_count": 150,
+      "material_line_count": 159,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/icons/vr_button.svg",
+      "selected": false,
+      "line_count": 82,
+      "material_line_count": 93,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/images/child_indices.svg",
+      "selected": false,
+      "line_count": 325,
+      "material_line_count": 396,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/images/compas.svg",
+      "selected": false,
+      "line_count": 135,
+      "material_line_count": 193,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/images/vr_controller_help.svg",
+      "selected": false,
+      "line_count": 7620,
+      "material_line_count": 7678,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/lang/ca/translation.json",
+      "selected": false,
+      "line_count": 108,
+      "material_line_count": 109,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/lang/de/translation.json",
+      "selected": false,
+      "line_count": 69,
+      "material_line_count": 69,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/lang/dev/ns.common.json",
+      "selected": false,
+      "line_count": 7,
+      "material_line_count": 7,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/lang/dev/ns.special.json",
+      "selected": false,
+      "line_count": 6,
+      "material_line_count": 6,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/lang/dev/translation.json",
+      "selected": false,
+      "line_count": 6,
+      "material_line_count": 6,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/lang/en-US/ns.common.json",
+      "selected": false,
+      "line_count": 6,
+      "material_line_count": 6,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/lang/en-US/ns.special.json",
+      "selected": false,
+      "line_count": 6,
+      "material_line_count": 6,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/lang/en-US/translation.json",
+      "selected": false,
+      "line_count": 6,
+      "material_line_count": 6,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/lang/en/ns.common.json",
+      "selected": false,
+      "line_count": 7,
+      "material_line_count": 7,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/lang/en/ns.special.json",
+      "selected": false,
+      "line_count": 6,
+      "material_line_count": 6,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/lang/en/translation.json",
+      "selected": false,
+      "line_count": 106,
+      "material_line_count": 107,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/lang/es/translation.json",
+      "selected": false,
+      "line_count": 90,
+      "material_line_count": 91,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/lang/fr/translation.json",
+      "selected": false,
+      "line_count": 58,
+      "material_line_count": 58,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/lang/it/translation.json",
+      "selected": false,
+      "line_count": 99,
+      "material_line_count": 99,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/lang/jp/translation.json",
+      "selected": false,
+      "line_count": 66,
+      "material_line_count": 66,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/lang/se/translation.json",
+      "selected": false,
+      "line_count": 98,
+      "material_line_count": 98,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/lang/zh/translation.json",
+      "selected": false,
+      "line_count": 106,
+      "material_line_count": 106,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/potree/resources/logo.svg",
+      "selected": false,
+      "line_count": 91,
+      "material_line_count": 98,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "第三方依赖及其副本，不作为申请人原创业务源码抽取。"
+    },
+    {
+      "path": "public/robot.svg",
+      "selected": false,
+      "line_count": 7,
+      "material_line_count": 8,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "public/vite.svg",
+      "selected": false,
+      "line_count": 1,
+      "material_line_count": 17,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "robot.svg",
+      "selected": false,
+      "line_count": 7,
+      "material_line_count": 8,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "vercel.json",
+      "selected": false,
+      "line_count": 5,
+      "material_line_count": 5,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    },
+    {
+      "path": "vite.svg",
+      "selected": false,
+      "line_count": 1,
+      "material_line_count": 17,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "未选作本次核心代码节选；通用样式、构建辅助、声明或其他补充文件另行记录其适用性。"
+    }
+  ],
+  "scope": "UMIS煤矿安全监测与巡检可视化软件；默认模拟数据；矿山系统功能及直接使用的通用支撑。",
+  "confirmation_note": "用户在已提供43个源码文件清单后明确要求“直接输出Word版本！”，结合此前“开发方式和其他的内容，由系统自动补全”，授权系统按现有矿山选材直接生成；此记录不表示未知日期、发表事实或身份信息已经确认。",
+  "confirmed_at": "2026-10-26T08:55:56+00:00",
+  "confirmed_content_sha256": "23bc97c3a7492ac9fee52b1865dca0d1d9d841fe11058d4760dfc89ca695deb4"
+}

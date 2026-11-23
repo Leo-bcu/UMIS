@@ -1,0 +1,41 @@
+{
+  "success": true,
+  "data": {
+    "count": 4,
+    "issues": [
+      {
+        "id": "C1",
+        "type": 1,
+        "severity": 2,
+        "path": "/body/p[@paraId=0010000A]/r[1]",
+        "message": "Mixed CJK/Latin punctuation",
+        "context": "版本号：V1.0"
+      },
+      {
+        "id": "C2",
+        "type": 1,
+        "severity": 2,
+        "path": "/body/p[@paraId=00100084]/r[1]",
+        "message": "Mixed CJK/Latin punctuation",
+        "context": "硬件和系统拟用当前设备检测值：Apple M2、8核CPU、24GB内存、macOS 15.7.2。开发工具VS Code为填写建议。该参考配置不作为已经验证的最低运行配置或历史开发证明。默认模拟模式通过网页运行，真实数据、图像推理及外部问答服务需要分别配置。"
+      },
+      {
+        "id": "C3",
+        "type": 1,
+        "severity": 2,
+        "path": "/body/p[@paraId=001000AA]/r[1]",
+        "message": "Mixed CJK/Latin punctuation",
+        "context": "采用TypeScript与React组织页面，以Three.js呈现煤矿场景；关联测点、设备、告警和风险证据，提供可信边界标记、空间量测及多格式导出，支持模拟数据与外部服务连接配置。"
+      },
+      {
+        "id": "C4",
+        "type": 1,
+        "severity": 2,
+        "path": "/body/p[@paraId=001000C8]/r[1]",
+        "message": "Mixed CJK/Latin punctuation",
+        "context": "申报全称统一为“UMIS煤矿安全监测与巡检可视化软件”，简称“UMIS”，版本号V1.0。当前应用沿用“矿安智盾”界面标识，部分导出文件保留HIVE前缀；申报书如实登记该对应关系，没有自动改动项目源码或界面。"
+      }
+    ]
+  },
+  "returncode": 0
+}

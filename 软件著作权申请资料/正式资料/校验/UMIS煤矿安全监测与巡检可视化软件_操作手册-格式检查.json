@@ -1,0 +1,49 @@
+{
+  "success": true,
+  "data": {
+    "count": 5,
+    "issues": [
+      {
+        "id": "C1",
+        "type": 1,
+        "severity": 2,
+        "path": "/body/p[@paraId=00100008]/r[1]",
+        "message": "Mixed CJK/Latin punctuation",
+        "context": "版本：V1.0"
+      },
+      {
+        "id": "C2",
+        "type": 1,
+        "severity": 2,
+        "path": "/body/p[@paraId=0010003A]/r[1]",
+        "message": "Mixed CJK/Latin punctuation",
+        "context": "V1.0默认使用MOCK模拟数据。巷道几何、气体读数、机器人运动以及本地识别计数用于展示软件流程。“实测”等可信边界标签在模拟模式下表示样例记录的属性，不能证明已经完成现场采集。真实数据、监控图像识别和外部模型回答需要由部署人员分别准备并核对相应服务。"
+      },
+      {
+        "id": "C3",
+        "type": 1,
+        "severity": 2,
+        "path": "/body/p[@paraId=001000D6]/r[1]",
+        "message": "Mixed CJK/Latin punctuation",
+        "context": "用户核对甲烷、一氧化碳或温度变化时，在左侧展开“传感器趋势”。面板默认按全局聚合展示CH₄、巷道温度和CO曲线，旁边显示当前值及变化方向。选择1h、2.5h、6h或24h后，趋势内容按所选时间范围重新组织；加载期间先等待曲线与数值显示。"
+      },
+      {
+        "id": "C4",
+        "type": 1,
+        "severity": 2,
+        "path": "/body/p[@paraId=001000DC]/r[1]",
+        "message": "Mixed CJK/Latin punctuation",
+        "context": "V1.0默认趋势由模拟场景数据生成。时间范围按钮用于展示不同区间，不表示已经保存了同等时长的真实现场采集记录。当前曲线、区域读数及变化方向都需要结合MOCK/LIVE标志阅读；面板不提供真实测量频率、长期历史存储或预测精度的保证。"
+      },
+      {
+        "id": "C5",
+        "type": 1,
+        "severity": 2,
+        "path": "/body/p[@paraId=001000E6]/r[1]",
+        "message": "Mixed CJK/Latin punctuation",
+        "context": "“瓦斯报警红线”范围为0.5%至5.0%，步长0.1%，默认1.5%。调整后，相关网络颜色或统计按当前参数变化。这里描述的是软件的显示判别设置，不能据此认定它就是某个矿井应采用的现场安全限值；趋势或其他固定规则也未必同时随该滑块变化。"
+      }
+    ]
+  },
+  "returncode": 0
+}

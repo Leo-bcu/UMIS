@@ -1,0 +1,42 @@
+{
+  "file": "UMIS煤矿安全监测与巡检可视化软件_操作手册.docx",
+  "bytes": 25213,
+  "structural_errors": 0,
+  "theme_fonts": {
+    "major.latin": "Times New Roman",
+    "major.ea": "SimSun",
+    "major.cs": "Times New Roman",
+    "minor.latin": "Times New Roman",
+    "minor.ea": "SimSun",
+    "minor.cs": "Times New Roman"
+  },
+  "text_colors": [
+    "#000000"
+  ],
+  "paragraphs_read": 193,
+  "format_issue_count": 5,
+  "stats": {
+    "paragraphs": 131,
+    "words": 131,
+    "totalCharacters": 10416,
+    "emptyParagraphs": 0,
+    "consecutiveSpaces": 0,
+    "oleObjects": 0,
+    "styleDistribution": {
+      "Normal": 102,
+      "Heading2": 23,
+      "Heading3": 5,
+      "Heading1": 1
+    },
+    "fontUsage": {
+      "SimSun": 131
+    },
+    "fontSizeUsage": {
+      "10.5pt": 107,
+      "12pt": 23,
+      "16pt": 1
+    }
+  },
+  "visible_screenshot_placeholders": 16,
+  "native_pages": null
+}

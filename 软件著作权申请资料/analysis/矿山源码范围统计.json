@@ -1,0 +1,962 @@
+{
+  "scope": "UMIS煤矿安全监测与巡检可视化软件；默认模拟数据；矿山系统功能及直接使用的通用支撑。",
+  "method": "文件级适用口径。源程序量含空行；共用文件按原文件整体计量并披露混合分支。不是煤矿专属代码净行数；不含第三方、测试、专用非矿山场景及生成物。",
+  "file_count": 136,
+  "line_count": 25707,
+  "nonblank_line_count": 23560,
+  "status": "拟用统计口径，等待整体确认",
+  "files": [
+    {
+      "path": "src/App.tsx",
+      "source_line_count": 341,
+      "nonblank_line_count": 313,
+      "sha256": "475b2a1b667f694a55094efff925ef81265f33a84073d99c632b2e4c39fa92e6",
+      "classification": "煤矿使用的共用源码，按完整文件计量（含未启用的其他场景分支）"
+    },
+    {
+      "path": "src/main.tsx",
+      "source_line_count": 10,
+      "nonblank_line_count": 9,
+      "sha256": "6e9e5807fcbd48b75a96db5cbef36c996262196be42e6d4760dc86babbe61ad2",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/api/aiApi.ts",
+      "source_line_count": 596,
+      "nonblank_line_count": 534,
+      "sha256": "58a9691b858800cedf1a20159c06c1a08acee762405a03f0ff528ccdb8bd8b9b",
+      "classification": "煤矿使用的共用源码，按完整文件计量（含未启用的其他场景分支）"
+    },
+    {
+      "path": "src/api/alertApi.ts",
+      "source_line_count": 56,
+      "nonblank_line_count": 52,
+      "sha256": "19b0cafe0c8e231abdf9b13ce036dd4afb1a1ac0b3de8af0e44c6cd415f27324",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/api/config.ts",
+      "source_line_count": 35,
+      "nonblank_line_count": 30,
+      "sha256": "56e518ebeedd9a78abcd1b49b13422462d4c20346da28ca30e291e90e00a5d3c",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/api/fractureApi.ts",
+      "source_line_count": 56,
+      "nonblank_line_count": 52,
+      "sha256": "0b1c365d447f8dacedf21b9720a835e5b52907b40cec292c37194e259ec5ac8a",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/api/httpClient.ts",
+      "source_line_count": 98,
+      "nonblank_line_count": 84,
+      "sha256": "96f42f82c7dd9d93e1374dbb7e86ed13ac8989770b9734a086dd1803a9a3d2cf",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/api/index.ts",
+      "source_line_count": 14,
+      "nonblank_line_count": 13,
+      "sha256": "c9d06e8762a9e71b9a21fac9df1e4f9c39168748891778f8662311fb80b2980c",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/api/llmTools.ts",
+      "source_line_count": 446,
+      "nonblank_line_count": 409,
+      "sha256": "646dec428a914f71f563e0899b80790c45773f1240a7786ac15635ffe48eec81",
+      "classification": "煤矿使用的共用源码，按完整文件计量（含未启用的其他场景分支）"
+    },
+    {
+      "path": "src/api/mineClient.ts",
+      "source_line_count": 100,
+      "nonblank_line_count": 89,
+      "sha256": "2bff73854444b7c9847cb497b02be11d866e881720082e3e5caf84703cb34567",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/api/monitorApi.ts",
+      "source_line_count": 183,
+      "nonblank_line_count": 167,
+      "sha256": "02d648d980105fcbb94ceed1a25beab7e9e0330903fc2f1916d683495d699360",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/api/normalizers.ts",
+      "source_line_count": 458,
+      "nonblank_line_count": 417,
+      "sha256": "6825ff0864d251df4425b5430f4ac5b8d17637ead677caae86a3a4bfddba0df3",
+      "classification": "煤矿使用的共用源码，按完整文件计量（含未启用的其他场景分支）"
+    },
+    {
+      "path": "src/api/poiApi.ts",
+      "source_line_count": 27,
+      "nonblank_line_count": 25,
+      "sha256": "343fb07fa13c8bda7f2278264feca6998fd8296d898f93899c0535de64629e93",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/api/robotApi.ts",
+      "source_line_count": 101,
+      "nonblank_line_count": 92,
+      "sha256": "0a0f8745d3e64b803d66c5a7de29eb4fc508de14a8961ba740fe75af2b8d1ed8",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/api/sceneApi.ts",
+      "source_line_count": 105,
+      "nonblank_line_count": 96,
+      "sha256": "51c53cefe31699f607692cf1f432b844978e44b3939f46a5cfe902083c700930",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/store/useSceneStore.ts",
+      "source_line_count": 621,
+      "nonblank_line_count": 566,
+      "sha256": "1404384b2b7e8c035da59006ae0a9aec4ded96d0d7f82f8fe335cb2d32014432",
+      "classification": "煤矿使用的共用源码，按完整文件计量（含未启用的其他场景分支）"
+    },
+    {
+      "path": "src/components/chat/ChatInput.tsx",
+      "source_line_count": 46,
+      "nonblank_line_count": 42,
+      "sha256": "22c0e43e1c8f7b94764a336a7a1ae115829df19b2f08434339463b4662fefc65",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/chat/ChatMessage.tsx",
+      "source_line_count": 43,
+      "nonblank_line_count": 40,
+      "sha256": "23fc086244865fd23500511d69e759b94051d8d0da1736df305bfb6bfa956d19",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/chat/ChatPanel.tsx",
+      "source_line_count": 376,
+      "nonblank_line_count": 347,
+      "sha256": "54546775462a06ff15d9aa9d03da6fba7d13cfe2ff80f31490f692a8268d666f",
+      "classification": "煤矿使用的共用源码，按完整文件计量（含未启用的其他场景分支）"
+    },
+    {
+      "path": "src/components/chat/QuickCommands.tsx",
+      "source_line_count": 35,
+      "nonblank_line_count": 32,
+      "sha256": "cf8181d1a7d385e29787cf511af99c64e40c3da7e67566b6b588f1e9d4857fab",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/control-panel/AIActionAuditPanel.tsx",
+      "source_line_count": 68,
+      "nonblank_line_count": 62,
+      "sha256": "dc5088d90b29090d1bfdea3305289ddfbe4b453dc81499b50024b8b6232df717",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/control-panel/AlertFeed.tsx",
+      "source_line_count": 244,
+      "nonblank_line_count": 226,
+      "sha256": "37d434219ec09a997cc8962f16d9cd4833bde9625fa5215dbbc240b3113a26ec",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/control-panel/ConfidenceSlider.tsx",
+      "source_line_count": 51,
+      "nonblank_line_count": 49,
+      "sha256": "a116ea269e0f0444dc9d71f277a16122cd9994c642bca35c6e3d4612c905c379",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/control-panel/ControlPanel.tsx",
+      "source_line_count": 72,
+      "nonblank_line_count": 69,
+      "sha256": "e8a0637dc6a89f3e19ee1799c64fb816e42188905d829cbfcecbb66521fad70b",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/control-panel/FractureDetailPanel.tsx",
+      "source_line_count": 903,
+      "nonblank_line_count": 853,
+      "sha256": "50e3edc678eb0a60a5cfa2cc0cbf4f5032b090f8f1374e13a5a17b3e3587e4ca",
+      "classification": "煤矿使用的共用源码，按完整文件计量（含未启用的其他场景分支）"
+    },
+    {
+      "path": "src/components/control-panel/GasThresholdSlider.tsx",
+      "source_line_count": 61,
+      "nonblank_line_count": 57,
+      "sha256": "05455237c347d4a23b0629c634200689fab1d9eadd89c4bbc3282a5d7a38da69",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/control-panel/LayerToggle.tsx",
+      "source_line_count": 122,
+      "nonblank_line_count": 116,
+      "sha256": "e1f25f422b868c1aa0eb11fe269ef70466be69fe0e82a70e792877645502c75c",
+      "classification": "煤矿使用的共用源码，按完整文件计量（含未启用的其他场景分支）"
+    },
+    {
+      "path": "src/components/control-panel/MissionSnapshotPanel.tsx",
+      "source_line_count": 138,
+      "nonblank_line_count": 127,
+      "sha256": "21848f1a0c88ab55291feabc228c76cf8db79c609cdab73cf3715d02824f7326",
+      "classification": "煤矿使用的共用源码，按完整文件计量（含未启用的其他场景分支）"
+    },
+    {
+      "path": "src/components/control-panel/MonitorDetailPanel.tsx",
+      "source_line_count": 181,
+      "nonblank_line_count": 170,
+      "sha256": "6188cb55c5b0d8f643fee801d53312b5ac07b39983ce938d28ffc5dcd4544711",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/control-panel/MonitorFleet.tsx",
+      "source_line_count": 124,
+      "nonblank_line_count": 116,
+      "sha256": "d1e09c1f1d92a2f499da79d0c2ef2617bdb3fffd64f02ebe026e29f19afaca2a",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/control-panel/RobotFleet.tsx",
+      "source_line_count": 272,
+      "nonblank_line_count": 248,
+      "sha256": "8866b8558b2c59151809d384b0455d6e56e2af093c27625e64499f86b1cb1bb2",
+      "classification": "煤矿使用的共用源码，按完整文件计量（含未启用的其他场景分支）"
+    },
+    {
+      "path": "src/components/control-panel/RoleDashboard.tsx",
+      "source_line_count": 134,
+      "nonblank_line_count": 124,
+      "sha256": "77ab6dce7439cab6f73b99c579604e8a3aec474d5cb8f6dda69e9c6ba32ffc76",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/control-panel/SensorTrends.tsx",
+      "source_line_count": 237,
+      "nonblank_line_count": 224,
+      "sha256": "131b1c539212e2e6ee0e3bac18605edde1e2b9fd5aef37a48f15ddd7728e4ea4",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/control-panel/SystemStatus.tsx",
+      "source_line_count": 76,
+      "nonblank_line_count": 73,
+      "sha256": "a3a367555ce779d4756d5179d1ca84abd7efebaad871c96592cbed7798f9486c",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/control-panel/ToolActions.tsx",
+      "source_line_count": 113,
+      "nonblank_line_count": 106,
+      "sha256": "f669b7248579f3b946c33908172793e8e72ace026b0234ed556ddf41be07c99d",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/findings/CoverageSummaryCard.tsx",
+      "source_line_count": 68,
+      "nonblank_line_count": 61,
+      "sha256": "eee7dd336200082ea9f2b28d29a1e6dd9f1d350373e3ada81ddca4f2ed370460",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/findings/EvidenceCard.tsx",
+      "source_line_count": 50,
+      "nonblank_line_count": 48,
+      "sha256": "fbe1b0893c8db1279c7bc8eb38defd7bafc07331e89114c777c4b3cdb1f48a3d",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/findings/FindingList.tsx",
+      "source_line_count": 22,
+      "nonblank_line_count": 19,
+      "sha256": "e15b890c649c96839d7656a77eb671c91e1055377a0370c2ebd2e182a0620d4f",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/findings/TruthBoundaryBadge.tsx",
+      "source_line_count": 19,
+      "nonblank_line_count": 17,
+      "sha256": "c40b1798fe597b7b5d75b6413ab68e12f9fdb69630f09a323b67b73b97d549f4",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/findings/TruthBoundaryLegend.tsx",
+      "source_line_count": 41,
+      "nonblank_line_count": 40,
+      "sha256": "3143e7f04ce598b0954a3f8986e11c4e9021c2f9004da2d40877880fe9db5613",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/layout/ComplianceBar.tsx",
+      "source_line_count": 25,
+      "nonblank_line_count": 23,
+      "sha256": "70e8da8c885f294af54265ece2db1d9ab4349e4a812675a72f8634d1914954f7",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/layout/ExportHub.tsx",
+      "source_line_count": 620,
+      "nonblank_line_count": 587,
+      "sha256": "0d2412d40fb3732e24d9679e917ef89def525c7ba6b8a17fb2b0d9f29f8c42f7",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/layout/MainLayout.tsx",
+      "source_line_count": 122,
+      "nonblank_line_count": 110,
+      "sha256": "86307b81f90774a56a2f003d647ed8d29006a7b72d0c32d8c7227981c5e6f9b2",
+      "classification": "煤矿使用的共用源码，按完整文件计量（含未启用的其他场景分支）"
+    },
+    {
+      "path": "src/components/layout/MeasurementToolbar.tsx",
+      "source_line_count": 126,
+      "nonblank_line_count": 119,
+      "sha256": "84266885f3b98473113dc9cb9b6c712c6a9248258a39fb695c8950e0bf861049",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/layout/ScenarioSelector.tsx",
+      "source_line_count": 240,
+      "nonblank_line_count": 219,
+      "sha256": "e38b3c2478902525867ba3abf31eb7bd0066d26333c756b4c148c5062d466dad",
+      "classification": "煤矿使用的共用源码，按完整文件计量（含未启用的其他场景分支）"
+    },
+    {
+      "path": "src/components/layout/SceneSwitchProgress.tsx",
+      "source_line_count": 44,
+      "nonblank_line_count": 40,
+      "sha256": "bb99ade14b06e6704b5ae82d663eab9cef39cd5874c3814563599b3b6d0c0a8a",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/layout/SettingsDialog.tsx",
+      "source_line_count": 208,
+      "nonblank_line_count": 195,
+      "sha256": "036d947c3953e9409dc182bd7385a785d2e62a92d316177545f710bfd92b5136",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/layout/TopBar.tsx",
+      "source_line_count": 117,
+      "nonblank_line_count": 110,
+      "sha256": "816c8fead96d9866176701b689726a6cc30dc5d5a11b3dabdc9d2e8a47fe590e",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/onboarding/OnboardingTour.tsx",
+      "source_line_count": 186,
+      "nonblank_line_count": 171,
+      "sha256": "ddec2a2d6830f2e22ac91115130105fc516a496e3dc875297e92ca96d0ee8f29",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/scene/AIMarkers3D.tsx",
+      "source_line_count": 199,
+      "nonblank_line_count": 181,
+      "sha256": "da4112119205488a4877112a09e88fe76c1935445b50ba89354ea60d3ab0b27c",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/scene/AnnotationOverlay.tsx",
+      "source_line_count": 192,
+      "nonblank_line_count": 183,
+      "sha256": "07714ff2c4bcf317818a88ddf3f8abae22e7799f55ebe525803f5c89a0d43094",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/scene/CameraInfo.tsx",
+      "source_line_count": 48,
+      "nonblank_line_count": 43,
+      "sha256": "1a912c4c38095949ff00e4cd03c7fdef5734b38765183ed10bbda823a6b32251",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/scene/DeckGlHeatmap.tsx",
+      "source_line_count": 165,
+      "nonblank_line_count": 146,
+      "sha256": "c04fe9124c0781666c07b14f5c01d61c657684b71bb56cc05bc01670abb5c389",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/scene/DistanceMeasureTool.tsx",
+      "source_line_count": 256,
+      "nonblank_line_count": 232,
+      "sha256": "23145b72dfd84b4c44611323540666eadd5ae124c3f8937399bcece89bf80da9",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/scene/FractureNetwork.tsx",
+      "source_line_count": 1207,
+      "nonblank_line_count": 1107,
+      "sha256": "698b666c605f2f18567d356dff063e87d4bf4118d045a0f885afc67dc06a156a",
+      "classification": "煤矿使用的共用源码，按完整文件计量（含未启用的其他场景分支）"
+    },
+    {
+      "path": "src/components/scene/HighlightRegion.tsx",
+      "source_line_count": 56,
+      "nonblank_line_count": 53,
+      "sha256": "cab7aeea345486674ae3811461ae30451655a37d19b64918cc0d49285cbed57b",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/scene/MeasurementSnapIndicator.tsx",
+      "source_line_count": 45,
+      "nonblank_line_count": 42,
+      "sha256": "0819aae754bd0ba2e20490e62c7f01fd8043d6f3ccdc7346d2851699790fcee6",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/scene/MonitorMarkers.tsx",
+      "source_line_count": 47,
+      "nonblank_line_count": 44,
+      "sha256": "5d9defede54abd206589f6a39fd8a8f47388daad3c7c67e0c93afef3af7205e6",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/scene/PlaybackController.tsx",
+      "source_line_count": 178,
+      "nonblank_line_count": 167,
+      "sha256": "de083f72cdc3798898273cbf5a8a7b9e734f43e92f982e1bace1e98bbf098e4b",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/scene/POIMarkers.tsx",
+      "source_line_count": 119,
+      "nonblank_line_count": 108,
+      "sha256": "a3f78f4b6d170e592240bef09beeff1230788566080f827bf658af154b2aba0e",
+      "classification": "煤矿使用的共用源码，按完整文件计量（含未启用的其他场景分支）"
+    },
+    {
+      "path": "src/components/scene/PotreeViewer.tsx",
+      "source_line_count": 401,
+      "nonblank_line_count": 350,
+      "sha256": "5cbac4732d2a0280a438a2121863a57b8d3ae09f8ce0686373744971996a9cdb",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/scene/ProfileLineTool.tsx",
+      "source_line_count": 572,
+      "nonblank_line_count": 521,
+      "sha256": "6d408e11cc158fbbcd3c05f6cafcfe22fa1ab58206b11b5223e43efe7eb5db32",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/scene/RobotDetailDialog.tsx",
+      "source_line_count": 137,
+      "nonblank_line_count": 125,
+      "sha256": "6efa64b20cf7c08c40a2bfe8e4dc822d95db37a218bf933a57e8886d58eff385",
+      "classification": "煤矿使用的共用源码，按完整文件计量（含未启用的其他场景分支）"
+    },
+    {
+      "path": "src/components/scene/RobotMarkers.tsx",
+      "source_line_count": 301,
+      "nonblank_line_count": 269,
+      "sha256": "2fe3284e776a180e8014e6df5cbcb7013fcbdd91200950a0532eaa306e6cb6bf",
+      "classification": "煤矿使用的共用源码，按完整文件计量（含未启用的其他场景分支）"
+    },
+    {
+      "path": "src/components/scene/RockMass.tsx",
+      "source_line_count": 248,
+      "nonblank_line_count": 225,
+      "sha256": "8c555e882603fd519ba03fc0dbbe3f2937438f8271dc26fa766e4c207d853fa0",
+      "classification": "煤矿使用的共用源码，按完整文件计量（含未启用的其他场景分支）"
+    },
+    {
+      "path": "src/components/scene/ScenarioStructureLayer.tsx",
+      "source_line_count": 547,
+      "nonblank_line_count": 517,
+      "sha256": "85b2280b8fae1cfdcec2929fdef5b9ec470369dcc5ff292ae7e5028e2b4aaa72",
+      "classification": "煤矿使用的共用源码，按完整文件计量（含未启用的其他场景分支）"
+    },
+    {
+      "path": "src/components/scene/Scene3DCanvas.tsx",
+      "source_line_count": 1211,
+      "nonblank_line_count": 1108,
+      "sha256": "efd3342c4bb768831daad4b3ea7111cccc8c1be125d206f2d543bf0ab6a270e2",
+      "classification": "煤矿使用的共用源码，按完整文件计量（含未启用的其他场景分支）"
+    },
+    {
+      "path": "src/components/scene/SceneErrorBoundary.tsx",
+      "source_line_count": 49,
+      "nonblank_line_count": 44,
+      "sha256": "cc3d22126cfc38b8b01b1d3fc521af7a4d210e4b77ea3296daf018dd91d83e68",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/scene/TextAnnotationTool.tsx",
+      "source_line_count": 113,
+      "nonblank_line_count": 102,
+      "sha256": "2e785ee45f2401babc4d045b7d4758f4c9aa051d25a6df429a102c948e865296",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/scene/useCanvasInteraction.ts",
+      "source_line_count": 216,
+      "nonblank_line_count": 197,
+      "sha256": "b3e45ddf3781925267e4174b2e2d7fb5461251e51f5456a8f01621c468042edc",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/scene/VolumeMeasure.tsx",
+      "source_line_count": 397,
+      "nonblank_line_count": 362,
+      "sha256": "8ff76b9aee1418c7a7b3c8a8b542766def9cb3f20041147dda1ebaf9974873f3",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/scene/WatermarkOverlay.tsx",
+      "source_line_count": 39,
+      "nonblank_line_count": 34,
+      "sha256": "d4aa3f7c87b0b3692975fb1b290ddab4b27cac3046436cc8ec11ead4af2e7b57",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/ui/badge.tsx",
+      "source_line_count": 28,
+      "nonblank_line_count": 24,
+      "sha256": "a2a6b81d78c811b6af9debec82a0aa236989495bb5fb58d13b8b01d16bf2cf76",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/ui/button.tsx",
+      "source_line_count": 41,
+      "nonblank_line_count": 37,
+      "sha256": "b19c0a892c7371b07bcbe7c279dedbdcfbf4678db541365ef0b2782407767666",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/ui/card.tsx",
+      "source_line_count": 36,
+      "nonblank_line_count": 31,
+      "sha256": "8496b4139f7a0e3a575561b00c00d6b838bbb36964547a4ddf5ce27d1092c5b9",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/ui/dialog.tsx",
+      "source_line_count": 86,
+      "nonblank_line_count": 79,
+      "sha256": "4eea56de8617ad6fc95c80d10ff1f93953640e4e2804c6fa8e3d87f835a84a59",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/ui/progress.tsx",
+      "source_line_count": 22,
+      "nonblank_line_count": 20,
+      "sha256": "5f4dbb76a169b61abbedc2a9178eabf89885d48ea9e9467df4c485a11bdc6f98",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/ui/scroll-area.tsx",
+      "source_line_count": 43,
+      "nonblank_line_count": 40,
+      "sha256": "5be347143b20dfae902331edfc1234d4e31c69dc95f6430c4b8217388fbff1df",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/ui/separator.tsx",
+      "source_line_count": 23,
+      "nonblank_line_count": 21,
+      "sha256": "cf5205a47cde746aeaf0f568663bc6a97868b865ef45c893bfb568e875d675ed",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/ui/Skeleton.tsx",
+      "source_line_count": 47,
+      "nonblank_line_count": 43,
+      "sha256": "0e3744ff22ebbb5354f3c4b3628c8b063cbec409ec0d9aa3f8eddcd18b580795",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/ui/slider.tsx",
+      "source_line_count": 22,
+      "nonblank_line_count": 20,
+      "sha256": "024adeb72e14d1e0d5ad614f682296be6861a88b4a8e931c579e699817b1b24e",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/ui/switch.tsx",
+      "source_line_count": 28,
+      "nonblank_line_count": 26,
+      "sha256": "775f3a2ef051e8f83cd9d2d0107d3581b44f0f95c52ef9d43c5ea8a9aac1af65",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/components/ui/tooltip.tsx",
+      "source_line_count": 28,
+      "nonblank_line_count": 25,
+      "sha256": "fb8f0595acb56a2b7a852ebf6084e80f3ad729949a7ccd59e8b52d33331234e0",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/hooks/useAlerts.ts",
+      "source_line_count": 38,
+      "nonblank_line_count": 33,
+      "sha256": "7d4e41c45c3e0c191c5570e45b1905d4d446f7389c38c05acd22466b3f06c66e",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/hooks/usePOIs.ts",
+      "source_line_count": 52,
+      "nonblank_line_count": 42,
+      "sha256": "487737b8b5a8b4d75a19ba12d7aee190bb81d3c298de99b200bd9101953b95e7",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/hooks/useQuickCommands.ts",
+      "source_line_count": 22,
+      "nonblank_line_count": 17,
+      "sha256": "75d039a1a86a6a2902dd967072919e587ef697ee37c6b63b272fbba94ef1dba6",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/hooks/useRobots.ts",
+      "source_line_count": 278,
+      "nonblank_line_count": 243,
+      "sha256": "d9569c96d0c57efd85f2895abab9d34101bee075af8a622040cc89a56caa9823",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/hooks/useSceneNodes.ts",
+      "source_line_count": 55,
+      "nonblank_line_count": 45,
+      "sha256": "ffdc1582b2de5f163be91685c34544206e421838dd476f062eaf1da333f41ef0",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/hooks/useSceneStats.ts",
+      "source_line_count": 35,
+      "nonblank_line_count": 31,
+      "sha256": "4d7aeb49d65ea6ed07ac019dfe0895509ae6546846035215bab1b9b03a40932d",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/hooks/useSensorTrend.ts",
+      "source_line_count": 58,
+      "nonblank_line_count": 51,
+      "sha256": "74912fc013179de100153725e41ce44df25f0905837a0a479f65c1da20a3ef9c",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/lib/alertLocale.ts",
+      "source_line_count": 117,
+      "nonblank_line_count": 102,
+      "sha256": "0c87d46c839f62bd62dfd0f12b87ffec039f9088c4de18194497bae5d5263a5e",
+      "classification": "煤矿使用的共用源码，按完整文件计量（含未启用的其他场景分支）"
+    },
+    {
+      "path": "src/lib/exportCSV.ts",
+      "source_line_count": 168,
+      "nonblank_line_count": 154,
+      "sha256": "427ed7d0fa854663f1b136b944f765307bc018f4491b94c456799ac7be0b6b2b",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/lib/exportLAS.ts",
+      "source_line_count": 333,
+      "nonblank_line_count": 300,
+      "sha256": "4faa29e29c0c076566a4372430a3879f828421012b9615732de7f33772dda788",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/lib/exportOBJ.ts",
+      "source_line_count": 301,
+      "nonblank_line_count": 262,
+      "sha256": "f80783f2cdc3a23fe4f666d92a735c10061938f5ce26ac4f2566462406408d59",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/lib/llmSettings.ts",
+      "source_line_count": 48,
+      "nonblank_line_count": 41,
+      "sha256": "f479df9b5865fd8ef10c67cba5aea7b39c07444d2d7f0e3d55fa51fb93ad8199",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/lib/measurementPicking.ts",
+      "source_line_count": 90,
+      "nonblank_line_count": 80,
+      "sha256": "a83f741c163ec5719be7e2fe23fbcfc7d8d01e6fb28d9a99ef865288a16fd1cb",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/lib/mockAI.ts",
+      "source_line_count": 1128,
+      "nonblank_line_count": 1052,
+      "sha256": "bea2c19a45977c55c6ddf10b110954b1c763151a5cb2d1c3b5fbd23df7d65af8",
+      "classification": "煤矿使用的共用源码，按完整文件计量（含未启用的其他场景分支）"
+    },
+    {
+      "path": "src/lib/pdfExport.ts",
+      "source_line_count": 381,
+      "nonblank_line_count": 357,
+      "sha256": "420d993be8f17b3be36bd5e6cd33eca783f7e0d9c68856e592a5adf4cc8bc553",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/lib/playbackEngine.ts",
+      "source_line_count": 659,
+      "nonblank_line_count": 573,
+      "sha256": "873b39a595dd462e29b3326404f98d55fde77f90c1ce02c009823e855b240f93",
+      "classification": "煤矿使用的共用源码，按完整文件计量（含未启用的其他场景分支）"
+    },
+    {
+      "path": "src/lib/robotTelemetryCopy.ts",
+      "source_line_count": 57,
+      "nonblank_line_count": 54,
+      "sha256": "6378aa80354f76e6f02ec6de8b08b1b9505fdbac17f5ac1479ce000555ddaced",
+      "classification": "煤矿使用的共用源码，按完整文件计量（含未启用的其他场景分支）"
+    },
+    {
+      "path": "src/lib/scenarioSelectorCopy.ts",
+      "source_line_count": 53,
+      "nonblank_line_count": 48,
+      "sha256": "e7085918fce0369940487a891d8ec845ee552888977371d19bdc1a9428012653",
+      "classification": "煤矿使用的共用源码，按完整文件计量（含未启用的其他场景分支）"
+    },
+    {
+      "path": "src/lib/sceneColors.ts",
+      "source_line_count": 210,
+      "nonblank_line_count": 190,
+      "sha256": "2b9a69b1c40fec33e3698fd442daa4b5cd6155b24238a78efa2d175c45b4f721",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/lib/sceneControlCopy.ts",
+      "source_line_count": 67,
+      "nonblank_line_count": 58,
+      "sha256": "249a61ac43ae23bd2fcf15bdcc92f873c79e56979186a3a03717302246fcda5c",
+      "classification": "煤矿使用的共用源码，按完整文件计量（含未启用的其他场景分支）"
+    },
+    {
+      "path": "src/lib/sceneMeasureConfig.ts",
+      "source_line_count": 275,
+      "nonblank_line_count": 262,
+      "sha256": "8af85fd193ede478fd8198b79667b595b9eca0a79756d7ef0ce2e13d26702635",
+      "classification": "煤矿使用的共用源码，按完整文件计量（含未启用的其他场景分支）"
+    },
+    {
+      "path": "src/lib/sceneSemantics.ts",
+      "source_line_count": 500,
+      "nonblank_line_count": 481,
+      "sha256": "981e2aa289e1cc792d783700c863dad941dfa9c609dccdb1201923bb532fcca9",
+      "classification": "煤矿使用的共用源码，按完整文件计量（含未启用的其他场景分支）"
+    },
+    {
+      "path": "src/lib/sensorSanitizer.ts",
+      "source_line_count": 33,
+      "nonblank_line_count": 31,
+      "sha256": "17cf66b98c96ab53dc3973853b1f61613adcc99be114d853dc17fa81970499f2",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/lib/taskLocale.ts",
+      "source_line_count": 114,
+      "nonblank_line_count": 112,
+      "sha256": "713c52f26354d8bb7bc3310dd67cbacee9abccd113dcc7902cd57b918ca1beb8",
+      "classification": "煤矿使用的共用源码，按完整文件计量（含未启用的其他场景分支）"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "source_line_count": 6,
+      "nonblank_line_count": 5,
+      "sha256": "51bbf14cd1f84f49aab2e0dbee420137015d56b6677bb439e83a908cd292cce1",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "index.html",
+      "source_line_count": 18,
+      "nonblank_line_count": 18,
+      "sha256": "fe023f2aaf5ef12b13d44d479404f4ed0cdfe7a942955a23743f7a0ad940d050",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/data/alertDataGenerator.ts",
+      "source_line_count": 186,
+      "nonblank_line_count": 170,
+      "sha256": "dd1a1992984732d65de1edee7a01c996354b6fa8bc529cd24c147c1558864a59",
+      "classification": "煤矿使用的共用源码，按完整文件计量（含未启用的其他场景分支）"
+    },
+    {
+      "path": "src/data/anomalySeeding.ts",
+      "source_line_count": 147,
+      "nonblank_line_count": 141,
+      "sha256": "d4aa581552223803402ccedf38c20ac354cb17e7db7053b0c4e9a1d420acb64a",
+      "classification": "煤矿使用的共用源码，按完整文件计量（含未启用的其他场景分支）"
+    },
+    {
+      "path": "src/data/fractureDataGenerator.ts",
+      "source_line_count": 713,
+      "nonblank_line_count": 654,
+      "sha256": "d41da7f520e41fb98709f77453e8bc8d0e681c80c2642b2e725f8960e2916d06",
+      "classification": "煤矿使用的共用源码，按完整文件计量（含未启用的其他场景分支）"
+    },
+    {
+      "path": "src/data/mockDataGenerator.ts",
+      "source_line_count": 230,
+      "nonblank_line_count": 202,
+      "sha256": "d910904a8988c95f0de622900a4a0ed74c8ed79c5248ed4a70783c98db81ec1d",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/data/poiData.ts",
+      "source_line_count": 81,
+      "nonblank_line_count": 80,
+      "sha256": "a3c3edf3d0409fff506e4a52fe3ba54494eb5424fb74b8f0ae1cd092bc58d833",
+      "classification": "煤矿使用的共用源码，按完整文件计量（含未启用的其他场景分支）"
+    },
+    {
+      "path": "src/data/robotDataGenerator.ts",
+      "source_line_count": 594,
+      "nonblank_line_count": 545,
+      "sha256": "c10e1ef72fe1dda826ab5c48ac221605f7bae71f0d1e4e8e000a6a8d278d7afd",
+      "classification": "煤矿使用的共用源码，按完整文件计量（含未启用的其他场景分支）"
+    },
+    {
+      "path": "src/data/sensorTrendGenerator.ts",
+      "source_line_count": 249,
+      "nonblank_line_count": 220,
+      "sha256": "f66e94e9f10807b028f4cc2a534ecbd7b7c19ff01551bc6e455fe8953aba7f5e",
+      "classification": "煤矿使用的共用源码，按完整文件计量（含未启用的其他场景分支）"
+    },
+    {
+      "path": "src/domain/accessControl.ts",
+      "source_line_count": 38,
+      "nonblank_line_count": 34,
+      "sha256": "66d156a65f4fafdb61b524824f25c23e44a47703960d870c14f2b3842e035a1c",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/domain/aiActionPolicy.ts",
+      "source_line_count": 108,
+      "nonblank_line_count": 98,
+      "sha256": "2db5e784b525976427503b65a212ddf68d38a6cb92dd58b208df2ccd9bbd64e6",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/domain/exportHistory.ts",
+      "source_line_count": 44,
+      "nonblank_line_count": 39,
+      "sha256": "fe3d18af408655f931917e618ad2bb0fff1440afeaa8346596dab5b0de4750bc",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/domain/exportPreflight.ts",
+      "source_line_count": 83,
+      "nonblank_line_count": 72,
+      "sha256": "e04f739a01c199cd7393c514e796f97c03ceac1926307285b7c11f5ffa70643d",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/domain/findingCoverage.ts",
+      "source_line_count": 62,
+      "nonblank_line_count": 55,
+      "sha256": "dd2f7e929e9ccc79de01779ea84ed9156355784cb0181198a3603ff337b0b679",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/domain/findingFactory.ts",
+      "source_line_count": 115,
+      "nonblank_line_count": 106,
+      "sha256": "9b8defa3540e6b43f157b1417a422eeb3e005110cf7875ad2e3156a86438231e",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/domain/findingSchemas.ts",
+      "source_line_count": 37,
+      "nonblank_line_count": 33,
+      "sha256": "2c365cdb229f7a5cfda0fd2061c0b362e268ca992814a0f90c90219f9a270c65",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/domain/findingTypes.ts",
+      "source_line_count": 56,
+      "nonblank_line_count": 50,
+      "sha256": "06b09bb26d02f78579cf5cd74521c3f48add575e43b07a721fc8a02f13245f23",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/domain/i18nCatalog.ts",
+      "source_line_count": 433,
+      "nonblank_line_count": 429,
+      "sha256": "b7d810466472c21da5c6dff6b733a875ddd5eef321638e6f8cbc075dc55dd183",
+      "classification": "煤矿使用的共用源码，按完整文件计量（含未启用的其他场景分支）"
+    },
+    {
+      "path": "src/domain/missionHistory.ts",
+      "source_line_count": 79,
+      "nonblank_line_count": 69,
+      "sha256": "22c3a818fa33a4118a9a4c105b8384f5a4c3a1d05b47c3029c98afd223b2f8ca",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/domain/monitorInference.ts",
+      "source_line_count": 196,
+      "nonblank_line_count": 173,
+      "sha256": "0118c659609d69323d88575b7d4126e94db796599df1d66c92847227d4b3ade4",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/domain/riskSummary.ts",
+      "source_line_count": 242,
+      "nonblank_line_count": 233,
+      "sha256": "93361e93165ad77411cab2d18c4265321c1fb8422726046078d3e6a9193ecc6a",
+      "classification": "煤矿使用的共用源码，按完整文件计量（含未启用的其他场景分支）"
+    },
+    {
+      "path": "src/domain/roleDashboard.ts",
+      "source_line_count": 150,
+      "nonblank_line_count": 137,
+      "sha256": "86ced0a87c4a5ecdb2c3dc45a2fe95d1006add4537d81ffe61e43f86f4c73119",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/domain/sceneDataset.ts",
+      "source_line_count": 159,
+      "nonblank_line_count": 140,
+      "sha256": "d5da42dd28451ad005af0657cf1606db961d5581e2a493d3b2437a3bf88cd744",
+      "classification": "煤矿使用的共用源码，按完整文件计量（含未启用的其他场景分支）"
+    },
+    {
+      "path": "src/domain/sceneMetricSummary.ts",
+      "source_line_count": 51,
+      "nonblank_line_count": 46,
+      "sha256": "a96c908d7f769bd6246ba39d9d471002554464edf2845372e36b5240cc2a4fef",
+      "classification": "煤矿使用的共用源码，按完整文件计量（含未启用的其他场景分支）"
+    },
+    {
+      "path": "src/domain/topologyAudit.ts",
+      "source_line_count": 262,
+      "nonblank_line_count": 235,
+      "sha256": "d257142df50cfa0afd66c1fc768de6b51be36befcd61dc33e51de23c2d9984e8",
+      "classification": "煤矿使用的共用源码，按完整文件计量（含未启用的其他场景分支）"
+    },
+    {
+      "path": "src/types/api.ts",
+      "source_line_count": 167,
+      "nonblank_line_count": 149,
+      "sha256": "fc621d5ce3de30e3e73d15290214d37bb7d84854f170bb1ac8abe384fbe06fd7",
+      "classification": "煤矿使用的共用源码，按完整文件计量（含未启用的其他场景分支）"
+    },
+    {
+      "path": "src/types/index.ts",
+      "source_line_count": 337,
+      "nonblank_line_count": 303,
+      "sha256": "3051d892132612277f1b35e9f46d3341fb60435a6492b30e9bf82072e852577f",
+      "classification": "煤矿使用的共用源码，按完整文件计量（含未启用的其他场景分支）"
+    },
+    {
+      "path": "src/types/potree.d.ts",
+      "source_line_count": 93,
+      "nonblank_line_count": 84,
+      "sha256": "a4e8d8391e9d6b0f09c01e4255102af42c528ec24253e89e32f7280cdf4946be",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    },
+    {
+      "path": "src/index.css",
+      "source_line_count": 121,
+      "nonblank_line_count": 107,
+      "sha256": "f705a7086709511193d00c695e034e722ac027f073206afdef97f1fab762a42f",
+      "classification": "矿山及通用支撑源码，按完整文件计量"
+    }
+  ]
+}

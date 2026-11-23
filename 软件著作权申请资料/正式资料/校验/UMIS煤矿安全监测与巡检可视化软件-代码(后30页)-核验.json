@@ -1,0 +1,40 @@
+{
+  "file": "UMIS煤矿安全监测与巡检可视化软件-代码(后30页).docx",
+  "bytes": 42915,
+  "structural_errors": 0,
+  "theme_fonts": {
+    "major.latin": "Times New Roman",
+    "major.ea": "SimSun",
+    "major.cs": "Times New Roman",
+    "minor.latin": "Times New Roman",
+    "minor.ea": "SimSun",
+    "minor.cs": "Times New Roman"
+  },
+  "text_colors": [
+    "#000000"
+  ],
+  "paragraphs_read": 1650,
+  "format_issue_count": 2939,
+  "stats": {
+    "paragraphs": 1650,
+    "words": 5894,
+    "totalCharacters": 58554,
+    "emptyParagraphs": 0,
+    "consecutiveSpaces": 1272,
+    "oleObjects": 0,
+    "styleDistribution": {
+      "Normal": 1650
+    },
+    "fontUsage": {
+      "SimSun": 1650
+    },
+    "fontSizeUsage": {
+      "8pt": 1650
+    }
+  },
+  "visible_screenshot_placeholders": 0,
+  "native_pages": 30,
+  "native_page_count_verified": true,
+  "native_page_count_provider": "Microsoft Word for macOS 原生界面（只读）",
+  "exact_code_text_matches_draft": true
+}

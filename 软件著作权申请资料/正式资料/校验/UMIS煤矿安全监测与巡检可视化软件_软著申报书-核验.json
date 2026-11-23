@@ -1,0 +1,42 @@
+{
+  "file": "UMIS煤矿安全监测与巡检可视化软件_软著申报书.docx",
+  "bytes": 11794,
+  "structural_errors": 0,
+  "theme_fonts": {
+    "major.latin": "Times New Roman",
+    "major.ea": "SimSun",
+    "major.cs": "Times New Roman",
+    "minor.latin": "Times New Roman",
+    "minor.ea": "SimSun",
+    "minor.cs": "Times New Roman"
+  },
+  "text_colors": [
+    "#000000"
+  ],
+  "paragraphs_read": 101,
+  "format_issue_count": 4,
+  "stats": {
+    "paragraphs": 37,
+    "words": 40,
+    "totalCharacters": 1772,
+    "emptyParagraphs": 0,
+    "consecutiveSpaces": 0,
+    "oleObjects": 0,
+    "styleDistribution": {
+      "Normal": 26,
+      "Heading2": 9,
+      "Heading1": 2
+    },
+    "fontUsage": {
+      "SimSun": 37
+    },
+    "fontSizeUsage": {
+      "10.5pt": 26,
+      "12pt": 9,
+      "16pt": 1,
+      "15pt": 1
+    }
+  },
+  "visible_screenshot_placeholders": 0,
+  "native_pages": null
+}

@@ -1,0 +1,196 @@
+{
+  "officecli_version": "1.0.151",
+  "outputs": [
+    {
+      "file": "UMIS煤矿安全监测与巡检可视化软件_软著申报书.docx",
+      "bytes": 11794,
+      "structural_errors": 0,
+      "theme_fonts": {
+        "major.latin": "Times New Roman",
+        "major.ea": "SimSun",
+        "major.cs": "Times New Roman",
+        "minor.latin": "Times New Roman",
+        "minor.ea": "SimSun",
+        "minor.cs": "Times New Roman"
+      },
+      "text_colors": [
+        "#000000"
+      ],
+      "paragraphs_read": 101,
+      "format_issue_count": 4,
+      "stats": {
+        "paragraphs": 37,
+        "words": 40,
+        "totalCharacters": 1772,
+        "emptyParagraphs": 0,
+        "consecutiveSpaces": 0,
+        "oleObjects": 0,
+        "styleDistribution": {
+          "Normal": 26,
+          "Heading2": 9,
+          "Heading1": 2
+        },
+        "fontUsage": {
+          "SimSun": 37
+        },
+        "fontSizeUsage": {
+          "10.5pt": 26,
+          "12pt": 9,
+          "16pt": 1,
+          "15pt": 1
+        }
+      },
+      "visible_screenshot_placeholders": 0,
+      "native_pages": 4,
+      "native_page_count_verified": true,
+      "native_page_count_provider": "Microsoft Word for macOS 原生界面（只读）"
+    },
+    {
+      "file": "UMIS煤矿安全监测与巡检可视化软件_操作手册.docx",
+      "bytes": 25213,
+      "structural_errors": 0,
+      "theme_fonts": {
+        "major.latin": "Times New Roman",
+        "major.ea": "SimSun",
+        "major.cs": "Times New Roman",
+        "minor.latin": "Times New Roman",
+        "minor.ea": "SimSun",
+        "minor.cs": "Times New Roman"
+      },
+      "text_colors": [
+        "#000000"
+      ],
+      "paragraphs_read": 193,
+      "format_issue_count": 5,
+      "stats": {
+        "paragraphs": 131,
+        "words": 131,
+        "totalCharacters": 10416,
+        "emptyParagraphs": 0,
+        "consecutiveSpaces": 0,
+        "oleObjects": 0,
+        "styleDistribution": {
+          "Normal": 102,
+          "Heading2": 23,
+          "Heading3": 5,
+          "Heading1": 1
+        },
+        "fontUsage": {
+          "SimSun": 131
+        },
+        "fontSizeUsage": {
+          "10.5pt": 107,
+          "12pt": 23,
+          "16pt": 1
+        }
+      },
+      "visible_screenshot_placeholders": 16,
+      "native_pages": 11,
+      "native_page_count_verified": true,
+      "native_page_count_provider": "Microsoft Word for macOS 原生界面（只读）"
+    },
+    {
+      "file": "UMIS煤矿安全监测与巡检可视化软件-代码(前30页).docx",
+      "bytes": 46463,
+      "structural_errors": 0,
+      "theme_fonts": {
+        "major.latin": "Times New Roman",
+        "major.ea": "SimSun",
+        "major.cs": "Times New Roman",
+        "minor.latin": "Times New Roman",
+        "minor.ea": "SimSun",
+        "minor.cs": "Times New Roman"
+      },
+      "text_colors": [
+        "#000000"
+      ],
+      "paragraphs_read": 1650,
+      "format_issue_count": 2866,
+      "stats": {
+        "paragraphs": 1650,
+        "words": 6492,
+        "totalCharacters": 65195,
+        "emptyParagraphs": 0,
+        "consecutiveSpaces": 1212,
+        "oleObjects": 0,
+        "styleDistribution": {
+          "Normal": 1650
+        },
+        "fontUsage": {
+          "SimSun": 1650
+        },
+        "fontSizeUsage": {
+          "8pt": 1650
+        }
+      },
+      "visible_screenshot_placeholders": 0,
+      "native_pages": 30,
+      "estimated_material_pages": 30,
+      "native_page_count_verified": true,
+      "native_page_count_provider": "Microsoft Word for macOS 原生界面（只读）",
+      "exact_code_text_matches_draft": true
+    },
+    {
+      "file": "UMIS煤矿安全监测与巡检可视化软件-代码(后30页).docx",
+      "bytes": 42915,
+      "structural_errors": 0,
+      "theme_fonts": {
+        "major.latin": "Times New Roman",
+        "major.ea": "SimSun",
+        "major.cs": "Times New Roman",
+        "minor.latin": "Times New Roman",
+        "minor.ea": "SimSun",
+        "minor.cs": "Times New Roman"
+      },
+      "text_colors": [
+        "#000000"
+      ],
+      "paragraphs_read": 1650,
+      "format_issue_count": 2939,
+      "stats": {
+        "paragraphs": 1650,
+        "words": 5894,
+        "totalCharacters": 58554,
+        "emptyParagraphs": 0,
+        "consecutiveSpaces": 1272,
+        "oleObjects": 0,
+        "styleDistribution": {
+          "Normal": 1650
+        },
+        "fontUsage": {
+          "SimSun": 1650
+        },
+        "fontSizeUsage": {
+          "8pt": 1650
+        }
+      },
+      "visible_screenshot_placeholders": 0,
+      "native_pages": 30,
+      "estimated_material_pages": 30,
+      "native_page_count_verified": true,
+      "native_page_count_provider": "Microsoft Word for macOS 原生界面（只读）",
+      "exact_code_text_matches_draft": true
+    }
+  ],
+  "native_review": {
+    "provider": "Microsoft Word for macOS 原生界面（只读）",
+    "method": "在本机Word中打开生成文件，观察状态栏实际总页数；代码后段页眉首编号为31。未更新外部引用域或修改文档内容。",
+    "page_counts": {
+      "UMIS煤矿安全监测与巡检可视化软件_软著申报书.docx": 4,
+      "UMIS煤矿安全监测与巡检可视化软件_操作手册.docx": 11,
+      "UMIS煤矿安全监测与巡检可视化软件-代码(前30页).docx": 30,
+      "UMIS煤矿安全监测与巡检可视化软件-代码(后30页).docx": 30
+    },
+    "ui_evidence": [
+      "申报书状态栏：第1页，共4页",
+      "操作手册状态栏：第1页，共11页",
+      "代码前段状态栏：第1页，共30页",
+      "代码后段状态栏：第1页，共30页；页眉起始31"
+    ],
+    "visual_check": [
+      "申报书第一页标题、共同著作权人、黑色文字、页眉及基本信息表格显示完整。",
+      "操作手册第一页标题、相关文档表及正文显示完整；未出现表格横向溢出。"
+    ],
+    "officecli_screenshot_note": "OfficeCLI截图路径未找到可用无头浏览器，改由已安装Microsoft Word原生界面进行只读版面复核；未安装额外软件。"
+  }
+}

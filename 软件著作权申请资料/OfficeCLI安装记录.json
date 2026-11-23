@@ -1,0 +1,13 @@
+{
+  "requested_version": "1.0.151",
+  "platform": "macOS ARM64",
+  "destination": "/Users/leo/.local/bin/officecli",
+  "source": "https://github.com/iOfficeAI/OfficeCLI/releases/download/v1.0.151/officecli-mac-arm64",
+  "download_sha256": "ff6834c0b4aa8a37ed78232373ed8f3acb656e1bbac4cb61ee475681cb32bec6",
+  "checksum_verified": true,
+  "signature_action": "existing signature verified",
+  "shell_path_updated": true,
+  "new_process_required": true,
+  "version_command_pending_restart": true,
+  "installed_at_utc": "2026-10-26T08:14:17+00:00"
+}

@@ -1,0 +1,4854 @@
+{
+  "success": true,
+  "data": {
+    "matches": 102,
+    "results": [
+      {
+        "path": "/body/p[@paraId=00100006]",
+        "type": "paragraph",
+        "text": "UMIS煤矿安全监测与巡检可视化软件",
+        "preview": "UMIS煤矿安全监测与巡检可视化软件",
+        "style": "Heading1",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100006",
+          "style": "Heading1",
+          "styleId": "Heading1",
+          "styleName": "Heading1",
+          "spaceAfter": "6pt",
+          "lineSpacing": "1.5x",
+          "lineRule": "auto",
+          "keepNext": true,
+          "widowControl": true,
+          "font.latin": "SimHei",
+          "font.ea": "SimHei",
+          "size": "18pt",
+          "bold": true,
+          "color": "#000000",
+          "effective.font.ascii": "SimHei",
+          "effective.font.eastAsia": "SimHei",
+          "effective.font.hAnsi": "SimHei",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/p[@paraId=00100006]/r[1]",
+            "type": "run",
+            "text": "UMIS煤矿安全监测与巡检可视化软件",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimHei",
+              "font.ea": "SimHei",
+              "size": "18pt",
+              "bold": true,
+              "color": "#000000",
+              "effective.font.ascii": "SimHei",
+              "effective.font.eastAsia": "SimHei",
+              "effective.font.hAnsi": "SimHei",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/p[@paraId=00100008]",
+        "type": "paragraph",
+        "text": "软件著作权登记申报书",
+        "preview": "软件著作权登记申报书",
+        "style": "Heading1",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100008",
+          "style": "Heading1",
+          "styleId": "Heading1",
+          "styleName": "Heading1",
+          "spaceAfter": "6pt",
+          "lineSpacing": "1.5x",
+          "lineRule": "auto",
+          "keepNext": true,
+          "widowControl": true,
+          "font.latin": "SimHei",
+          "font.ea": "SimHei",
+          "size": "18pt",
+          "bold": true,
+          "color": "#000000",
+          "effective.font.ascii": "SimHei",
+          "effective.font.eastAsia": "SimHei",
+          "effective.font.hAnsi": "SimHei",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/p[@paraId=00100008]/r[1]",
+            "type": "run",
+            "text": "软件著作权登记申报书",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimHei",
+              "font.ea": "SimHei",
+              "size": "18pt",
+              "bold": true,
+              "color": "#000000",
+              "effective.font.ascii": "SimHei",
+              "effective.font.eastAsia": "SimHei",
+              "effective.font.hAnsi": "SimHei",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/p[@paraId=0010000A]",
+        "type": "paragraph",
+        "text": "版本号：V1.0",
+        "preview": "版本号：V1.0",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "0010000A",
+          "align": "justify",
+          "spaceAfter": "6pt",
+          "lineSpacing": "1.5x",
+          "lineRule": "auto",
+          "firstLineChars": 200,
+          "widowControl": true,
+          "font.latin": "SimSun",
+          "font.ea": "SimSun",
+          "size": "10.5pt",
+          "color": "#000000",
+          "effective.font.ascii": "SimSun",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.hAnsi": "SimSun",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/p[@paraId=0010000A]/r[1]",
+            "type": "run",
+            "text": "版本号：V1.0",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimSun",
+              "font.ea": "SimSun",
+              "size": "10.5pt",
+              "color": "#000000",
+              "effective.font.ascii": "SimSun",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.hAnsi": "SimSun",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/p[@paraId=0010000C]",
+        "type": "paragraph",
+        "text": "著作权人：李开宇、周扬、韩飞腾",
+        "preview": "著作权人：李开宇、周扬、韩飞腾",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "0010000C",
+          "align": "justify",
+          "spaceAfter": "6pt",
+          "lineSpacing": "1.5x",
+          "lineRule": "auto",
+          "firstLineChars": 200,
+          "widowControl": true,
+          "font.latin": "SimSun",
+          "font.ea": "SimSun",
+          "size": "10.5pt",
+          "color": "#000000",
+          "effective.font.ascii": "SimSun",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.hAnsi": "SimSun",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/p[@paraId=0010000C]/r[1]",
+            "type": "run",
+            "text": "著作权人：李开宇、周扬、韩飞腾",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimSun",
+              "font.ea": "SimSun",
+              "size": "10.5pt",
+              "color": "#000000",
+              "effective.font.ascii": "SimSun",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.hAnsi": "SimSun",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/p[@paraId=0010000E]",
+        "type": "paragraph",
+        "text": "本资料按默认模拟数据、矿山系统范围编制。开发完成日期、发表状态及身份资料保留待填写；参考环境与系统拟填内容已在相应位置注明。",
+        "preview": "本资料按默认模拟数据、矿山系统范围编制。开发完成日期、发表状态及身份资料保留待填写；参考环境与系统拟...",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "0010000E",
+          "align": "justify",
+          "spaceAfter": "6pt",
+          "lineSpacing": "1.5x",
+          "lineRule": "auto",
+          "firstLineChars": 200,
+          "widowControl": true,
+          "font.latin": "SimSun",
+          "font.ea": "SimSun",
+          "size": "10.5pt",
+          "color": "#000000",
+          "effective.font.ascii": "SimSun",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.hAnsi": "SimSun",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/p[@paraId=0010000E]/r[1]",
+            "type": "run",
+            "text": "本资料按默认模拟数据、矿山系统范围编制。开发完成日期、发表状态及身份资料保留待填写；参考环境与系统拟填内容已在相应位置注明。",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimSun",
+              "font.ea": "SimSun",
+              "size": "10.5pt",
+              "color": "#000000",
+              "effective.font.ascii": "SimSun",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.hAnsi": "SimSun",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/p[@paraId=00100010]",
+        "type": "paragraph",
+        "text": "一、软件基本信息",
+        "preview": "一、软件基本信息",
+        "style": "Heading2",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100010",
+          "style": "Heading2",
+          "styleId": "Heading2",
+          "styleName": "Heading2",
+          "spaceAfter": "6pt",
+          "lineSpacing": "1.5x",
+          "lineRule": "auto",
+          "keepNext": true,
+          "widowControl": true,
+          "font.latin": "SimHei",
+          "font.ea": "SimHei",
+          "size": "16pt",
+          "bold": true,
+          "color": "#000000",
+          "effective.font.ascii": "SimHei",
+          "effective.font.eastAsia": "SimHei",
+          "effective.font.hAnsi": "SimHei",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/p[@paraId=00100010]/r[1]",
+            "type": "run",
+            "text": "一、软件基本信息",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimHei",
+              "font.ea": "SimHei",
+              "size": "16pt",
+              "bold": true,
+              "color": "#000000",
+              "effective.font.ascii": "SimHei",
+              "effective.font.eastAsia": "SimHei",
+              "effective.font.hAnsi": "SimHei",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[1]/tr[1]/tc[1]/p[@paraId=00100012]",
+        "type": "paragraph",
+        "text": "项目",
+        "preview": "项目",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100012",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[1]/tr[1]/tc[1]/p[@paraId=00100012]/r[1]",
+            "type": "run",
+            "text": "项目",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[1]/tr[1]/tc[2]/p[@paraId=00100014]",
+        "type": "paragraph",
+        "text": "内容",
+        "preview": "内容",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100014",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[1]/tr[1]/tc[2]/p[@paraId=00100014]/r[1]",
+            "type": "run",
+            "text": "内容",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[1]/tr[2]/tc[1]/p[@paraId=00100016]",
+        "type": "paragraph",
+        "text": "软件全称",
+        "preview": "软件全称",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100016",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[1]/tr[2]/tc[1]/p[@paraId=00100016]/r[1]",
+            "type": "run",
+            "text": "软件全称",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[1]/tr[2]/tc[2]/p[@paraId=00100018]",
+        "type": "paragraph",
+        "text": "UMIS煤矿安全监测与巡检可视化软件",
+        "preview": "UMIS煤矿安全监测与巡检可视化软件",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100018",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[1]/tr[2]/tc[2]/p[@paraId=00100018]/r[1]",
+            "type": "run",
+            "text": "UMIS煤矿安全监测与巡检可视化软件",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[1]/tr[3]/tc[1]/p[@paraId=0010001A]",
+        "type": "paragraph",
+        "text": "软件简称",
+        "preview": "软件简称",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "0010001A",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[1]/tr[3]/tc[1]/p[@paraId=0010001A]/r[1]",
+            "type": "run",
+            "text": "软件简称",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[1]/tr[3]/tc[2]/p[@paraId=0010001C]",
+        "type": "paragraph",
+        "text": "UMIS",
+        "preview": "UMIS",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "0010001C",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[1]/tr[3]/tc[2]/p[@paraId=0010001C]/r[1]",
+            "type": "run",
+            "text": "UMIS",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[1]/tr[4]/tc[1]/p[@paraId=0010001E]",
+        "type": "paragraph",
+        "text": "版本号",
+        "preview": "版本号",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "0010001E",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[1]/tr[4]/tc[1]/p[@paraId=0010001E]/r[1]",
+            "type": "run",
+            "text": "版本号",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[1]/tr[4]/tc[2]/p[@paraId=00100020]",
+        "type": "paragraph",
+        "text": "V1.0",
+        "preview": "V1.0",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100020",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[1]/tr[4]/tc[2]/p[@paraId=00100020]/r[1]",
+            "type": "run",
+            "text": "V1.0",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[1]/tr[5]/tc[1]/p[@paraId=00100022]",
+        "type": "paragraph",
+        "text": "软件分类",
+        "preview": "软件分类",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100022",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[1]/tr[5]/tc[1]/p[@paraId=00100022]/r[1]",
+            "type": "run",
+            "text": "软件分类",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[1]/tr[5]/tc[2]/p[@paraId=00100024]",
+        "type": "paragraph",
+        "text": "应用软件",
+        "preview": "应用软件",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100024",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[1]/tr[5]/tc[2]/p[@paraId=00100024]/r[1]",
+            "type": "run",
+            "text": "应用软件",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[1]/tr[6]/tc[1]/p[@paraId=00100026]",
+        "type": "paragraph",
+        "text": "开发完成日期",
+        "preview": "开发完成日期",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100026",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[1]/tr[6]/tc[1]/p[@paraId=00100026]/r[1]",
+            "type": "run",
+            "text": "开发完成日期",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[1]/tr[6]/tc[2]/p[@paraId=00100028]",
+        "type": "paragraph",
+        "text": "待填写（YYYY-MM-DD）",
+        "preview": "待填写（YYYY-MM-DD）",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100028",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[1]/tr[6]/tc[2]/p[@paraId=00100028]/r[1]",
+            "type": "run",
+            "text": "待填写（YYYY-MM-DD）",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[1]/tr[7]/tc[1]/p[@paraId=0010002A]",
+        "type": "paragraph",
+        "text": "开发方式",
+        "preview": "开发方式",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "0010002A",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[1]/tr[7]/tc[1]/p[@paraId=0010002A]/r[1]",
+            "type": "run",
+            "text": "开发方式",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[1]/tr[7]/tc[2]/p[@paraId=0010002C]",
+        "type": "paragraph",
+        "text": "合作开发",
+        "preview": "合作开发",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "0010002C",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[1]/tr[7]/tc[2]/p[@paraId=0010002C]/r[1]",
+            "type": "run",
+            "text": "合作开发",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[1]/tr[8]/tc[1]/p[@paraId=0010002E]",
+        "type": "paragraph",
+        "text": "软件说明",
+        "preview": "软件说明",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "0010002E",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[1]/tr[8]/tc[1]/p[@paraId=0010002E]/r[1]",
+            "type": "run",
+            "text": "软件说明",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[1]/tr[8]/tc[2]/p[@paraId=00100030]",
+        "type": "paragraph",
+        "text": "原创",
+        "preview": "原创",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100030",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[1]/tr[8]/tc[2]/p[@paraId=00100030]/r[1]",
+            "type": "run",
+            "text": "原创",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[1]/tr[9]/tc[1]/p[@paraId=00100032]",
+        "type": "paragraph",
+        "text": "发表状态",
+        "preview": "发表状态",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100032",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[1]/tr[9]/tc[1]/p[@paraId=00100032]/r[1]",
+            "type": "run",
+            "text": "发表状态",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[1]/tr[9]/tc[2]/p[@paraId=00100034]",
+        "type": "paragraph",
+        "text": "待填写（已发表/未发表）",
+        "preview": "待填写（已发表/未发表）",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100034",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[1]/tr[9]/tc[2]/p[@paraId=00100034]/r[1]",
+            "type": "run",
+            "text": "待填写（已发表/未发表）",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[1]/tr[10]/tc[1]/p[@paraId=00100036]",
+        "type": "paragraph",
+        "text": "首次发表日期",
+        "preview": "首次发表日期",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100036",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[1]/tr[10]/tc[1]/p[@paraId=00100036]/r[1]",
+            "type": "run",
+            "text": "首次发表日期",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[1]/tr[10]/tc[2]/p[@paraId=00100038]",
+        "type": "paragraph",
+        "text": "待填写（已发表时填写，未发表留空）",
+        "preview": "待填写（已发表时填写，未发表留空）",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100038",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[1]/tr[10]/tc[2]/p[@paraId=00100038]/r[1]",
+            "type": "run",
+            "text": "待填写（已发表时填写，未发表留空）",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[1]/tr[11]/tc[1]/p[@paraId=0010003A]",
+        "type": "paragraph",
+        "text": "著作权人",
+        "preview": "著作权人",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "0010003A",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[1]/tr[11]/tc[1]/p[@paraId=0010003A]/r[1]",
+            "type": "run",
+            "text": "著作权人",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[1]/tr[11]/tc[2]/p[@paraId=0010003C]",
+        "type": "paragraph",
+        "text": "李开宇、周扬、韩飞腾",
+        "preview": "李开宇、周扬、韩飞腾",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "0010003C",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[1]/tr[11]/tc[2]/p[@paraId=0010003C]/r[1]",
+            "type": "run",
+            "text": "李开宇、周扬、韩飞腾",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[1]/tr[12]/tc[1]/p[@paraId=0010003E]",
+        "type": "paragraph",
+        "text": "权利范围",
+        "preview": "权利范围",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "0010003E",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[1]/tr[12]/tc[1]/p[@paraId=0010003E]/r[1]",
+            "type": "run",
+            "text": "权利范围",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[1]/tr[12]/tc[2]/p[@paraId=00100040]",
+        "type": "paragraph",
+        "text": "全部权利",
+        "preview": "全部权利",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100040",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[1]/tr[12]/tc[2]/p[@paraId=00100040]/r[1]",
+            "type": "run",
+            "text": "全部权利",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[1]/tr[13]/tc[1]/p[@paraId=00100042]",
+        "type": "paragraph",
+        "text": "权利取得方式",
+        "preview": "权利取得方式",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100042",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[1]/tr[13]/tc[1]/p[@paraId=00100042]/r[1]",
+            "type": "run",
+            "text": "权利取得方式",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[1]/tr[13]/tc[2]/p[@paraId=00100044]",
+        "type": "paragraph",
+        "text": "原始取得",
+        "preview": "原始取得",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100044",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[1]/tr[13]/tc[2]/p[@paraId=00100044]/r[1]",
+            "type": "run",
+            "text": "原始取得",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/p[@paraId=00100046]",
+        "type": "paragraph",
+        "text": "二、著作权人信息",
+        "preview": "二、著作权人信息",
+        "style": "Heading2",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100046",
+          "style": "Heading2",
+          "styleId": "Heading2",
+          "styleName": "Heading2",
+          "spaceAfter": "6pt",
+          "lineSpacing": "1.5x",
+          "lineRule": "auto",
+          "keepNext": true,
+          "widowControl": true,
+          "font.latin": "SimHei",
+          "font.ea": "SimHei",
+          "size": "16pt",
+          "bold": true,
+          "color": "#000000",
+          "effective.font.ascii": "SimHei",
+          "effective.font.eastAsia": "SimHei",
+          "effective.font.hAnsi": "SimHei",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/p[@paraId=00100046]/r[1]",
+            "type": "run",
+            "text": "二、著作权人信息",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimHei",
+              "font.ea": "SimHei",
+              "size": "16pt",
+              "bold": true,
+              "color": "#000000",
+              "effective.font.ascii": "SimHei",
+              "effective.font.eastAsia": "SimHei",
+              "effective.font.hAnsi": "SimHei",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[2]/tr[1]/tc[1]/p[@paraId=00100048]",
+        "type": "paragraph",
+        "text": "姓名",
+        "preview": "姓名",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100048",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[2]/tr[1]/tc[1]/p[@paraId=00100048]/r[1]",
+            "type": "run",
+            "text": "姓名",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[2]/tr[1]/tc[2]/p[@paraId=0010004A]",
+        "type": "paragraph",
+        "text": "申报列示",
+        "preview": "申报列示",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "0010004A",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[2]/tr[1]/tc[2]/p[@paraId=0010004A]/r[1]",
+            "type": "run",
+            "text": "申报列示",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[2]/tr[1]/tc[3]/p[@paraId=0010004C]",
+        "type": "paragraph",
+        "text": "身份资料",
+        "preview": "身份资料",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "0010004C",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[2]/tr[1]/tc[3]/p[@paraId=0010004C]/r[1]",
+            "type": "run",
+            "text": "身份资料",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[2]/tr[2]/tc[1]/p[@paraId=0010004E]",
+        "type": "paragraph",
+        "text": "李开宇",
+        "preview": "李开宇",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "0010004E",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[2]/tr[2]/tc[1]/p[@paraId=0010004E]/r[1]",
+            "type": "run",
+            "text": "李开宇",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[2]/tr[2]/tc[2]/p[@paraId=00100050]",
+        "type": "paragraph",
+        "text": "共同著作权人",
+        "preview": "共同著作权人",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100050",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[2]/tr[2]/tc[2]/p[@paraId=00100050]/r[1]",
+            "type": "run",
+            "text": "共同著作权人",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[2]/tr[2]/tc[3]/p[@paraId=00100052]",
+        "type": "paragraph",
+        "text": "国家、省市及证件资料待补录",
+        "preview": "国家、省市及证件资料待补录",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100052",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[2]/tr[2]/tc[3]/p[@paraId=00100052]/r[1]",
+            "type": "run",
+            "text": "国家、省市及证件资料待补录",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[2]/tr[3]/tc[1]/p[@paraId=00100054]",
+        "type": "paragraph",
+        "text": "周扬",
+        "preview": "周扬",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100054",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[2]/tr[3]/tc[1]/p[@paraId=00100054]/r[1]",
+            "type": "run",
+            "text": "周扬",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[2]/tr[3]/tc[2]/p[@paraId=00100056]",
+        "type": "paragraph",
+        "text": "共同著作权人",
+        "preview": "共同著作权人",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100056",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[2]/tr[3]/tc[2]/p[@paraId=00100056]/r[1]",
+            "type": "run",
+            "text": "共同著作权人",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[2]/tr[3]/tc[3]/p[@paraId=00100058]",
+        "type": "paragraph",
+        "text": "国家、省市及证件资料待补录",
+        "preview": "国家、省市及证件资料待补录",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100058",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[2]/tr[3]/tc[3]/p[@paraId=00100058]/r[1]",
+            "type": "run",
+            "text": "国家、省市及证件资料待补录",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[2]/tr[4]/tc[1]/p[@paraId=0010005A]",
+        "type": "paragraph",
+        "text": "韩飞腾",
+        "preview": "韩飞腾",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "0010005A",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[2]/tr[4]/tc[1]/p[@paraId=0010005A]/r[1]",
+            "type": "run",
+            "text": "韩飞腾",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[2]/tr[4]/tc[2]/p[@paraId=0010005C]",
+        "type": "paragraph",
+        "text": "共同著作权人",
+        "preview": "共同著作权人",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "0010005C",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[2]/tr[4]/tc[2]/p[@paraId=0010005C]/r[1]",
+            "type": "run",
+            "text": "共同著作权人",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[2]/tr[4]/tc[3]/p[@paraId=0010005E]",
+        "type": "paragraph",
+        "text": "国家、省市及证件资料待补录",
+        "preview": "国家、省市及证件资料待补录",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "0010005E",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[2]/tr[4]/tc[3]/p[@paraId=0010005E]/r[1]",
+            "type": "run",
+            "text": "国家、省市及证件资料待补录",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/p[@paraId=00100060]",
+        "type": "paragraph",
+        "text": "开发方式按合作开发拟填，软件说明按原创、权利范围按全部权利、取得方式按原始取得拟填。上述安排来源于系统补全委托，实际权属以权利人确认及相关资料为准。",
+        "preview": "开发方式按合作开发拟填，软件说明按原创、权利范围按全部权利、取得方式按原始取得拟填。上述安排来源于系...",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100060",
+          "align": "justify",
+          "spaceAfter": "6pt",
+          "lineSpacing": "1.5x",
+          "lineRule": "auto",
+          "firstLineChars": 200,
+          "widowControl": true,
+          "font.latin": "SimSun",
+          "font.ea": "SimSun",
+          "size": "10.5pt",
+          "color": "#000000",
+          "effective.font.ascii": "SimSun",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.hAnsi": "SimSun",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/p[@paraId=00100060]/r[1]",
+            "type": "run",
+            "text": "开发方式按合作开发拟填，软件说明按原创、权利范围按全部权利、取得方式按原始取得拟填。上述安排来源于系统补全委托，实际权属以权利人确认及相关资料为准。",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimSun",
+              "font.ea": "SimSun",
+              "size": "10.5pt",
+              "color": "#000000",
+              "effective.font.ascii": "SimSun",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.hAnsi": "SimSun",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/p[@paraId=00100062]",
+        "type": "paragraph",
+        "text": "三、开发与运行环境",
+        "preview": "三、开发与运行环境",
+        "style": "Heading2",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100062",
+          "style": "Heading2",
+          "styleId": "Heading2",
+          "styleName": "Heading2",
+          "spaceAfter": "6pt",
+          "lineSpacing": "1.5x",
+          "lineRule": "auto",
+          "keepNext": true,
+          "widowControl": true,
+          "font.latin": "SimHei",
+          "font.ea": "SimHei",
+          "size": "16pt",
+          "bold": true,
+          "color": "#000000",
+          "effective.font.ascii": "SimHei",
+          "effective.font.eastAsia": "SimHei",
+          "effective.font.hAnsi": "SimHei",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/p[@paraId=00100062]/r[1]",
+            "type": "run",
+            "text": "三、开发与运行环境",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimHei",
+              "font.ea": "SimHei",
+              "size": "16pt",
+              "bold": true,
+              "color": "#000000",
+              "effective.font.ascii": "SimHei",
+              "effective.font.eastAsia": "SimHei",
+              "effective.font.hAnsi": "SimHei",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[3]/tr[1]/tc[1]/p[@paraId=00100064]",
+        "type": "paragraph",
+        "text": "项目",
+        "preview": "项目",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100064",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[3]/tr[1]/tc[1]/p[@paraId=00100064]/r[1]",
+            "type": "run",
+            "text": "项目",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[3]/tr[1]/tc[2]/p[@paraId=00100066]",
+        "type": "paragraph",
+        "text": "拟填内容",
+        "preview": "拟填内容",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100066",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[3]/tr[1]/tc[2]/p[@paraId=00100066]/r[1]",
+            "type": "run",
+            "text": "拟填内容",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[3]/tr[2]/tc[1]/p[@paraId=00100068]",
+        "type": "paragraph",
+        "text": "开发的硬件环境",
+        "preview": "开发的硬件环境",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100068",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[3]/tr[2]/tc[1]/p[@paraId=00100068]/r[1]",
+            "type": "run",
+            "text": "开发的硬件环境",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[3]/tr[2]/tc[2]/p[@paraId=0010006A]",
+        "type": "paragraph",
+        "text": "Apple M2（8核）、24GB内存",
+        "preview": "Apple M2（8核）、24GB内存",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "0010006A",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[3]/tr[2]/tc[2]/p[@paraId=0010006A]/r[1]",
+            "type": "run",
+            "text": "Apple M2（8核）、24GB内存",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[3]/tr[3]/tc[1]/p[@paraId=0010006C]",
+        "type": "paragraph",
+        "text": "运行的硬件环境",
+        "preview": "运行的硬件环境",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "0010006C",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[3]/tr[3]/tc[1]/p[@paraId=0010006C]/r[1]",
+            "type": "run",
+            "text": "运行的硬件环境",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[3]/tr[3]/tc[2]/p[@paraId=0010006E]",
+        "type": "paragraph",
+        "text": "Apple M2（8核）、24GB内存",
+        "preview": "Apple M2（8核）、24GB内存",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "0010006E",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[3]/tr[3]/tc[2]/p[@paraId=0010006E]/r[1]",
+            "type": "run",
+            "text": "Apple M2（8核）、24GB内存",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[3]/tr[4]/tc[1]/p[@paraId=00100070]",
+        "type": "paragraph",
+        "text": "开发该软件的操作系统",
+        "preview": "开发该软件的操作系统",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100070",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[3]/tr[4]/tc[1]/p[@paraId=00100070]/r[1]",
+            "type": "run",
+            "text": "开发该软件的操作系统",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[3]/tr[4]/tc[2]/p[@paraId=00100072]",
+        "type": "paragraph",
+        "text": "macOS 15.7.2",
+        "preview": "macOS 15.7.2",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100072",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[3]/tr[4]/tc[2]/p[@paraId=00100072]/r[1]",
+            "type": "run",
+            "text": "macOS 15.7.2",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[3]/tr[5]/tc[1]/p[@paraId=00100074]",
+        "type": "paragraph",
+        "text": "软件开发环境 / 开发工具",
+        "preview": "软件开发环境 / 开发工具",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100074",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[3]/tr[5]/tc[1]/p[@paraId=00100074]/r[1]",
+            "type": "run",
+            "text": "软件开发环境 / 开发工具",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[3]/tr[5]/tc[2]/p[@paraId=00100076]",
+        "type": "paragraph",
+        "text": "开发环境:macOS15.7.2/开发工具:VS Code",
+        "preview": "开发环境:macOS15.7.2/开发工具:VS Code",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100076",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[3]/tr[5]/tc[2]/p[@paraId=00100076]/r[1]",
+            "type": "run",
+            "text": "开发环境:macOS15.7.2/开发工具:VS Code",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[3]/tr[6]/tc[1]/p[@paraId=00100078]",
+        "type": "paragraph",
+        "text": "该软件的运行平台 / 操作系统",
+        "preview": "该软件的运行平台 / 操作系统",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100078",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[3]/tr[6]/tc[1]/p[@paraId=00100078]/r[1]",
+            "type": "run",
+            "text": "该软件的运行平台 / 操作系统",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[3]/tr[6]/tc[2]/p[@paraId=0010007A]",
+        "type": "paragraph",
+        "text": "macOS 15.7.2、支持WebGL的桌面浏览器",
+        "preview": "macOS 15.7.2、支持WebGL的桌面浏览器",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "0010007A",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[3]/tr[6]/tc[2]/p[@paraId=0010007A]/r[1]",
+            "type": "run",
+            "text": "macOS 15.7.2、支持WebGL的桌面浏览器",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[3]/tr[7]/tc[1]/p[@paraId=0010007C]",
+        "type": "paragraph",
+        "text": "软件运行支撑环境 / 支持软件",
+        "preview": "软件运行支撑环境 / 支持软件",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "0010007C",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[3]/tr[7]/tc[1]/p[@paraId=0010007C]/r[1]",
+            "type": "run",
+            "text": "软件运行支撑环境 / 支持软件",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[3]/tr[7]/tc[2]/p[@paraId=0010007E]",
+        "type": "paragraph",
+        "text": "支持WebGL的桌面浏览器、HTTP服务；本地启动用Node.js 18+、npm",
+        "preview": "支持WebGL的桌面浏览器、HTTP服务；本地启动用Node.js 18+、npm",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "0010007E",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[3]/tr[7]/tc[2]/p[@paraId=0010007E]/r[1]",
+            "type": "run",
+            "text": "支持WebGL的桌面浏览器、HTTP服务；本地启动用Node.js 18+、npm",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[3]/tr[8]/tc[1]/p[@paraId=00100080]",
+        "type": "paragraph",
+        "text": "编程语言",
+        "preview": "编程语言",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100080",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[3]/tr[8]/tc[1]/p[@paraId=00100080]/r[1]",
+            "type": "run",
+            "text": "编程语言",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[3]/tr[8]/tc[2]/p[@paraId=00100082]",
+        "type": "paragraph",
+        "text": "TypeScript、HTML、CSS",
+        "preview": "TypeScript、HTML、CSS",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100082",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[3]/tr[8]/tc[2]/p[@paraId=00100082]/r[1]",
+            "type": "run",
+            "text": "TypeScript、HTML、CSS",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/p[@paraId=00100084]",
+        "type": "paragraph",
+        "text": "硬件和系统拟用当前设备检测值：Apple M2、8核CPU、24GB内存、macOS 15.7.2。开发工具VS Code为填写建议。该参考配置不作为已经验证的最低运行配置或历史开发证明。默认模拟模式通过网页运行，真实数据、图像推理及外部问答服务需要分别配置。",
+        "preview": "硬件和系统拟用当前设备检测值：Apple M2、8核CPU、24GB内存、macOS 15.7.2。...",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100084",
+          "align": "justify",
+          "spaceAfter": "6pt",
+          "lineSpacing": "1.5x",
+          "lineRule": "auto",
+          "firstLineChars": 200,
+          "widowControl": true,
+          "font.latin": "SimSun",
+          "font.ea": "SimSun",
+          "size": "10.5pt",
+          "color": "#000000",
+          "effective.font.ascii": "SimSun",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.hAnsi": "SimSun",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/p[@paraId=00100084]/r[1]",
+            "type": "run",
+            "text": "硬件和系统拟用当前设备检测值：Apple M2、8核CPU、24GB内存、macOS 15.7.2。开发工具VS Code为填写建议。该参考配置不作为已经验证的最低运行配置或历史开发证明。默认模拟模式通过网页运行，真实数据、图像推理及外部问答服务需要分别配置。",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimSun",
+              "font.ea": "SimSun",
+              "size": "10.5pt",
+              "color": "#000000",
+              "effective.font.ascii": "SimSun",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.hAnsi": "SimSun",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/p[@paraId=00100086]",
+        "type": "paragraph",
+        "text": "四、开发目的与面向领域",
+        "preview": "四、开发目的与面向领域",
+        "style": "Heading2",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100086",
+          "style": "Heading2",
+          "styleId": "Heading2",
+          "styleName": "Heading2",
+          "spaceAfter": "6pt",
+          "lineSpacing": "1.5x",
+          "lineRule": "auto",
+          "keepNext": true,
+          "widowControl": true,
+          "font.latin": "SimHei",
+          "font.ea": "SimHei",
+          "size": "16pt",
+          "bold": true,
+          "color": "#000000",
+          "effective.font.ascii": "SimHei",
+          "effective.font.eastAsia": "SimHei",
+          "effective.font.hAnsi": "SimHei",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/p[@paraId=00100086]/r[1]",
+            "type": "run",
+            "text": "四、开发目的与面向领域",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimHei",
+              "font.ea": "SimHei",
+              "size": "16pt",
+              "bold": true,
+              "color": "#000000",
+              "effective.font.ascii": "SimHei",
+              "effective.font.eastAsia": "SimHei",
+              "effective.font.hAnsi": "SimHei",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/p[@paraId=00100088]",
+        "type": "paragraph",
+        "text": "集中展示煤矿巷道、瓦斯测点和巡检设备信息，辅助定位异常、核对证据并整理巡检成果。",
+        "preview": "集中展示煤矿巷道、瓦斯测点和巡检设备信息，辅助定位异常、核对证据并整理巡检成果。",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100088",
+          "align": "justify",
+          "spaceAfter": "6pt",
+          "lineSpacing": "1.5x",
+          "lineRule": "auto",
+          "firstLineChars": 200,
+          "widowControl": true,
+          "font.latin": "SimSun",
+          "font.ea": "SimSun",
+          "size": "10.5pt",
+          "color": "#000000",
+          "effective.font.ascii": "SimSun",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.hAnsi": "SimSun",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/p[@paraId=00100088]/r[1]",
+            "type": "run",
+            "text": "集中展示煤矿巷道、瓦斯测点和巡检设备信息，辅助定位异常、核对证据并整理巡检成果。",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimSun",
+              "font.ea": "SimSun",
+              "size": "10.5pt",
+              "color": "#000000",
+              "effective.font.ascii": "SimSun",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.hAnsi": "SimSun",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/p[@paraId=0010008A]",
+        "type": "paragraph",
+        "text": "面向领域：煤矿安全监测与巡检信息化。",
+        "preview": "面向领域：煤矿安全监测与巡检信息化。",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "0010008A",
+          "align": "justify",
+          "spaceAfter": "6pt",
+          "lineSpacing": "1.5x",
+          "lineRule": "auto",
+          "firstLineChars": 200,
+          "widowControl": true,
+          "font.latin": "SimSun",
+          "font.ea": "SimSun",
+          "size": "10.5pt",
+          "color": "#000000",
+          "effective.font.ascii": "SimSun",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.hAnsi": "SimSun",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/p[@paraId=0010008A]/r[1]",
+            "type": "run",
+            "text": "面向领域：煤矿安全监测与巡检信息化。",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimSun",
+              "font.ea": "SimSun",
+              "size": "10.5pt",
+              "color": "#000000",
+              "effective.font.ascii": "SimSun",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.hAnsi": "SimSun",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/p[@paraId=0010008C]",
+        "type": "paragraph",
+        "text": "五、软件主要功能",
+        "preview": "五、软件主要功能",
+        "style": "Heading2",
+        "childCount": 1,
+        "format": {
+          "paraId": "0010008C",
+          "style": "Heading2",
+          "styleId": "Heading2",
+          "styleName": "Heading2",
+          "spaceAfter": "6pt",
+          "lineSpacing": "1.5x",
+          "lineRule": "auto",
+          "keepNext": true,
+          "widowControl": true,
+          "font.latin": "SimHei",
+          "font.ea": "SimHei",
+          "size": "16pt",
+          "bold": true,
+          "color": "#000000",
+          "effective.font.ascii": "SimHei",
+          "effective.font.eastAsia": "SimHei",
+          "effective.font.hAnsi": "SimHei",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/p[@paraId=0010008C]/r[1]",
+            "type": "run",
+            "text": "五、软件主要功能",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimHei",
+              "font.ea": "SimHei",
+              "size": "16pt",
+              "bold": true,
+              "color": "#000000",
+              "effective.font.ascii": "SimHei",
+              "effective.font.eastAsia": "SimHei",
+              "effective.font.hAnsi": "SimHei",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/p[@paraId=0010008E]",
+        "type": "paragraph",
+        "text": "本软件面向煤矿安全监测与巡检中的信息查看、异常定位和成果整理业务。",
+        "preview": "本软件面向煤矿安全监测与巡检中的信息查看、异常定位和成果整理业务。",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "0010008E",
+          "align": "justify",
+          "spaceAfter": "6pt",
+          "lineSpacing": "1.5x",
+          "lineRule": "auto",
+          "firstLineChars": 200,
+          "widowControl": true,
+          "font.latin": "SimSun",
+          "font.ea": "SimSun",
+          "size": "10.5pt",
+          "color": "#000000",
+          "effective.font.ascii": "SimSun",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.hAnsi": "SimSun",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/p[@paraId=0010008E]/r[1]",
+            "type": "run",
+            "text": "本软件面向煤矿安全监测与巡检中的信息查看、异常定位和成果整理业务。",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimSun",
+              "font.ea": "SimSun",
+              "size": "10.5pt",
+              "color": "#000000",
+              "effective.font.ascii": "SimSun",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.hAnsi": "SimSun",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/p[@paraId=00100090]",
+        "type": "paragraph",
+        "text": "软件提供煤矿巷道三维主控舱，将巷道、裂隙、腔体、测点、机器人及监控点组织在同一场景中，支持旋转、平移、缩放和对象选择，并在详情区显示位置、设备状态、任务及相关传感器字段。",
+        "preview": "软件提供煤矿巷道三维主控舱，将巷道、裂隙、腔体、测点、机器人及监控点组织在同一场景中，支持旋转、平移...",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100090",
+          "align": "justify",
+          "spaceAfter": "6pt",
+          "lineSpacing": "1.5x",
+          "lineRule": "auto",
+          "firstLineChars": 200,
+          "widowControl": true,
+          "font.latin": "SimSun",
+          "font.ea": "SimSun",
+          "size": "10.5pt",
+          "color": "#000000",
+          "effective.font.ascii": "SimSun",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.hAnsi": "SimSun",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/p[@paraId=00100090]/r[1]",
+            "type": "run",
+            "text": "软件提供煤矿巷道三维主控舱，将巷道、裂隙、腔体、测点、机器人及监控点组织在同一场景中，支持旋转、平移、缩放和对象选择，并在详情区显示位置、设备状态、任务及相关传感器字段。",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimSun",
+              "font.ea": "SimSun",
+              "size": "10.5pt",
+              "color": "#000000",
+              "effective.font.ascii": "SimSun",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.hAnsi": "SimSun",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/p[@paraId=00100092]",
+        "type": "paragraph",
+        "text": "系统状态面板汇总气体传感节点、平均甲烷、一氧化碳、温度及超阈值区域等信息；传感器趋势支持全局和分区域查看，并可选择不同时间范围。",
+        "preview": "系统状态面板汇总气体传感节点、平均甲烷、一氧化碳、温度及超阈值区域等信息；传感器趋势支持全局和分区域...",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100092",
+          "align": "justify",
+          "spaceAfter": "6pt",
+          "lineSpacing": "1.5x",
+          "lineRule": "auto",
+          "firstLineChars": 200,
+          "widowControl": true,
+          "font.latin": "SimSun",
+          "font.ea": "SimSun",
+          "size": "10.5pt",
+          "color": "#000000",
+          "effective.font.ascii": "SimSun",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.hAnsi": "SimSun",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/p[@paraId=00100092]/r[1]",
+            "type": "run",
+            "text": "系统状态面板汇总气体传感节点、平均甲烷、一氧化碳、温度及超阈值区域等信息；传感器趋势支持全局和分区域查看，并可选择不同时间范围。",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimSun",
+              "font.ea": "SimSun",
+              "size": "10.5pt",
+              "color": "#000000",
+              "effective.font.ascii": "SimSun",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.hAnsi": "SimSun",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/p[@paraId=00100094]",
+        "type": "paragraph",
+        "text": "机器人集群面板支持编号搜索及状态、型号、通信角色筛选，展示在线、离线、低电量、故障、电量和信号信息，选择后联动定位。",
+        "preview": "机器人集群面板支持编号搜索及状态、型号、通信角色筛选，展示在线、离线、低电量、故障、电量和信号信息，...",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100094",
+          "align": "justify",
+          "spaceAfter": "6pt",
+          "lineSpacing": "1.5x",
+          "lineRule": "auto",
+          "firstLineChars": 200,
+          "widowControl": true,
+          "font.latin": "SimSun",
+          "font.ea": "SimSun",
+          "size": "10.5pt",
+          "color": "#000000",
+          "effective.font.ascii": "SimSun",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.hAnsi": "SimSun",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/p[@paraId=00100094]/r[1]",
+            "type": "run",
+            "text": "机器人集群面板支持编号搜索及状态、型号、通信角色筛选，展示在线、离线、低电量、故障、电量和信号信息，选择后联动定位。",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimSun",
+              "font.ea": "SimSun",
+              "size": "10.5pt",
+              "color": "#000000",
+              "effective.font.ascii": "SimSun",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.hAnsi": "SimSun",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/p[@paraId=00100096]",
+        "type": "paragraph",
+        "text": "监控点提供图片、识别类别计数、检测状态、更新时间及耗时的查看与刷新入口。",
+        "preview": "监控点提供图片、识别类别计数、检测状态、更新时间及耗时的查看与刷新入口。",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100096",
+          "align": "justify",
+          "spaceAfter": "6pt",
+          "lineSpacing": "1.5x",
+          "lineRule": "auto",
+          "firstLineChars": 200,
+          "widowControl": true,
+          "font.latin": "SimSun",
+          "font.ea": "SimSun",
+          "size": "10.5pt",
+          "color": "#000000",
+          "effective.font.ascii": "SimSun",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.hAnsi": "SimSun",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/p[@paraId=00100096]/r[1]",
+            "type": "run",
+            "text": "监控点提供图片、识别类别计数、检测状态、更新时间及耗时的查看与刷新入口。",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimSun",
+              "font.ea": "SimSun",
+              "size": "10.5pt",
+              "color": "#000000",
+              "effective.font.ascii": "SimSun",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.hAnsi": "SimSun",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/p[@paraId=00100098]",
+        "type": "paragraph",
+        "text": "告警面板按等级和确认状态筛选事件，支持异常位置联动、单项及批量确认；风险发现卡展示等级、描述、置信度和证据来源，探索覆盖面板显示已测与未探明节点、推断发现和低置信项。",
+        "preview": "告警面板按等级和确认状态筛选事件，支持异常位置联动、单项及批量确认；风险发现卡展示等级、描述、置信度...",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "00100098",
+          "align": "justify",
+          "spaceAfter": "6pt",
+          "lineSpacing": "1.5x",
+          "lineRule": "auto",
+          "firstLineChars": 200,
+          "widowControl": true,
+          "font.latin": "SimSun",
+          "font.ea": "SimSun",
+          "size": "10.5pt",
+          "color": "#000000",
+          "effective.font.ascii": "SimSun",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.hAnsi": "SimSun",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/p[@paraId=00100098]/r[1]",
+            "type": "run",
+            "text": "告警面板按等级和确认状态筛选事件，支持异常位置联动、单项及批量确认；风险发现卡展示等级、描述、置信度和证据来源，探索覆盖面板显示已测与未探明节点、推断发现和低置信项。",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimSun",
+              "font.ea": "SimSun",
+              "size": "10.5pt",
+              "color": "#000000",
+              "effective.font.ascii": "SimSun",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.hAnsi": "SimSun",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/p[@paraId=0010009A]",
+        "type": "paragraph",
+        "text": "任务概览及管理、安全、工程、时间线视图汇总当前巡检情况。",
+        "preview": "任务概览及管理、安全、工程、时间线视图汇总当前巡检情况。",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "0010009A",
+          "align": "justify",
+          "spaceAfter": "6pt",
+          "lineSpacing": "1.5x",
+          "lineRule": "auto",
+          "firstLineChars": 200,
+          "widowControl": true,
+          "font.latin": "SimSun",
+          "font.ea": "SimSun",
+          "size": "10.5pt",
+          "color": "#000000",
+          "effective.font.ascii": "SimSun",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.hAnsi": "SimSun",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/p[@paraId=0010009A]/r[1]",
+            "type": "run",
+            "text": "任务概览及管理、安全、工程、时间线视图汇总当前巡检情况。",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimSun",
+              "font.ea": "SimSun",
+              "size": "10.5pt",
+              "color": "#000000",
+              "effective.font.ascii": "SimSun",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.hAnsi": "SimSun",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/p[@paraId=0010009C]",
+        "type": "paragraph",
+        "text": "软件还提供图层显示、置信度筛选及瓦斯显示判别参数调整，支持隐藏解译层的查看模式；剖切、区域框选、空间测距和文字标注工具可查看所选范围的统计结果并保存场景标注。",
+        "preview": "软件还提供图层显示、置信度筛选及瓦斯显示判别参数调整，支持隐藏解译层的查看模式；剖切、区域框选、空间...",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "0010009C",
+          "align": "justify",
+          "spaceAfter": "6pt",
+          "lineSpacing": "1.5x",
+          "lineRule": "auto",
+          "firstLineChars": 200,
+          "widowControl": true,
+          "font.latin": "SimSun",
+          "font.ea": "SimSun",
+          "size": "10.5pt",
+          "color": "#000000",
+          "effective.font.ascii": "SimSun",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.hAnsi": "SimSun",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/p[@paraId=0010009C]/r[1]",
+            "type": "run",
+            "text": "软件还提供图层显示、置信度筛选及瓦斯显示判别参数调整，支持隐藏解译层的查看模式；剖切、区域框选、空间测距和文字标注工具可查看所选范围的统计结果并保存场景标注。",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimSun",
+              "font.ea": "SimSun",
+              "size": "10.5pt",
+              "color": "#000000",
+              "effective.font.ascii": "SimSun",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.hAnsi": "SimSun",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/p[@paraId=0010009E]",
+        "type": "paragraph",
+        "text": "探测过程演示支持播放、暂停、进度定位和倍速。",
+        "preview": "探测过程演示支持播放、暂停、进度定位和倍速。",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "0010009E",
+          "align": "justify",
+          "spaceAfter": "6pt",
+          "lineSpacing": "1.5x",
+          "lineRule": "auto",
+          "firstLineChars": 200,
+          "widowControl": true,
+          "font.latin": "SimSun",
+          "font.ea": "SimSun",
+          "size": "10.5pt",
+          "color": "#000000",
+          "effective.font.ascii": "SimSun",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.hAnsi": "SimSun",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/p[@paraId=0010009E]/r[1]",
+            "type": "run",
+            "text": "探测过程演示支持播放、暂停、进度定位和倍速。",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimSun",
+              "font.ea": "SimSun",
+              "size": "10.5pt",
+              "color": "#000000",
+              "effective.font.ascii": "SimSun",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.hAnsi": "SimSun",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/p[@paraId=001000A0]",
+        "type": "paragraph",
+        "text": "煤矿巡检辅助问答支持本地快捷指令、回答展示、空间联动及部分动作审计和撤销，并提供外部模型连接设置。",
+        "preview": "煤矿巡检辅助问答支持本地快捷指令、回答展示、空间联动及部分动作审计和撤销，并提供外部模型连接设置。",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "001000A0",
+          "align": "justify",
+          "spaceAfter": "6pt",
+          "lineSpacing": "1.5x",
+          "lineRule": "auto",
+          "firstLineChars": 200,
+          "widowControl": true,
+          "font.latin": "SimSun",
+          "font.ea": "SimSun",
+          "size": "10.5pt",
+          "color": "#000000",
+          "effective.font.ascii": "SimSun",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.hAnsi": "SimSun",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/p[@paraId=001000A0]/r[1]",
+            "type": "run",
+            "text": "煤矿巡检辅助问答支持本地快捷指令、回答展示、空间联动及部分动作审计和撤销，并提供外部模型连接设置。",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimSun",
+              "font.ea": "SimSun",
+              "size": "10.5pt",
+              "color": "#000000",
+              "effective.font.ascii": "SimSun",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.hAnsi": "SimSun",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/p[@paraId=001000A2]",
+        "type": "paragraph",
+        "text": "数据导出窗口支持PDF报告、CSV矩阵、LAS点云及OBJ模型输出，呈现预检、进度和导出记录。",
+        "preview": "数据导出窗口支持PDF报告、CSV矩阵、LAS点云及OBJ模型输出，呈现预检、进度和导出记录。",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "001000A2",
+          "align": "justify",
+          "spaceAfter": "6pt",
+          "lineSpacing": "1.5x",
+          "lineRule": "auto",
+          "firstLineChars": 200,
+          "widowControl": true,
+          "font.latin": "SimSun",
+          "font.ea": "SimSun",
+          "size": "10.5pt",
+          "color": "#000000",
+          "effective.font.ascii": "SimSun",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.hAnsi": "SimSun",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/p[@paraId=001000A2]/r[1]",
+            "type": "run",
+            "text": "数据导出窗口支持PDF报告、CSV矩阵、LAS点云及OBJ模型输出，呈现预检、进度和导出记录。",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimSun",
+              "font.ea": "SimSun",
+              "size": "10.5pt",
+              "color": "#000000",
+              "effective.font.ascii": "SimSun",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.hAnsi": "SimSun",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/p[@paraId=001000A4]",
+        "type": "paragraph",
+        "text": "当前版本默认使用模拟场景、传感数据和识别结果；真实数据与外部推理服务需另行接入，问答与预测结果仅供工程参考。",
+        "preview": "当前版本默认使用模拟场景、传感数据和识别结果；真实数据与外部推理服务需另行接入，问答与预测结果仅供工...",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "001000A4",
+          "align": "justify",
+          "spaceAfter": "6pt",
+          "lineSpacing": "1.5x",
+          "lineRule": "auto",
+          "firstLineChars": 200,
+          "widowControl": true,
+          "font.latin": "SimSun",
+          "font.ea": "SimSun",
+          "size": "10.5pt",
+          "color": "#000000",
+          "effective.font.ascii": "SimSun",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.hAnsi": "SimSun",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/p[@paraId=001000A4]/r[1]",
+            "type": "run",
+            "text": "当前版本默认使用模拟场景、传感数据和识别结果；真实数据与外部推理服务需另行接入，问答与预测结果仅供工程参考。",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimSun",
+              "font.ea": "SimSun",
+              "size": "10.5pt",
+              "color": "#000000",
+              "effective.font.ascii": "SimSun",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.hAnsi": "SimSun",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/p[@paraId=001000A6]",
+        "type": "paragraph",
+        "text": "六、软件技术特点",
+        "preview": "六、软件技术特点",
+        "style": "Heading2",
+        "childCount": 1,
+        "format": {
+          "paraId": "001000A6",
+          "style": "Heading2",
+          "styleId": "Heading2",
+          "styleName": "Heading2",
+          "spaceAfter": "6pt",
+          "lineSpacing": "1.5x",
+          "lineRule": "auto",
+          "keepNext": true,
+          "widowControl": true,
+          "font.latin": "SimHei",
+          "font.ea": "SimHei",
+          "size": "16pt",
+          "bold": true,
+          "color": "#000000",
+          "effective.font.ascii": "SimHei",
+          "effective.font.eastAsia": "SimHei",
+          "effective.font.hAnsi": "SimHei",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/p[@paraId=001000A6]/r[1]",
+            "type": "run",
+            "text": "六、软件技术特点",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimHei",
+              "font.ea": "SimHei",
+              "size": "16pt",
+              "bold": true,
+              "color": "#000000",
+              "effective.font.ascii": "SimHei",
+              "effective.font.eastAsia": "SimHei",
+              "effective.font.hAnsi": "SimHei",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/p[@paraId=001000A8]",
+        "type": "paragraph",
+        "text": "拟选标签：人工智能软件。",
+        "preview": "拟选标签：人工智能软件。",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "001000A8",
+          "align": "justify",
+          "spaceAfter": "6pt",
+          "lineSpacing": "1.5x",
+          "lineRule": "auto",
+          "firstLineChars": 200,
+          "widowControl": true,
+          "font.latin": "SimSun",
+          "font.ea": "SimSun",
+          "size": "10.5pt",
+          "color": "#000000",
+          "effective.font.ascii": "SimSun",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.hAnsi": "SimSun",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/p[@paraId=001000A8]/r[1]",
+            "type": "run",
+            "text": "拟选标签：人工智能软件。",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimSun",
+              "font.ea": "SimSun",
+              "size": "10.5pt",
+              "color": "#000000",
+              "effective.font.ascii": "SimSun",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.hAnsi": "SimSun",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/p[@paraId=001000AA]",
+        "type": "paragraph",
+        "text": "采用TypeScript与React组织页面，以Three.js呈现煤矿场景；关联测点、设备、告警和风险证据，提供可信边界标记、空间量测及多格式导出，支持模拟数据与外部服务连接配置。",
+        "preview": "采用TypeScript与React组织页面，以Three.js呈现煤矿场景；关联测点、设备、告警和...",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "001000AA",
+          "align": "justify",
+          "spaceAfter": "6pt",
+          "lineSpacing": "1.5x",
+          "lineRule": "auto",
+          "firstLineChars": 200,
+          "widowControl": true,
+          "font.latin": "SimSun",
+          "font.ea": "SimSun",
+          "size": "10.5pt",
+          "color": "#000000",
+          "effective.font.ascii": "SimSun",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.hAnsi": "SimSun",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/p[@paraId=001000AA]/r[1]",
+            "type": "run",
+            "text": "采用TypeScript与React组织页面，以Three.js呈现煤矿场景；关联测点、设备、告警和风险证据，提供可信边界标记、空间量测及多格式导出，支持模拟数据与外部服务连接配置。",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimSun",
+              "font.ea": "SimSun",
+              "size": "10.5pt",
+              "color": "#000000",
+              "effective.font.ascii": "SimSun",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.hAnsi": "SimSun",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/p[@paraId=001000AC]",
+        "type": "paragraph",
+        "text": "软件以三维位置关联测点、机器人、监控及风险记录，提供不同可信边界的显示。MOCK计数、气体读数与演示运动用于流程展示；外部推理服务及训练模型未随当前项目提供，未作为已交付独立算法或现场识别精度申报。",
+        "preview": "软件以三维位置关联测点、机器人、监控及风险记录，提供不同可信边界的显示。MOCK计数、气体读数与演示...",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "001000AC",
+          "align": "justify",
+          "spaceAfter": "6pt",
+          "lineSpacing": "1.5x",
+          "lineRule": "auto",
+          "firstLineChars": 200,
+          "widowControl": true,
+          "font.latin": "SimSun",
+          "font.ea": "SimSun",
+          "size": "10.5pt",
+          "color": "#000000",
+          "effective.font.ascii": "SimSun",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.hAnsi": "SimSun",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/p[@paraId=001000AC]/r[1]",
+            "type": "run",
+            "text": "软件以三维位置关联测点、机器人、监控及风险记录，提供不同可信边界的显示。MOCK计数、气体读数与演示运动用于流程展示；外部推理服务及训练模型未随当前项目提供，未作为已交付独立算法或现场识别精度申报。",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimSun",
+              "font.ea": "SimSun",
+              "size": "10.5pt",
+              "color": "#000000",
+              "effective.font.ascii": "SimSun",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.hAnsi": "SimSun",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/p[@paraId=001000AE]",
+        "type": "paragraph",
+        "text": "七、源程序及鉴别材料",
+        "preview": "七、源程序及鉴别材料",
+        "style": "Heading2",
+        "childCount": 1,
+        "format": {
+          "paraId": "001000AE",
+          "style": "Heading2",
+          "styleId": "Heading2",
+          "styleName": "Heading2",
+          "spaceAfter": "6pt",
+          "lineSpacing": "1.5x",
+          "lineRule": "auto",
+          "keepNext": true,
+          "widowControl": true,
+          "font.latin": "SimHei",
+          "font.ea": "SimHei",
+          "size": "16pt",
+          "bold": true,
+          "color": "#000000",
+          "effective.font.ascii": "SimHei",
+          "effective.font.eastAsia": "SimHei",
+          "effective.font.hAnsi": "SimHei",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/p[@paraId=001000AE]/r[1]",
+            "type": "run",
+            "text": "七、源程序及鉴别材料",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimHei",
+              "font.ea": "SimHei",
+              "size": "16pt",
+              "bold": true,
+              "color": "#000000",
+              "effective.font.ascii": "SimHei",
+              "effective.font.eastAsia": "SimHei",
+              "effective.font.hAnsi": "SimHei",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[4]/tr[1]/tc[1]/p[@paraId=001000B0]",
+        "type": "paragraph",
+        "text": "项目",
+        "preview": "项目",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "001000B0",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[4]/tr[1]/tc[1]/p[@paraId=001000B0]/r[1]",
+            "type": "run",
+            "text": "项目",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[4]/tr[1]/tc[2]/p[@paraId=001000B2]",
+        "type": "paragraph",
+        "text": "统计或安排",
+        "preview": "统计或安排",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "001000B2",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[4]/tr[1]/tc[2]/p[@paraId=001000B2]/r[1]",
+            "type": "run",
+            "text": "统计或安排",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[4]/tr[2]/tc[1]/p[@paraId=001000B4]",
+        "type": "paragraph",
+        "text": "源程序量（拟用文件级口径）",
+        "preview": "源程序量（拟用文件级口径）",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "001000B4",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[4]/tr[2]/tc[1]/p[@paraId=001000B4]/r[1]",
+            "type": "run",
+            "text": "源程序量（拟用文件级口径）",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[4]/tr[2]/tc[2]/p[@paraId=001000B6]",
+        "type": "paragraph",
+        "text": "25707行，136个矿山适用及共用源码文件，含空行",
+        "preview": "25707行，136个矿山适用及共用源码文件，含空行",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "001000B6",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[4]/tr[2]/tc[2]/p[@paraId=001000B6]/r[1]",
+            "type": "run",
+            "text": "25707行，136个矿山适用及共用源码文件，含空行",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[4]/tr[3]/tc[1]/p[@paraId=001000B8]",
+        "type": "paragraph",
+        "text": "程序鉴别材料",
+        "preview": "程序鉴别材料",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "001000B8",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[4]/tr[3]/tc[1]/p[@paraId=001000B8]/r[1]",
+            "type": "run",
+            "text": "程序鉴别材料",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[4]/tr[3]/tc[2]/p[@paraId=001000BA]",
+        "type": "paragraph",
+        "text": "已抽取43个完整源码文件，共5778个材料物理行；前后段各选连续1650行",
+        "preview": "已抽取43个完整源码文件，共5778个材料物理行；前后段各选连续1650行",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "001000BA",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[4]/tr[3]/tc[2]/p[@paraId=001000BA]/r[1]",
+            "type": "run",
+            "text": "已抽取43个完整源码文件，共5778个材料物理行；前后段各选连续1650行",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[4]/tr[4]/tc[1]/p[@paraId=001000BC]",
+        "type": "paragraph",
+        "text": "提交页数",
+        "preview": "提交页数",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "001000BC",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[4]/tr[4]/tc[1]/p[@paraId=001000BC]/r[1]",
+            "type": "run",
+            "text": "提交页数",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[4]/tr[4]/tc[2]/p[@paraId=001000BE]",
+        "type": "paragraph",
+        "text": "前后各30页选材，共60页；Word原生分页待复核",
+        "preview": "前后各30页选材，共60页；Word原生分页待复核",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "001000BE",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[4]/tr[4]/tc[2]/p[@paraId=001000BE]/r[1]",
+            "type": "run",
+            "text": "前后各30页选材，共60页；Word原生分页待复核",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[4]/tr[5]/tc[1]/p[@paraId=001000C0]",
+        "type": "paragraph",
+        "text": "文档材料",
+        "preview": "文档材料",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "001000C0",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[4]/tr[5]/tc[1]/p[@paraId=001000C0]/r[1]",
+            "type": "run",
+            "text": "文档材料",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/tbl[4]/tr[5]/tc[2]/p[@paraId=001000C2]",
+        "type": "paragraph",
+        "text": "配套操作手册，按实际煤矿页面及流程组织，保留截图位置",
+        "preview": "配套操作手册，按实际煤矿页面及流程组织，保留截图位置",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "001000C2",
+          "effective.size": "10.5pt",
+          "effective.size.src": "/docDefaults",
+          "effective.font.ascii": "SimSun",
+          "effective.font.ascii.src": "/docDefaults",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.eastAsia.src": "/docDefaults",
+          "effective.font.hAnsi": "Times New Roman",
+          "effective.font.hAnsi.src": "/docDefaults",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults",
+          "effective.color": "#000000",
+          "effective.color.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/tbl[4]/tr[5]/tc[2]/p[@paraId=001000C2]/r[1]",
+            "type": "run",
+            "text": "配套操作手册，按实际煤矿页面及流程组织，保留截图位置",
+            "childCount": 0,
+            "format": {
+              "effective.size": "10.5pt",
+              "effective.size.src": "/docDefaults",
+              "effective.font.ascii": "SimSun",
+              "effective.font.ascii.src": "/docDefaults",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.eastAsia.src": "/docDefaults",
+              "effective.font.hAnsi": "Times New Roman",
+              "effective.font.hAnsi.src": "/docDefaults",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults",
+              "effective.color": "#000000",
+              "effective.color.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/p[@paraId=001000C4]",
+        "type": "paragraph",
+        "text": "源程序量是适用文件的整体统计，共用文件中保留的其他场景分支计入原文件行数；不是煤矿专属净行数。代码节选另行选择与矿山功能直接相关的完整文件，未将核设施、炼化、管道等独立场景或第三方库作为本次代码材料。详细路径、行数及来源哈希见源码范围统计和代码文件候选清单。",
+        "preview": "源程序量是适用文件的整体统计，共用文件中保留的其他场景分支计入原文件行数；不是煤矿专属净行数。代码节...",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "001000C4",
+          "align": "justify",
+          "spaceAfter": "6pt",
+          "lineSpacing": "1.5x",
+          "lineRule": "auto",
+          "firstLineChars": 200,
+          "widowControl": true,
+          "font.latin": "SimSun",
+          "font.ea": "SimSun",
+          "size": "10.5pt",
+          "color": "#000000",
+          "effective.font.ascii": "SimSun",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.hAnsi": "SimSun",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/p[@paraId=001000C4]/r[1]",
+            "type": "run",
+            "text": "源程序量是适用文件的整体统计，共用文件中保留的其他场景分支计入原文件行数；不是煤矿专属净行数。代码节选另行选择与矿山功能直接相关的完整文件，未将核设施、炼化、管道等独立场景或第三方库作为本次代码材料。详细路径、行数及来源哈希见源码范围统计和代码文件候选清单。",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimSun",
+              "font.ea": "SimSun",
+              "size": "10.5pt",
+              "color": "#000000",
+              "effective.font.ascii": "SimSun",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.hAnsi": "SimSun",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/p[@paraId=001000C6]",
+        "type": "paragraph",
+        "text": "八、名称及软件范围对应",
+        "preview": "八、名称及软件范围对应",
+        "style": "Heading2",
+        "childCount": 1,
+        "format": {
+          "paraId": "001000C6",
+          "style": "Heading2",
+          "styleId": "Heading2",
+          "styleName": "Heading2",
+          "spaceAfter": "6pt",
+          "lineSpacing": "1.5x",
+          "lineRule": "auto",
+          "keepNext": true,
+          "widowControl": true,
+          "font.latin": "SimHei",
+          "font.ea": "SimHei",
+          "size": "16pt",
+          "bold": true,
+          "color": "#000000",
+          "effective.font.ascii": "SimHei",
+          "effective.font.eastAsia": "SimHei",
+          "effective.font.hAnsi": "SimHei",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/p[@paraId=001000C6]/r[1]",
+            "type": "run",
+            "text": "八、名称及软件范围对应",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimHei",
+              "font.ea": "SimHei",
+              "size": "16pt",
+              "bold": true,
+              "color": "#000000",
+              "effective.font.ascii": "SimHei",
+              "effective.font.eastAsia": "SimHei",
+              "effective.font.hAnsi": "SimHei",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/p[@paraId=001000C8]",
+        "type": "paragraph",
+        "text": "申报全称统一为“UMIS煤矿安全监测与巡检可视化软件”，简称“UMIS”，版本号V1.0。当前应用沿用“矿安智盾”界面标识，部分导出文件保留HIVE前缀；申报书如实登记该对应关系，没有自动改动项目源码或界面。",
+        "preview": "申报全称统一为“UMIS煤矿安全监测与巡检可视化软件”，简称“UMIS”，版本号V1.0。当前应用沿...",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "001000C8",
+          "align": "justify",
+          "spaceAfter": "6pt",
+          "lineSpacing": "1.5x",
+          "lineRule": "auto",
+          "firstLineChars": 200,
+          "widowControl": true,
+          "font.latin": "SimSun",
+          "font.ea": "SimSun",
+          "size": "10.5pt",
+          "color": "#000000",
+          "effective.font.ascii": "SimSun",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.hAnsi": "SimSun",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/p[@paraId=001000C8]/r[1]",
+            "type": "run",
+            "text": "申报全称统一为“UMIS煤矿安全监测与巡检可视化软件”，简称“UMIS”，版本号V1.0。当前应用沿用“矿安智盾”界面标识，部分导出文件保留HIVE前缀；申报书如实登记该对应关系，没有自动改动项目源码或界面。",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimSun",
+              "font.ea": "SimSun",
+              "size": "10.5pt",
+              "color": "#000000",
+              "effective.font.ascii": "SimSun",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.hAnsi": "SimSun",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/p[@paraId=001000CA]",
+        "type": "paragraph",
+        "text": "本软件说明仅涵盖煤矿巷道、气体、设备、监控、告警、风险证据及其量测、辅助问答和导出支撑。其他行业场景不写入主要功能。所有模拟、推断和未探明信息按其实际来源描述，不作为已完成现场采集、实物机器人控制或安全决策认证的证明。",
+        "preview": "本软件说明仅涵盖煤矿巷道、气体、设备、监控、告警、风险证据及其量测、辅助问答和导出支撑。其他行业场景...",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "001000CA",
+          "align": "justify",
+          "spaceAfter": "6pt",
+          "lineSpacing": "1.5x",
+          "lineRule": "auto",
+          "firstLineChars": 200,
+          "widowControl": true,
+          "font.latin": "SimSun",
+          "font.ea": "SimSun",
+          "size": "10.5pt",
+          "color": "#000000",
+          "effective.font.ascii": "SimSun",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.hAnsi": "SimSun",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/p[@paraId=001000CA]/r[1]",
+            "type": "run",
+            "text": "本软件说明仅涵盖煤矿巷道、气体、设备、监控、告警、风险证据及其量测、辅助问答和导出支撑。其他行业场景不写入主要功能。所有模拟、推断和未探明信息按其实际来源描述，不作为已完成现场采集、实物机器人控制或安全决策认证的证明。",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimSun",
+              "font.ea": "SimSun",
+              "size": "10.5pt",
+              "color": "#000000",
+              "effective.font.ascii": "SimSun",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.hAnsi": "SimSun",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/p[@paraId=001000CC]",
+        "type": "paragraph",
+        "text": "九、待填信息及材料说明",
+        "preview": "九、待填信息及材料说明",
+        "style": "Heading2",
+        "childCount": 1,
+        "format": {
+          "paraId": "001000CC",
+          "style": "Heading2",
+          "styleId": "Heading2",
+          "styleName": "Heading2",
+          "spaceAfter": "6pt",
+          "lineSpacing": "1.5x",
+          "lineRule": "auto",
+          "keepNext": true,
+          "widowControl": true,
+          "font.latin": "SimHei",
+          "font.ea": "SimHei",
+          "size": "16pt",
+          "bold": true,
+          "color": "#000000",
+          "effective.font.ascii": "SimHei",
+          "effective.font.eastAsia": "SimHei",
+          "effective.font.hAnsi": "SimHei",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/p[@paraId=001000CC]/r[1]",
+            "type": "run",
+            "text": "九、待填信息及材料说明",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimHei",
+              "font.ea": "SimHei",
+              "size": "16pt",
+              "bold": true,
+              "color": "#000000",
+              "effective.font.ascii": "SimHei",
+              "effective.font.eastAsia": "SimHei",
+              "effective.font.hAnsi": "SimHei",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/body/p[@paraId=001000CE]",
+        "type": "paragraph",
+        "text": "开发完成日期、发表状态及已发表时的首次发表日期须填写真实信息。共同权利人的国家、省市、证件资料可在本地补录。本资料已按用户要求直接输出Word。开发运行环境按参考配置列示；操作手册保留截图位置。代码材料使用原项目选中源码，提交前仍需在Word或WPS中复核分页。",
+        "preview": "开发完成日期、发表状态及已发表时的首次发表日期须填写真实信息。共同权利人的国家、省市、证件资料可在本...",
+        "style": "Normal",
+        "childCount": 1,
+        "format": {
+          "paraId": "001000CE",
+          "align": "justify",
+          "spaceAfter": "6pt",
+          "lineSpacing": "1.5x",
+          "lineRule": "auto",
+          "firstLineChars": 200,
+          "widowControl": true,
+          "font.latin": "SimSun",
+          "font.ea": "SimSun",
+          "size": "10.5pt",
+          "color": "#000000",
+          "effective.font.ascii": "SimSun",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.hAnsi": "SimSun",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/body/p[@paraId=001000CE]/r[1]",
+            "type": "run",
+            "text": "开发完成日期、发表状态及已发表时的首次发表日期须填写真实信息。共同权利人的国家、省市、证件资料可在本地补录。本资料已按用户要求直接输出Word。开发运行环境按参考配置列示；操作手册保留截图位置。代码材料使用原项目选中源码，提交前仍需在Word或WPS中复核分页。",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimSun",
+              "font.ea": "SimSun",
+              "size": "10.5pt",
+              "color": "#000000",
+              "effective.font.ascii": "SimSun",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.hAnsi": "SimSun",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "/header[1]/p[@paraId=00100000]",
+        "type": "paragraph",
+        "text": "UMIS煤矿安全监测与巡检可视化软件 V1.0第 1 页",
+        "preview": "UMIS煤矿安全监测与巡检可视化软件 V1.0第 1 页",
+        "style": "Normal",
+        "childCount": 9,
+        "format": {
+          "paraId": "00100000",
+          "align": "left",
+          "font.latin": "SimSun",
+          "font.ea": "SimSun",
+          "size": "9pt",
+          "color": "#000000",
+          "effective.font.ascii": "SimSun",
+          "effective.font.eastAsia": "SimSun",
+          "effective.font.hAnsi": "SimSun",
+          "effective.font.cs": "SimSun",
+          "effective.font.cs.src": "/docDefaults"
+        },
+        "children": [
+          {
+            "path": "/header[1]/p[@paraId=00100000]/r[1]",
+            "type": "run",
+            "text": "UMIS煤矿安全监测与巡检可视化软件 V1.0",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimSun",
+              "font.ea": "SimSun",
+              "size": "9pt",
+              "color": "#000000",
+              "effective.font.ascii": "SimSun",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.hAnsi": "SimSun",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          },
+          {
+            "path": "/header[1]/p[@paraId=00100000]/r[2]",
+            "type": "ptab",
+            "text": "",
+            "childCount": 0,
+            "format": {
+              "align": "right",
+              "relativeTo": "margin",
+              "leader": "none"
+            },
+            "children": []
+          },
+          {
+            "path": "/header[1]/p[@paraId=00100000]/r[3]",
+            "type": "run",
+            "text": "第 ",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimSun",
+              "font.ea": "SimSun",
+              "size": "9pt",
+              "color": "#000000",
+              "effective.font.ascii": "SimSun",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.hAnsi": "SimSun",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          },
+          {
+            "path": "/header[1]/p[@paraId=00100000]/r[4]",
+            "type": "fieldChar",
+            "text": "",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimSun",
+              "font.ea": "SimSun",
+              "fieldCharType": "begin"
+            },
+            "children": []
+          },
+          {
+            "path": "/header[1]/p[@paraId=00100000]/r[5]",
+            "type": "instrText",
+            "text": " PAGE ",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimSun",
+              "font.ea": "SimSun",
+              "instruction": " PAGE "
+            },
+            "children": []
+          },
+          {
+            "path": "/header[1]/p[@paraId=00100000]/r[6]",
+            "type": "fieldChar",
+            "text": "",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimSun",
+              "font.ea": "SimSun",
+              "fieldCharType": "separate"
+            },
+            "children": []
+          },
+          {
+            "path": "/header[1]/p[@paraId=00100000]/r[7]",
+            "type": "run",
+            "text": "1",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimSun",
+              "font.ea": "SimSun",
+              "size": "9pt",
+              "color": "#000000",
+              "effective.font.ascii": "SimSun",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.hAnsi": "SimSun",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          },
+          {
+            "path": "/header[1]/p[@paraId=00100000]/r[8]",
+            "type": "fieldChar",
+            "text": "",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimSun",
+              "font.ea": "SimSun",
+              "fieldCharType": "end"
+            },
+            "children": []
+          },
+          {
+            "path": "/header[1]/p[@paraId=00100000]/r[9]",
+            "type": "run",
+            "text": " 页",
+            "childCount": 0,
+            "format": {
+              "font.latin": "SimSun",
+              "font.ea": "SimSun",
+              "size": "9pt",
+              "color": "#000000",
+              "effective.font.ascii": "SimSun",
+              "effective.font.eastAsia": "SimSun",
+              "effective.font.hAnsi": "SimSun",
+              "effective.font.cs": "SimSun",
+              "effective.font.cs.src": "/docDefaults"
+            },
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "returncode": 0
+}

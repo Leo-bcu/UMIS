@@ -1,0 +1,11 @@
+{
+  "source_hash_match_count": 43,
+  "source_hash_mismatches": [],
+  "material_lines_total": 5778,
+  "front_lines": 1650,
+  "back_lines": 1650,
+  "front_matches_original_prefix": true,
+  "back_matches_original_suffix": true,
+  "maximum_columns": 90,
+  "ai_generated_code": false
+}

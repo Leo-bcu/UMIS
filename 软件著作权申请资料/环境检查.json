@@ -1,0 +1,29 @@
+{
+  "output_directory": "当前目录/软件著作权申请资料",
+  "capabilities": {
+    "markdown_drafts": true,
+    "application_txt": true,
+    "officecli": true,
+    "officecli_tested_version": true,
+    "docx_create": true,
+    "docx_openxml_validate": true,
+    "docx_preview": true,
+    "native_word_page_count_possible": false
+  },
+  "versions": {
+    "python": "3.12.14",
+    "officecli": "1.0.151",
+    "officecli_required": "1.0.151"
+  },
+  "paths": {
+    "officecli": "/Users/leo/.local/bin/officecli"
+  },
+  "officecli_install_state": "ready",
+  "final_docx_mode": "officecli",
+  "recommendation": "OfficeCLI 1.0.151 已就绪；生成时禁用自动更新并使用原子 batch 写入。",
+  "install_prompt": "无需安装，固定版本可用。",
+  "requires_user_input": false,
+  "confirmation_stage": null,
+  "next_action": "OfficeCLI 固定版本已就绪，可以进入项目分析。",
+  "officecli_error": ""
+}

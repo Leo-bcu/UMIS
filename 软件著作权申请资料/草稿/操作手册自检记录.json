@@ -1,0 +1,256 @@
+{
+  "rounds": [
+    {
+      "round": 1,
+      "action": "初稿生成",
+      "issues": [
+        "存在疑似 AI 味/空泛表达：闭环",
+        "模块内容偏薄：区域框选与统计",
+        "模块内容偏薄：探测过程演示回放",
+        "缺少核心模块章节：煤矿巡检AI助手与动作审计"
+      ]
+    },
+    {
+      "round": 2,
+      "action": "真实页面字段复核",
+      "issues": [
+        "存在疑似 AI 味/空泛表达：闭环",
+        "模块内容偏薄：区域框选与统计",
+        "模块内容偏薄：探测过程演示回放",
+        "缺少核心模块章节：煤矿巡检AI助手与动作审计"
+      ]
+    },
+    {
+      "round": 3,
+      "action": "制式模板和 AI 味复核",
+      "issues": [
+        "存在疑似 AI 味/空泛表达：闭环",
+        "模块内容偏薄：区域框选与统计",
+        "模块内容偏薄：探测过程演示回放",
+        "缺少核心模块章节：煤矿巡检AI助手与动作审计"
+      ]
+    },
+    {
+      "round": 4,
+      "action": "复核仍需模型回到业务理解补写",
+      "issues": [
+        "存在疑似 AI 味/空泛表达：闭环",
+        "模块内容偏薄：区域框选与统计",
+        "模块内容偏薄：探测过程演示回放",
+        "缺少核心模块章节：煤矿巡检AI助手与动作审计"
+      ]
+    },
+    {
+      "round": 5,
+      "action": "模型逐章重写并去除错误模板内容",
+      "issues": [],
+      "repairs": [
+        "删除不存在的账号进入、业务创建等步骤。",
+        "改用真实配套文档并注明总体设计、详细设计和独立测试报告未提供。",
+        "重写16个模块，按页面实际用途、入口、动作、规则、结果组织自然段落。",
+        "保留“模型”实际名称，纠正自动替换成“智能服务”导致的名称失真。",
+        "去除本手册用于、页面中用户主要处理等模板句及重复功能展开。"
+      ]
+    },
+    {
+      "round": 6,
+      "action": "按真实巡检路径复核上下游关系",
+      "issues": [],
+      "checks": [
+        "从煤矿主控舱到对象、告警、证据、趋势及导出路径均有对应章节。",
+        "监控详情从三维标记或结构摄像头进入，未把无动作的列表卡片写成详情入口。",
+        "登记当前监控图片目录缺失的运行空状态，不编造画面。",
+        "回放明确为模拟演示；量测是场景坐标结果；角色选择没有写成身份认证。",
+        "导出AI推断复选项只影响预检，结果核对说明与实现一致。"
+      ]
+    },
+    {
+      "round": 7,
+      "action": "语言、章节厚度与截图预留检查",
+      "issues": [],
+      "checks": [
+        "使用原业务标题逐章匹配16个模块，均超过390字符。",
+        "23个中文序号一级章节，正文未使用项目符号或阿拉伯数字步骤列表。",
+        "16个可见截图预留位置，未执行尚未选择的截图方式。",
+        "手册不包含React、Vite、FastAPI等实现说明，不含模板化字段标题。"
+      ]
+    }
+  ],
+  "module_count": 16,
+  "manual_sha256": "ebb91fd9c5eff4e7ed9183d22885c12f606a0430bb9966c68cb47e960347ff2c",
+  "remaining_delivery_dependencies": [
+    "用户选择截图方式",
+    "真实开发完成日期与发表状态",
+    "拟填环境及字段整体核对",
+    "代码文件选择确认与实际抽取",
+    "最终Markdown确认及Word生成与排版校验"
+  ],
+  "module_review": [
+    {
+      "title": "主控舱与三维场景浏览",
+      "body_characters": 543,
+      "evidence": [
+        "src/App.tsx",
+        "src/components/layout/MainLayout.tsx",
+        "src/components/layout/TopBar.tsx",
+        "src/components/control-panel/SystemStatus.tsx",
+        "src/components/scene/Scene3DCanvas.tsx"
+      ]
+    },
+    {
+      "title": "巷道结构与测点详情",
+      "body_characters": 502,
+      "evidence": [
+        "src/components/scene/ScenarioStructureLayer.tsx",
+        "src/components/scene/Scene3DCanvas.tsx",
+        "src/components/control-panel/FractureDetailPanel.tsx",
+        "src/data/fractureDataGenerator.ts"
+      ]
+    },
+    {
+      "title": "机器人集群查询与定位",
+      "body_characters": 520,
+      "evidence": [
+        "src/components/control-panel/RobotFleet.tsx",
+        "src/components/control-panel/FractureDetailPanel.tsx",
+        "src/hooks/useRobots.ts",
+        "src/components/scene/RobotMarkers.tsx"
+      ]
+    },
+    {
+      "title": "监控点画面与识别结果",
+      "body_characters": 535,
+      "evidence": [
+        "src/components/control-panel/MonitorFleet.tsx",
+        "src/components/scene/MonitorMarkers.tsx",
+        "src/components/control-panel/MonitorDetailPanel.tsx",
+        "src/domain/monitorInference.ts",
+        "src/api/mineClient.ts"
+      ]
+    },
+    {
+      "title": "告警筛选、空间定位与确认",
+      "body_characters": 498,
+      "evidence": [
+        "src/components/control-panel/AlertFeed.tsx",
+        "src/hooks/useAlerts.ts",
+        "src/domain/findingFactory.ts",
+        "src/store/useSceneStore.ts"
+      ]
+    },
+    {
+      "title": "风险证据与探索覆盖",
+      "body_characters": 528,
+      "evidence": [
+        "src/components/findings/CoverageSummaryCard.tsx",
+        "src/components/findings/FindingList.tsx",
+        "src/components/findings/EvidenceCard.tsx",
+        "src/domain/findingTypes.ts",
+        "src/domain/findingCoverage.ts"
+      ]
+    },
+    {
+      "title": "任务概览与角色工作台",
+      "body_characters": 510,
+      "evidence": [
+        "src/components/control-panel/MissionSnapshotPanel.tsx",
+        "src/components/control-panel/RoleDashboard.tsx",
+        "src/domain/missionHistory.ts",
+        "src/domain/roleDashboard.ts",
+        "src/components/layout/TopBar.tsx"
+      ]
+    },
+    {
+      "title": "传感器趋势与区域定位",
+      "body_characters": 493,
+      "evidence": [
+        "src/components/control-panel/SensorTrends.tsx",
+        "src/hooks/useSensorTrend.ts",
+        "src/data/sensorTrendGenerator.ts",
+        "src/lib/sceneSemantics.ts"
+      ]
+    },
+    {
+      "title": "图层、置信度与显示判别参数",
+      "body_characters": 523,
+      "evidence": [
+        "src/components/control-panel/LayerToggle.tsx",
+        "src/components/control-panel/ConfidenceSlider.tsx",
+        "src/components/control-panel/GasThresholdSlider.tsx",
+        "src/components/control-panel/ToolActions.tsx",
+        "src/lib/sceneSemantics.ts"
+      ]
+    },
+    {
+      "title": "巷道剖切查看",
+      "body_characters": 495,
+      "evidence": [
+        "src/components/layout/MeasurementToolbar.tsx",
+        "src/components/scene/ProfileLineTool.tsx",
+        "src/lib/sceneMeasureConfig.ts"
+      ]
+    },
+    {
+      "title": "区域框选与统计",
+      "body_characters": 507,
+      "evidence": [
+        "src/components/layout/MeasurementToolbar.tsx",
+        "src/components/scene/VolumeMeasure.tsx",
+        "src/lib/sceneMeasureConfig.ts"
+      ]
+    },
+    {
+      "title": "空间测距与文字标注",
+      "body_characters": 512,
+      "evidence": [
+        "src/components/scene/DistanceMeasureTool.tsx",
+        "src/components/scene/TextAnnotationTool.tsx",
+        "src/components/layout/MeasurementToolbar.tsx",
+        "src/components/scene/AnnotationOverlay.tsx"
+      ]
+    },
+    {
+      "title": "探测过程演示回放",
+      "body_characters": 500,
+      "evidence": [
+        "src/components/scene/PlaybackController.tsx",
+        "src/lib/playbackEngine.ts",
+        "src/store/useSceneStore.ts"
+      ]
+    },
+    {
+      "title": "煤矿巡检AI助手与动作审计",
+      "body_characters": 525,
+      "evidence": [
+        "src/components/chat/ChatPanel.tsx",
+        "src/components/chat/ChatInput.tsx",
+        "src/components/chat/QuickCommands.tsx",
+        "src/components/control-panel/AIActionAuditPanel.tsx",
+        "src/domain/aiActionPolicy.ts",
+        "src/api/aiApi.ts"
+      ]
+    },
+    {
+      "title": "辅助问答的模型连接设置",
+      "body_characters": 505,
+      "evidence": [
+        "src/components/layout/SettingsDialog.tsx",
+        "src/lib/llmSettings.ts"
+      ]
+    },
+    {
+      "title": "巡检成果预检与导出",
+      "body_characters": 542,
+      "evidence": [
+        "src/components/layout/ExportHub.tsx",
+        "src/components/layout/TopBar.tsx",
+        "src/domain/exportPreflight.ts",
+        "src/domain/exportHistory.ts",
+        "src/lib/exportCSV.ts",
+        "src/lib/exportLAS.ts",
+        "src/lib/exportOBJ.ts",
+        "src/lib/pdfExport.ts"
+      ]
+    }
+  ]
+}
