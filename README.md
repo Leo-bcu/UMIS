@@ -272,7 +272,7 @@ UMIS/
 │   ├── main.py             # FastAPI 数据提供与点云处理入口
 │   ├── monitor_infer_service.py  # 独立 Mine.pt 视觉推理服务
 │   └── processors/         # Open3D 点云处理、SLAM 适配与数据提供器
-├── docs/                   # 产品标准索引、架构设计、竞品分析、原始条例台账与 README 截图资源
+├── docs/                   # 产品标准索引、工程规范文档与 README 截图资源
 ├── scripts/                # 条例知识库构建脚本（build_regulation_kb.py）、测试运行器与 UI 回归脚本
 ├── API_CONTRACT.md         # 前后端数据接口契约
 └── LICENSE                 # MIT 开源许可证
