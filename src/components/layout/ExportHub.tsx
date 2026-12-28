@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { useSceneStore } from '../../store/useSceneStore';
 import { useAllRobots, useRobotStats } from '../../hooks/useRobots';
 import { useAlerts } from '../../hooks/useAlerts';
@@ -266,9 +267,9 @@ export function ExportHub({ open, onClose }: { open: boolean; onClose: () => voi
     }
   };
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-[500] flex items-center justify-center bg-[#101820]/45 backdrop-blur-sm"
+      className="fixed inset-0 z-[900] flex items-center justify-center bg-[#101820]/45 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
@@ -469,7 +470,8 @@ export function ExportHub({ open, onClose }: { open: boolean; onClose: () => voi
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 
