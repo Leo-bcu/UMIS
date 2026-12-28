@@ -292,18 +292,18 @@ export function MobileLayout({ scene3D, chatPanel, watermark }: MobileLayoutProp
 
             {/* 未选中对象时的底部悬浮快捷控制条 */}
             {!hasSelection && (
-              <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 pointer-events-auto">
+              <div className="absolute bottom-3.5 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 pointer-events-auto">
                 {/* 图层浮层 */}
                 <div className="relative">
                   <button
                     onClick={() => { setLayer3DOpen((v) => !v); setSim3DOpen(false); }}
-                    className={`hud-pill py-1.5 px-2.5 text-[11px] ${layer3DOpen ? 'hud-pill-active' : ''}`}
+                    className={`hud-pill py-2 px-3.5 text-[12.5px] ${layer3DOpen ? 'hud-pill-active' : ''}`}
                   >
-                    <Layers className="w-3.5 h-3.5" />
+                    <Layers className="w-4 h-4" />
                     <span>{isZh ? '图层' : 'Layers'}</span>
                   </button>
                   {layer3DOpen && (
-                    <div className="absolute bottom-11 left-0 w-[260px] max-h-[55vh] overflow-y-auto hud-panel p-2.5 space-y-2 shadow-2xl">
+                    <div className="absolute bottom-12 left-0 w-[260px] max-h-[55vh] overflow-y-auto hud-panel p-2.5 space-y-2 shadow-2xl">
                       <div className="flex items-center justify-between text-[11px] font-semibold text-[#E8F4FF] pb-1 border-b border-[#00D4FF]/20">
                         <span>{isZh ? '图层与阈值' : 'Layers'}</span>
                         <button onClick={() => setLayer3DOpen(false)} className="text-[#7DA9CF] hover:text-white">
@@ -322,9 +322,9 @@ export function MobileLayout({ scene3D, chatPanel, watermark }: MobileLayoutProp
                 {/* 全景复位 */}
                 <button
                   onClick={() => flyTo({ position: [0, 0, 0], fitAll: true })}
-                  className="hud-pill py-1.5 px-2.5 text-[11px]"
+                  className="hud-pill py-2 px-3.5 text-[12.5px]"
                 >
-                  <Maximize2 className="w-3.5 h-3.5" />
+                  <Maximize2 className="w-4 h-4" />
                   <span>{isZh ? '复位' : 'Reset'}</span>
                 </button>
 
@@ -333,17 +333,17 @@ export function MobileLayout({ scene3D, chatPanel, watermark }: MobileLayoutProp
                   <div className="relative">
                     <button
                       onClick={() => { setSim3DOpen((v) => !v); setLayer3DOpen(false); }}
-                      className={`hud-pill py-1.5 px-2.5 text-[11px] ${
+                      className={`hud-pill py-2 px-3.5 text-[12.5px] ${
                         mockEmergency !== 'none'
                           ? 'bg-[#FF4D4F]/85 text-white border-[#FF8585] animate-pulse'
                           : 'text-[#FFB4A2]'
                       }`}
                     >
-                      <Flame className="w-3.5 h-3.5" />
+                      <Flame className="w-4 h-4" />
                       <span>{isZh ? '演练' : 'Drill'}</span>
                     </button>
                     {sim3DOpen && (
-                      <div className="absolute bottom-11 right-0 w-[180px] hud-panel p-2 space-y-1.5 shadow-2xl">
+                      <div className="absolute bottom-12 right-0 w-[180px] hud-panel p-2 space-y-1.5 shadow-2xl">
                         <button
                           onClick={() => { setMockEmergency('fire'); setSim3DOpen(false); }}
                           className="w-full px-2.5 py-2 rounded-md text-left flex items-center gap-2 text-[11.5px] text-[#FFD6D6] bg-[#FF4D4F]/18"
@@ -757,15 +757,15 @@ export function MobileLayout({ scene3D, chatPanel, watermark }: MobileLayoutProp
             <button
               key={key}
               onClick={() => { setShow3D(false); setAiPopoverOpen(false); setTab(key); }}
-              className={`relative h-[54px] flex flex-col items-center justify-center gap-0.5 text-[10.5px] transition-colors ${
+              className={`relative h-[72px] flex flex-col items-center justify-center gap-1 text-[12.5px] transition-colors ${
                 active ? 'text-[#00D4FF] font-semibold' : pulse ? 'text-[#FF6B6B]' : 'text-[#7DA9CF]'
               }`}
             >
-              <Icon className={`w-4 h-4 ${pulse ? 'animate-pulse' : ''}`} />
+              <Icon className={`w-6 h-6 ${pulse ? 'animate-pulse' : ''}`} />
               <span>{label}</span>
               {(badge > 0 || pulse) && (
                 <span
-                  className={`absolute top-1.5 right-[18%] min-w-[15px] h-[15px] px-1 rounded-full bg-[#FF4D4F] text-white text-[9px] font-mono font-bold flex items-center justify-center ${
+                  className={`absolute top-2 right-[18%] min-w-[18px] h-[18px] px-1 rounded-full bg-[#FF4D4F] text-white text-[10px] font-mono font-bold flex items-center justify-center ${
                     pulse ? 'animate-pulse' : ''
                   }`}
                 >
