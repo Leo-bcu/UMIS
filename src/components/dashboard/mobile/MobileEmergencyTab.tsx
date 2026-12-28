@@ -2,18 +2,27 @@ import { useMemo, useState } from 'react';
 import {
   AlertOctagon,
   AlertTriangle,
+  BookOpen,
+  Bot,
+  Camera,
   CheckCheck,
+  ChevronDown,
+  ChevronUp,
+  Clock,
   Crosshair,
   Flame,
+  MapPin,
   ShieldAlert,
   Siren,
   X,
 } from 'lucide-react';
 import { useSceneStore } from '../../../store/useSceneStore';
 import { useAlerts } from '../../../hooks/useAlerts';
+import { useAllMonitors, useAllRobots } from '../../../hooks/useRobots';
 import { localizeAlertCopy } from '../../../lib/alertLocale';
 import { isMockMode } from '../../../api/config';
 import { EMERGENCY_SCENARIOS } from '../MockEmergencyOverlay';
+import type { AlertType } from '../../../types';
 
 interface MobileEmergencyTabProps {
   onLocateIn3D: (position: [number, number, number], region: string, radius?: number) => void;
@@ -29,8 +38,34 @@ function formatRelativeTime(timestamp: number, isZh: boolean): string {
   return isZh ? `${Math.floor(diffHr / 24)} 天前` : `${Math.floor(diffHr / 24)}d ago`;
 }
 
+const ALERT_TYPE_META: Record<AlertType, { zh: string; en: string }> = {
+  ch4: { zh: '瓦斯超限', en: 'CH₄ Exceedance' },
+  co: { zh: 'CO 异常', en: 'CO Anomaly' },
+  o2: { zh: '氧气异常', en: 'O₂ Anomaly' },
+  temperature: { zh: '温度异常', en: 'Temperature' },
+  battery: { zh: '低电量', en: 'Low Battery' },
+  offline: { zh: '设备离线', en: 'Offline' },
+  error: { zh: '设备故障', en: 'Fault' },
+  signal: { zh: '信号异常', en: 'Signal Loss' },
+  fracture: { zh: '裂隙/结构风险', en: 'Structural Risk' },
+  system: { zh: '系统提示', en: 'System' },
+};
+
+function formatDateTime(timestamp: number, isZh: boolean): string {
+  const d = new Date(timestamp);
+  return d.toLocaleString(isZh ? 'zh-CN' : 'en-GB', {
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+  });
+}
+
 export function MobileEmergencyTab({ onLocateIn3D }: MobileEmergencyTabProps) {
   const [levelFilter, setLevelFilter] = useState<'all' | 'danger' | 'warning' | 'info'>('all');
+  const [expandedAlertId, setExpandedAlertId] = useState<string | null>(null);
 
   const locale = useSceneStore((s) => s.locale);
   const scenario = useSceneStore((s) => s.scenario);
@@ -39,10 +74,15 @@ export function MobileEmergencyTab({ onLocateIn3D }: MobileEmergencyTabProps) {
   const acknowledgedAlertIds = useSceneStore((s) => s.acknowledgedAlertIds);
   const acknowledgeAlert = useSceneStore((s) => s.acknowledgeAlert);
   const acknowledgeAllAlerts = useSceneStore((s) => s.acknowledgeAllAlerts);
+  const setSelectedAlertId = useSceneStore((s) => s.setSelectedAlertId);
+  const openRobotDetail = useSceneStore((s) => s.openRobotDetail);
+  const openMonitorDetail = useSceneStore((s) => s.openMonitorDetail);
   const mockEmergency = useSceneStore((s) => s.mockEmergency);
   const setMockEmergency = useSceneStore((s) => s.setMockEmergency);
 
   const { data: alerts } = useAlerts(dataSource, scenario);
+  const { data: robots } = useAllRobots(dataSource, scenario);
+  const { data: monitors } = useAllMonitors(dataSource, scenario);
   const isZh = locale === 'zh-CN';
 
   const emergencyInfo = mockEmergency === 'none' ? null : EMERGENCY_SCENARIOS[mockEmergency];
@@ -260,55 +300,155 @@ export function MobileEmergencyTab({ onLocateIn3D }: MobileEmergencyTabProps) {
           {sortedAlerts.map((alert) => {
             const localized = localizeAlertCopy(alert, locale, scenario);
             const isAck = acknowledgedAlertIds.includes(alert.id);
+            const isExpanded = expandedAlertId === alert.id;
             const color =
               alert.level === 'danger' ? '#FF4D4F' : alert.level === 'warning' ? '#FFAE33' : '#00D4FF';
+            const typeLabel = ALERT_TYPE_META[alert.type]?.[isZh ? 'zh' : 'en'] ?? alert.type;
+            const linkedRobot = alert.robotId ? (robots ?? []).find((r) => r.id === alert.robotId) : undefined;
+            const linkedMonitor = alert.monitorId ? (monitors ?? []).find((m) => m.id === alert.monitorId) : undefined;
             return (
               <div
                 key={alert.id}
-                className={`rounded-lg p-3 bg-[#061D3A]/85 space-y-1.5 ${isAck ? 'opacity-55' : ''}`}
+                role="button"
+                tabIndex={0}
+                onClick={() => {
+                  const next = isExpanded ? null : alert.id;
+                  setExpandedAlertId(next);
+                  setSelectedAlertId(next);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    const next = isExpanded ? null : alert.id;
+                    setExpandedAlertId(next);
+                    setSelectedAlertId(next);
+                  }
+                }}
+                className={`rounded-lg p-3 bg-[#061D3A]/85 active:bg-[#0B305C]/90 space-y-2 cursor-pointer transition-colors ${isAck ? 'opacity-65' : ''}`}
                 style={{ borderLeft: `3px solid ${color}` }}
               >
                 <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5">
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5 flex-wrap">
                       <span
                         className="text-[9.5px] font-mono px-1 py-0.5 rounded shrink-0"
                         style={{ background: `${color}22`, color }}
                       >
                         {alert.level.toUpperCase()}
                       </span>
-                      <span className="text-[12.5px] font-semibold text-white truncate">
+                      <span className={`text-[12.5px] font-semibold text-white ${isExpanded ? '' : 'truncate'}`}>
                         {localized.title}
                       </span>
                     </div>
                   </div>
-                  <span className="text-[10px] text-[#7DA9CF] shrink-0">
-                    {formatRelativeTime(alert.timestamp, isZh)}
-                  </span>
+                  <div className="flex items-center gap-1 shrink-0 text-[#7DA9CF]">
+                    <span className="text-[10px]">{formatRelativeTime(alert.timestamp, isZh)}</span>
+                    {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+                  </div>
                 </div>
 
-                <p className="text-[11px] leading-relaxed text-[#9CC7E8]">
+                <p className={`text-[11px] leading-relaxed text-[#9CC7E8] ${isExpanded ? '' : 'line-clamp-2'}`}>
                   {localized.description}
                 </p>
 
-                <div className="flex items-center justify-end gap-2 pt-0.5">
-                  {alert.position && (
-                    <button
-                      onClick={() => onLocateIn3D(alert.position!, alert.robotId || alert.id, 5)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#00A8FF]/18 text-[#7CEBFF] text-[11px] font-semibold"
-                    >
-                      <Crosshair className="w-3 h-3" />
-                      {isZh ? '3D 定位' : 'Locate'}
-                    </button>
-                  )}
-                  {!isAck && (
-                    <button
-                      onClick={() => acknowledgeAlert(alert.id)}
-                      className="px-2.5 py-1 rounded-md bg-[#10E896]/20 text-[#10E896] text-[11px] font-semibold"
-                    >
-                      {isZh ? '确认' : 'Ack'}
-                    </button>
-                  )}
+                {/* 展开后的完整告警详情 */}
+                {isExpanded && (
+                  <div
+                    className="rounded-lg bg-[#041428]/85 p-2.5 space-y-2 text-[11px] border border-[#6EC8FF]/18"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 text-[10.5px]">
+                      <div>
+                        <span className="text-[#6E9CC7]">{isZh ? '告警类型：' : 'Type: '}</span>
+                        <span className="text-[#E8F4FF] font-medium">{typeLabel}</span>
+                      </div>
+                      <div>
+                        <span className="text-[#6E9CC7]">{isZh ? '告警编号：' : 'ID: '}</span>
+                        <span className="text-[#E8F4FF] font-mono">{alert.id}</span>
+                      </div>
+                      <div className="col-span-2 flex items-center gap-1">
+                        <Clock className="w-3 h-3 text-[#6E9CC7] shrink-0" />
+                        <span className="text-[#6E9CC7]">{isZh ? '触发时间：' : 'Time: '}</span>
+                        <span className="text-[#E8F4FF] font-mono">{formatDateTime(alert.timestamp, isZh)}</span>
+                      </div>
+                      {alert.position && (
+                        <div className="col-span-2 flex items-center gap-1">
+                          <MapPin className="w-3 h-3 text-[#6E9CC7] shrink-0" />
+                          <span className="text-[#6E9CC7]">{isZh ? '空间坐标：' : 'Position: '}</span>
+                          <span className="text-[#7CEBFF] font-mono">
+                            ({alert.position[0].toFixed(1)}, {alert.position[1].toFixed(1)}, {alert.position[2].toFixed(1)})
+                          </span>
+                        </div>
+                      )}
+                      {alert.regulationRef && (
+                        <div className="col-span-2 flex items-start gap-1">
+                          <BookOpen className="w-3 h-3 text-[#FFAE33] shrink-0 mt-0.5" />
+                          <span className="text-[#FFE0A6] leading-snug">
+                            {isZh ? '依据规程：' : 'Regulation: '}
+                            {alert.regulationRef}
+                          </span>
+                        </div>
+                      )}
+                    </div>
+
+                    {(linkedRobot || linkedMonitor) && (
+                      <div className="flex flex-wrap gap-1.5 pt-1 border-t border-[#6EC8FF]/12">
+                        {linkedRobot && (
+                          <button
+                            type="button"
+                            onClick={() => openRobotDetail(linkedRobot)}
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#0B3566] text-[#8AEBFF] text-[11px] font-semibold"
+                          >
+                            <Bot className="w-3 h-3" />
+                            {isZh ? `查看机器人 ${linkedRobot.id}` : `Robot ${linkedRobot.id}`}
+                          </button>
+                        )}
+                        {linkedMonitor && (
+                          <button
+                            type="button"
+                            onClick={() => openMonitorDetail(linkedMonitor)}
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#0B3566] text-[#8AEBFF] text-[11px] font-semibold"
+                          >
+                            <Camera className="w-3 h-3" />
+                            {isZh ? `查看监控 ${linkedMonitor.id}` : `Monitor ${linkedMonitor.id}`}
+                          </button>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                <div className="flex items-center justify-between gap-2 pt-0.5">
+                  <span className="text-[10px] text-[#6E9CC7]">
+                    {isExpanded
+                      ? (isAck ? (isZh ? '已确认处置' : 'Acknowledged') : (isZh ? '待人工确认' : 'Pending review'))
+                      : (isZh ? '点击查看详情' : 'Tap for details')}
+                  </span>
+                  <div className="flex items-center gap-2">
+                    {alert.position && (
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onLocateIn3D(alert.position!, alert.robotId || alert.id, 5);
+                        }}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#00A8FF]/18 text-[#7CEBFF] text-[11px] font-semibold"
+                      >
+                        <Crosshair className="w-3 h-3" />
+                        {isZh ? '3D 定位' : 'Locate'}
+                      </button>
+                    )}
+                    {!isAck && (
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          acknowledgeAlert(alert.id);
+                        }}
+                        className="px-2.5 py-1 rounded-md bg-[#10E896]/20 text-[#10E896] text-[11px] font-semibold"
+                      >
+                        {isZh ? '确认' : 'Ack'}
+                      </button>
+                    )}
+                  </div>
                 </div>
               </div>
             );

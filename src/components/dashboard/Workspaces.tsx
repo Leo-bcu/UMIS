@@ -24,6 +24,8 @@ import {
 import { useAlerts } from '../../hooks/useAlerts';
 import { useSceneStore } from '../../store/useSceneStore';
 import { summarizeExplorationCoverage } from '../../domain/findingCoverage';
+import { buildSceneDataset } from '../../domain/sceneDataset';
+import { getRegulationEntryById } from '../../domain/regulationRetriever';
 import { localizeAlertCopy } from '../../lib/alertLocale';
 import { localizeTask } from '../../lib/taskLocale';
 import { MonitorDetailPanel } from '../control-panel/MonitorDetailPanel';
@@ -365,11 +367,14 @@ export function SafetyWorkspace() {
   const locale = useSceneStore((s) => s.locale);
   const fractures = useSceneStore((s) => s.fractures);
   const findings = useSceneStore((s) => s.findings);
+  const selectedAlertId = useSceneStore((s) => s.selectedAlertId);
+  const setSelectedAlertId = useSceneStore((s) => s.setSelectedAlertId);
   const acknowledgedAlertIds = useSceneStore((s) => s.acknowledgedAlertIds);
   const acknowledgeAlert = useSceneStore((s) => s.acknowledgeAlert);
   const acknowledgeAllAlerts = useSceneStore((s) => s.acknowledgeAllAlerts);
   const flyTo = useSceneStore((s) => s.flyTo);
   const highlightWithTimer = useSceneStore((s) => s.highlightWithTimer);
+  const openMonitorDetail = useSceneStore((s) => s.openMonitorDetail);
   const setActiveNav = useSceneStore((s) => s.setActiveNav);
 
   const { data: alerts } = useAlerts(dataSource, scenario);
@@ -384,6 +389,19 @@ export function SafetyWorkspace() {
     () => (alerts ?? []).filter((a) => !acknowledgedAlertIds.includes(a.id)).map((a) => a.id),
     [alerts, acknowledgedAlertIds]
   );
+  const selectedAlert = useMemo(
+    () => (alerts ?? []).find((a) => a.id === selectedAlertId) ?? null,
+    [alerts, selectedAlertId]
+  );
+  const selectedMonitorForAlert = useMemo(() => {
+    if (!selectedAlert?.monitorId) return null;
+    const monitors = buildSceneDataset(dataSource, scenario).monitors;
+    return monitors.find((m) => m.id === selectedAlert.monitorId) ?? null;
+  }, [selectedAlert, dataSource, scenario]);
+  const selectedRegEntry = useMemo(() => {
+    const rid = selectedAlert?.regulationRef?.match(/A\d{4}/)?.[0];
+    return rid ? getRegulationEntryById(rid) ?? null : null;
+  }, [selectedAlert]);
 
   return (
     <div className="absolute inset-0 z-20 p-5 flex flex-col gap-4 bg-[#031020]/78 backdrop-blur-lg">
@@ -432,28 +450,53 @@ export function SafetyWorkspace() {
               {filteredAlerts.map((alert) => {
                 const localized = localizeAlertCopy(alert, locale, scenario);
                 const isAck = acknowledgedAlertIds.includes(alert.id);
+                const isSelected = selectedAlertId === alert.id;
                 const color = alert.level === 'danger' ? '#FF4D4F' : alert.level === 'warning' ? '#FFAE33' : '#00D4FF';
                 return (
                   <div
                     key={alert.id}
-                    className={`rounded-lg px-3.5 py-2.5 flex items-center gap-3 transition-all ${
-                      isAck ? 'bg-[#051830]/45 opacity-60' : 'bg-[#072448]/70'
+                    onClick={() => setSelectedAlertId(alert.id)}
+                    className={`rounded-lg px-3.5 py-2.5 flex items-center gap-3 cursor-pointer transition-all ${
+                      isSelected
+                        ? 'bg-[#00D4FF]/16 ring-1 ring-[#00D4FF]/50'
+                        : isAck
+                          ? 'bg-[#051830]/45 opacity-65 hover:opacity-90'
+                          : 'bg-[#072448]/70 hover:bg-[#0A3060]/80'
                     }`}
                     style={{ borderLeft: `3px solid ${color}` }}
                   >
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2">
                         <span className="text-[12.5px] font-semibold text-white truncate">{localized.title}</span>
+                        {alert.type === 'camera_risk' && (
+                          <span className="text-[9px] px-1.5 py-0.5 rounded bg-[#00D4FF]/20 text-[#7CEBFF] shrink-0">
+                            {locale === 'zh-CN' ? '监控视觉' : 'CAM'}
+                          </span>
+                        )}
                         <span className="text-[10px] font-mono shrink-0" style={{ color }}>{alert.level.toUpperCase()}</span>
                       </div>
                       <p className="text-[11.5px] text-[#9CC7E8] mt-0.5 truncate">{localized.description}</p>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setSelectedAlertId(alert.id);
+                        }}
+                        className="px-2.5 py-1 rounded bg-[#0A3060] text-[11px] text-[#C2DCF2] hover:text-white"
+                      >
+                        {locale === 'zh-CN' ? '详情' : 'Detail'}
+                      </button>
                       {alert.position && (
                         <button
-                          onClick={() => {
+                          onClick={(e) => {
+                            e.stopPropagation();
                             setActiveNav('overview');
-                            flyTo({ position: alert.position!, region: alert.robotId || alert.id, zoom: 'close' });
+                            if (alert.monitorId) {
+                              const target = buildSceneDataset(dataSource, scenario).monitors.find((m) => m.id === alert.monitorId);
+                              if (target) openMonitorDetail(target);
+                            }
+                            flyTo({ position: alert.position!, region: alert.monitorId || alert.robotId || alert.id, zoom: 'close' });
                             highlightWithTimer(alert.position!, 5, 4500);
                           }}
                           className="px-2.5 py-1 rounded bg-[#00A8FF]/20 text-[11px] text-[#7CEBFF] hover:bg-[#00A8FF]/35 hover:text-white"
@@ -463,7 +506,10 @@ export function SafetyWorkspace() {
                       )}
                       {!isAck && (
                         <button
-                          onClick={() => acknowledgeAlert(alert.id)}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            acknowledgeAlert(alert.id);
+                          }}
                           className="px-2.5 py-1 rounded bg-[#10E896]/18 text-[11px] text-[#10E896] hover:bg-[#10E896]/30"
                         >
                           {locale === 'zh-CN' ? '确认' : 'Ack'}
@@ -481,8 +527,125 @@ export function SafetyWorkspace() {
           </div>
         </div>
 
-        {/* 右 5 列：覆盖率 + 发现证据链 + 任务快照 */}
+        {/* 右 5 列：选中告警完整详情 + 覆盖率与证据链 + 任务快照 */}
         <div className="lg:col-span-5 flex flex-col gap-4 min-h-0 overflow-y-auto pr-1">
+          {selectedAlert && (
+            <div className="hud-panel p-4 space-y-3 border border-[#00D4FF]/35">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-[14px] font-bold text-white">
+                      {localizeAlertCopy(selectedAlert, locale, scenario).title}
+                    </span>
+                    <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${
+                      selectedAlert.level === 'danger'
+                        ? 'bg-[#FF4D4F]/20 text-[#FF8585]'
+                        : selectedAlert.level === 'warning'
+                          ? 'bg-[#FFAE33]/20 text-[#FFD080]'
+                          : 'bg-[#00D4FF]/20 text-[#7CEBFF]'
+                    }`}>
+                      {selectedAlert.level.toUpperCase()}
+                    </span>
+                  </div>
+                  <div className="text-[11px] text-[#8EB7DC] mt-1 font-mono">
+                    {new Date(selectedAlert.timestamp).toLocaleString(locale === 'zh-CN' ? 'zh-CN' : 'en-GB')}
+                    {selectedAlert.monitorId ? ` · 摄像头 ${selectedAlert.monitorId}` : ''}
+                    {selectedAlert.robotId ? ` · 机器人 ${selectedAlert.robotId}` : ''}
+                  </div>
+                </div>
+                <button
+                  onClick={() => setSelectedAlertId(null)}
+                  className="p-1 rounded hover:bg-[#00D4FF]/20 text-[#9CC7E8] hover:text-white"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="rounded-lg bg-[#051830]/75 p-3 text-[12.5px] leading-relaxed text-[#D8ECFF]">
+                {localizeAlertCopy(selectedAlert, locale, scenario).description}
+              </div>
+
+              {selectedMonitorForAlert && (
+                <div className="rounded-lg bg-[#051830]/75 p-3 space-y-2">
+                  <div className="flex items-center justify-between text-[11px] text-[#9CC7E8]">
+                    <span className="inline-flex items-center gap-1.5 font-semibold text-[#EBF6FF]">
+                      <Camera className="w-3.5 h-3.5 text-[#00D4FF]" />
+                      {locale === 'zh-CN' ? `${selectedMonitorForAlert.id} 最新监控画面` : `${selectedMonitorForAlert.id} Latest Frame`}
+                    </span>
+                    <span className="font-mono">{selectedMonitorForAlert.signalStrength}dBm</span>
+                  </div>
+                  {selectedMonitorForAlert.frameHistory?.[0]?.imageUrl && (
+                    <img
+                      src={selectedMonitorForAlert.frameHistory[0].imageUrl}
+                      alt={selectedMonitorForAlert.id}
+                      className="h-36 w-full rounded border border-[#00D4FF]/25 object-cover"
+                    />
+                  )}
+                  {selectedMonitorForAlert.detectionSummary && selectedMonitorForAlert.detectionSummary.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5">
+                      {selectedMonitorForAlert.detectionSummary.map((det) => (
+                        <span
+                          key={det.labelEn}
+                          className="rounded bg-[#0A2F5C] px-2 py-0.5 text-[11px] text-[#C2DCF2]"
+                        >
+                          {locale === 'zh-CN' ? det.labelZh : det.labelEn} ×{det.count}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {selectedRegEntry && (
+                <div className="rounded-lg bg-[#051830]/75 p-3 space-y-1.5 text-[12px] leading-relaxed">
+                  <div className="text-[12px] font-semibold text-[#FFD080]">
+                    {locale === 'zh-CN' ? '针对性处置措施' : 'Recommended Handling Measures'}
+                  </div>
+                  {selectedRegEntry.violation && (
+                    <div className="text-[#FF9E9E]">
+                      <span className="font-semibold">{locale === 'zh-CN' ? '禁止红线：' : 'Prohibited: '}</span>
+                      {selectedRegEntry.violation}
+                    </div>
+                  )}
+                  {selectedRegEntry.measurePoints.slice(0, 3).map((pt, i) => (
+                    <div key={i} className="text-[#D8ECFF]">
+                      • {pt}
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <div className="flex items-center gap-2 pt-1">
+                {selectedAlert.position && (
+                  <button
+                    onClick={() => {
+                      setActiveNav('overview');
+                      if (selectedMonitorForAlert) openMonitorDetail(selectedMonitorForAlert);
+                      flyTo({
+                        position: selectedAlert.position!,
+                        region: selectedAlert.monitorId || selectedAlert.robotId || selectedAlert.id,
+                        zoom: 'close',
+                      });
+                      highlightWithTimer(selectedAlert.position!, 4, 5000);
+                    }}
+                    className="px-3 py-1.5 rounded-md bg-[#00A8FF]/25 text-[12px] text-[#7CEBFF] hover:bg-[#00A8FF]/40 hover:text-white inline-flex items-center gap-1.5"
+                  >
+                    <Crosshair className="w-3.5 h-3.5" />
+                    {locale === 'zh-CN' ? '回到 3D 定位' : 'Locate in 3D'}
+                  </button>
+                )}
+                {!acknowledgedAlertIds.includes(selectedAlert.id) && (
+                  <button
+                    onClick={() => acknowledgeAlert(selectedAlert.id)}
+                    className="px-3 py-1.5 rounded-md bg-[#10E896]/20 text-[12px] text-[#10E896] hover:bg-[#10E896]/30"
+                  >
+                    {locale === 'zh-CN' ? '确认已处理' : 'Acknowledge'}
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+
           <div className="hud-panel p-3 hud-light-bridge">
             <div className="flex items-center justify-between mb-2">
               <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#EBF6FF]">

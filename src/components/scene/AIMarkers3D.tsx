@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useSceneStore } from '../../store/useSceneStore';
+import { buildSceneDataset } from '../../domain/sceneDataset';
 import type { AIMarker } from '../../types';
 
 const LEVEL_COLORS: Record<AIMarker['level'], string> = {
@@ -84,6 +85,20 @@ export function AIMarkerScreenOverlay() {
               padding: '8px 10px',
             }}
             onClick={() => {
+              const store = useSceneStore.getState();
+              store.setAiDetailSide(screen.side);
+              const monitorId = marker.label.match(/\bJ-\d{3}\b/)?.[0];
+              if (monitorId) {
+                const monitors = buildSceneDataset(store.dataSource, store.scenario).monitors;
+                const target = monitors.find((m) => m.id === monitorId);
+                if (target) store.openMonitorDetail(target);
+              } else {
+                const fractureId = marker.label.match(/\b[CF]-\d{3}\b/)?.[0];
+                if (fractureId) {
+                  const target = store.fractures.find((f) => f.id === fractureId);
+                  if (target) store.selectFracture(target);
+                }
+              }
               flyTo({ position: marker.position, region: marker.label, zoom: 'close' });
               highlightWithTimer(marker.position, 2.2, 4500);
             }}
@@ -150,13 +165,19 @@ function AIMarkerProjectionBridge({ markers }: { markers: AIMarker[] }) {
       else right.push(item);
     }
 
-    const layout = (items: ScreenMarker[]) =>
-      items
-        .sort((a, b) => a.y - b.y)
-        .map((item, index) => ({
-          ...item,
-          labelY: Math.max(64, Math.min(h - 96, 74 + index * 72)),
-        }));
+    const layout = (items: ScreenMarker[]) => {
+      const gap = 84;
+      const minY = 64;
+      const maxY = Math.max(minY, h - 96);
+      const sorted = [...items].sort((a, b) => a.y - b.y);
+      let prevY = -Infinity;
+      return sorted.map((item) => {
+        const desiredY = Math.max(minY, Math.min(maxY, item.y - 24));
+        const labelY = Math.min(maxY, Math.max(desiredY, prevY + gap));
+        prevY = labelY;
+        return { ...item, labelY };
+      });
+    };
 
     const next = [...layout(left), ...layout(right)];
     const payload = JSON.stringify(next.map((item) => [

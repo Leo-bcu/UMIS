@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Activity,
   Bot,
@@ -57,6 +57,13 @@ export function MobileLayout({ scene3D, chatPanel, watermark }: MobileLayoutProp
   const [layer3DOpen, setLayer3DOpen] = useState(false);
   const [sim3DOpen, setSim3DOpen] = useState(false);
   const [sheetExpanded, setSheetExpanded] = useState(false);
+  const [aiPopoverOpen, setAiPopoverOpen] = useState(false);
+  const [pendingFlyTarget, setPendingFlyTarget] = useState<{
+    position: [number, number, number];
+    region?: string;
+    zoom?: 'close' | 'normal' | 'wide';
+    fitAll?: boolean;
+  } | null>(null);
 
   const locale = useSceneStore((s) => s.locale);
   const scenario = useSceneStore((s) => s.scenario);
@@ -72,6 +79,7 @@ export function MobileLayout({ scene3D, chatPanel, watermark }: MobileLayoutProp
   const selectedFracture = useSceneStore((s) => s.selectedFracture);
   const clearSelection = useSceneStore((s) => s.clearSelection);
   const physicalTruthMode = useSceneStore((s) => s.physicalTruthMode);
+  const cameraTarget = useSceneStore((s) => s.cameraTarget);
   const flyTo = useSceneStore((s) => s.flyTo);
   const highlightWithTimer = useSceneStore((s) => s.highlightWithTimer);
 
@@ -126,15 +134,72 @@ export function MobileLayout({ scene3D, chatPanel, watermark }: MobileLayoutProp
 
   const locateIn3D = useCallback(
     (position: [number, number, number], region: string, radius = 5) => {
+      setAiPopoverOpen(false);
+      setPendingFlyTarget(null);
       setShow3D(true);
-      // 延迟一帧等待 WebGL 画布可见后执行飞越与高亮
-      requestAnimationFrame(() => {
-        flyTo({ position, region, zoom: 'close' });
-        highlightWithTimer(position, radius, 6000);
-      });
+      flyTo({ position, region, zoom: 'close' });
+      highlightWithTimer(position, radius, 6000);
     },
     [flyTo, highlightWithTimer]
   );
+
+  // 缓存 AI 在非 3D 页面触发的飞越目标（防止后台桌面画布 2.1s 后自动清空 cameraTarget 导致移动端提示消失）
+  useEffect(() => {
+    if (!show3D && cameraTarget && !cameraTarget.fitAll) {
+      setPendingFlyTarget(cameraTarget);
+    }
+  }, [show3D, cameraTarget]);
+
+  const activeFlyBanner = useMemo(() => {
+    if (show3D) return null;
+    if (cameraTarget && !cameraTarget.fitAll) return cameraTarget;
+    return pendingFlyTarget;
+  }, [show3D, cameraTarget, pendingFlyTarget]);
+
+  const handleOpenPendingFly = useCallback(() => {
+    const target = activeFlyBanner;
+    if (!target) return;
+    setAiPopoverOpen(false);
+    setPendingFlyTarget(null);
+    setShow3D(true);
+    flyTo({
+      position: target.position,
+      region: target.region,
+      zoom: target.zoom ?? 'close',
+      fitAll: target.fitAll,
+    });
+    if (!target.fitAll) {
+      highlightWithTimer(target.position, 5, 6000);
+    }
+  }, [activeFlyBanner, flyTo, highlightWithTimer]);
+
+  const handleGoHome = useCallback(() => {
+    setShow3D(false);
+    setTab('overview');
+    setAiPopoverOpen(false);
+    setLayer3DOpen(false);
+    setSim3DOpen(false);
+    setSheetExpanded(false);
+    clearSelection();
+  }, [clearSelection]);
+
+  const activeLocatePosition = useMemo<[number, number, number] | null>(() => {
+    if (selectedMonitor) return selectedMonitor.position;
+    if (selectedRobot) return selectedRobot.position;
+    if (selectedFracture) {
+      const midIdx = Math.floor(selectedFracture.path.length / 2);
+      return selectedFracture.path[midIdx] ?? selectedFracture.nodes[0]?.position ?? null;
+    }
+    return null;
+  }, [selectedMonitor, selectedRobot, selectedFracture]);
+
+  const activeLocateRegion = selectedMonitor
+    ? `monitor-${selectedMonitor.id}`
+    : selectedRobot
+      ? selectedRobot.id
+      : selectedFracture
+        ? selectedFracture.id
+        : '';
 
   const isZh = locale === 'zh-CN';
   const ch4Series = trend?.ch4 ?? [];
@@ -145,9 +210,15 @@ export function MobileLayout({ scene3D, chatPanel, watermark }: MobileLayoutProp
 
   return (
     <div className="md:hidden w-full h-full flex flex-col bg-[#041022] text-[#EBF6FF] overflow-hidden">
-      {/* 移动端精致科技顶栏 */}
+      {/* 移动端精致科技顶栏（点击左侧标题栏返回主页） */}
       <header className="h-[60px] shrink-0 px-3.5 flex items-center justify-between gap-2.5 bg-gradient-to-b from-[#082B54] to-[#04152A] border-b border-[#00D4FF]/25 shadow-[0_4px_20px_rgba(0,0,0,0.45)]">
-        <div className="flex items-center gap-2.5 min-w-0">
+        <button
+          type="button"
+          onClick={handleGoHome}
+          data-testid="mobile-header-home"
+          className="flex items-center gap-2.5 min-w-0 text-left active:opacity-80 transition-opacity"
+          title={isZh ? '返回总览主页' : 'Back to Home'}
+        >
           <div className="w-9 h-9 flex items-center justify-center shrink-0">
             <img src="./logo-icon.png?v=4" alt="Logo" className="w-9 h-9 object-contain" />
           </div>
@@ -163,7 +234,7 @@ export function MobileLayout({ scene3D, chatPanel, watermark }: MobileLayoutProp
               <span className="text-[#6E9CC7]">· {isZh ? '煤矿瓦斯智能感知' : 'Coal Gas Twin'}</span>
             </div>
           </div>
-        </div>
+        </button>
 
         {/* 可选开启 3D 孪生按钮 */}
         <button
@@ -219,38 +290,8 @@ export function MobileLayout({ scene3D, chatPanel, watermark }: MobileLayoutProp
               )}
             </div>
 
-            {/* 选中对象时的底部上滑详情抽屉（复用桌面端详情卡片） */}
-            {hasSelection ? (
-              <div
-                data-testid="mobile-3d-detail-sheet"
-                className={`absolute left-2 right-2 bottom-2 z-30 hud-panel flex flex-col overflow-hidden shadow-[0_-10px_32px_rgba(0,0,0,0.65)] transition-all duration-200 ${
-                  sheetExpanded ? 'h-[66%]' : 'h-[42%]'
-                }`}
-              >
-                <div className="hud-panel-title py-2 px-3 shrink-0">
-                  <span className="w-2 h-2 rounded-full bg-[#10E896] animate-pulse shrink-0" />
-                  <span className="text-[12px] font-semibold truncate flex-1">{detailTitle}</span>
-                  <button
-                    onClick={() => setSheetExpanded((v) => !v)}
-                    className="p-1 rounded hover:bg-[#00D4FF]/20 text-[#9CC7E8] hover:text-white"
-                    title={isZh ? (sheetExpanded ? '收起' : '展开') : (sheetExpanded ? 'Collapse' : 'Expand')}
-                  >
-                    {sheetExpanded ? <ChevronDown className="w-4 h-4" /> : <ChevronUp className="w-4 h-4" />}
-                  </button>
-                  <button
-                    onClick={() => { clearSelection(); setSheetExpanded(false); }}
-                    className="p-1 rounded hover:bg-[#00D4FF]/20 text-[#9CC7E8] hover:text-white"
-                    title={isZh ? '关闭详情' : 'Close'}
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
-                </div>
-                <div className="flex-1 min-h-0 overflow-y-auto hud-light-bridge bg-[#051830]/94 p-1">
-                  {selectedMonitor ? <MonitorDetailPanel /> : <FractureDetailPanel />}
-                </div>
-              </div>
-            ) : (
-              /* 未选中对象时的底部悬浮快捷控制条 */
+            {/* 未选中对象时的底部悬浮快捷控制条 */}
+            {!hasSelection && (
               <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 pointer-events-auto">
                 {/* 图层浮层 */}
                 <div className="relative">
@@ -576,6 +617,130 @@ export function MobileLayout({ scene3D, chatPanel, watermark }: MobileLayoutProp
             )}
           </div>
         )}
+
+        {/* AI 飞越提示条：在未打开 3D 的页面收到飞越目标时，提供一键点击进入 3D 观看飞越 */}
+        {activeFlyBanner && !show3D && !hasSelection && (
+          <div className="absolute left-3 right-16 bottom-3 z-30 flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={handleOpenPendingFly}
+              data-testid="mobile-ai-fly-banner"
+              className="flex-1 min-w-0 flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-gradient-to-r from-[#06315E]/95 to-[#0A4E8C]/95 border border-[#00D4FF]/60 shadow-[0_8px_24px_rgba(0,0,0,0.5)] text-[11.5px] text-white"
+            >
+              <span className="truncate flex items-center gap-1.5">
+                <Box className="w-3.5 h-3.5 text-[#7CEBFF] shrink-0" />
+                <span className="truncate">
+                  {isZh
+                    ? `AI 定位：${activeFlyBanner.region || '目标区域'}`
+                    : `AI target: ${activeFlyBanner.region || 'Target zone'}`}
+                </span>
+              </span>
+              <span className="shrink-0 font-semibold text-[#7CEBFF]">
+                {isZh ? '查看 3D →' : '3D →'}
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setPendingFlyTarget(null)}
+              aria-label={isZh ? '关闭定位提示' : 'Dismiss target'}
+              className="w-8 h-8 rounded-lg bg-[#041830]/90 border border-[#6EC8FF]/30 text-[#9CC7E8] hover:text-white flex items-center justify-center shrink-0"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        )}
+
+        {/* 通用底部上滑详情抽屉（列表页与 3D 页均可查看风险 / 机器人 / 监控详情） */}
+        {hasSelection && (
+          <div
+            data-testid="mobile-3d-detail-sheet"
+            className={`absolute left-2 right-2 bottom-2 z-40 hud-panel flex flex-col overflow-hidden shadow-[0_-10px_32px_rgba(0,0,0,0.68)] transition-all duration-200 ${
+              sheetExpanded ? 'h-[72%]' : 'h-[48%]'
+            }`}
+          >
+            <div className="hud-panel-title py-2 px-3 shrink-0 gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-[#10E896] animate-pulse shrink-0" />
+              <span className="text-[12px] font-semibold truncate flex-1">{detailTitle}</span>
+              {!show3D && activeLocatePosition && (
+                <button
+                  type="button"
+                  onClick={() => locateIn3D(activeLocatePosition, activeLocateRegion, 5)}
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#00A8FF]/25 text-[#7CEBFF] text-[10.5px] font-semibold shrink-0"
+                >
+                  <Box className="w-3 h-3" />
+                  <span>{isZh ? '3D 定位' : '3D'}</span>
+                </button>
+              )}
+              <button
+                onClick={() => setSheetExpanded((v) => !v)}
+                className="p-1 rounded hover:bg-[#00D4FF]/20 text-[#9CC7E8] hover:text-white"
+                title={isZh ? (sheetExpanded ? '收起' : '展开') : (sheetExpanded ? 'Collapse' : 'Expand')}
+              >
+                {sheetExpanded ? <ChevronDown className="w-4 h-4" /> : <ChevronUp className="w-4 h-4" />}
+              </button>
+              <button
+                onClick={() => { clearSelection(); setSheetExpanded(false); }}
+                className="p-1 rounded hover:bg-[#00D4FF]/20 text-[#9CC7E8] hover:text-white"
+                title={isZh ? '关闭详情' : 'Close'}
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="flex-1 min-h-0 overflow-y-auto hud-light-bridge bg-[#051830]/94 p-1">
+              {selectedMonitor ? <MonitorDetailPanel /> : <FractureDetailPanel />}
+            </div>
+          </div>
+        )}
+
+        {/* 其他界面（非 AI 页或 3D 视图内）的 AI 悬浮球 */}
+        {(show3D || tab !== 'ai') && !hasSelection && (
+          <div className="absolute bottom-3 right-3 z-50 flex flex-col items-end">
+            {aiPopoverOpen && (
+              <div
+                data-testid="mobile-ai-popover"
+                className="mb-2 w-[calc(100vw-24px)] max-w-[380px] h-[54vh] max-h-[420px] hud-panel flex flex-col overflow-hidden shadow-2xl"
+              >
+                <div className="hud-panel-title py-2 px-3 shrink-0">
+                  <Bot className="w-3.5 h-3.5 text-[#00D4FF]" />
+                  <span className="text-[12px] font-semibold">
+                    {isZh ? 'AI 巡检助手' : 'AI Assistant'}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAiPopoverOpen(false);
+                      setShow3D(false);
+                      setTab('ai');
+                    }}
+                    className="ml-auto text-[10.5px] font-normal text-[#7CEBFF] hover:text-white mr-2"
+                  >
+                    {isZh ? '展开全屏 →' : 'Full View →'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setAiPopoverOpen(false)}
+                    className="text-[#9CC7E8] hover:text-white"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+                <div className="flex-1 min-h-0 overflow-hidden hud-light-bridge bg-[#051830]/94">
+                  {chatPanel}
+                </div>
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setAiPopoverOpen((v) => !v)}
+              data-testid="mobile-ai-fab"
+              className="w-11 h-11 rounded-full bg-gradient-to-br from-[#00D4FF] to-[#0055CC] text-white border border-[#9CEEFF] shadow-[0_0_20px_rgba(0,212,255,0.55)] flex items-center justify-center active:scale-95 transition-transform"
+              title={isZh ? '呼出 AI 巡检助手' : 'Open AI Assistant'}
+            >
+              {aiPopoverOpen ? <X className="w-5 h-5" /> : <Bot className="w-5 h-5" />}
+            </button>
+          </div>
+        )}
       </main>
 
       {/* 底部移动导航栏（5 项核心功能，适配 iPhone 安全区） */}
@@ -591,7 +756,7 @@ export function MobileLayout({ scene3D, chatPanel, watermark }: MobileLayoutProp
           return (
             <button
               key={key}
-              onClick={() => { setShow3D(false); setTab(key); }}
+              onClick={() => { setShow3D(false); setAiPopoverOpen(false); setTab(key); }}
               className={`relative h-[54px] flex flex-col items-center justify-center gap-0.5 text-[10.5px] transition-colors ${
                 active ? 'text-[#00D4FF] font-semibold' : pulse ? 'text-[#FF6B6B]' : 'text-[#7DA9CF]'
               }`}

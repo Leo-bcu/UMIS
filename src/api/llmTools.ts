@@ -171,6 +171,25 @@ export const SCENE_TOOLS = [
       parameters: { type: 'object', properties: {} },
     },
   },
+  {
+    type: 'function' as const,
+    function: {
+      name: 'lookup_regulation_measures',
+      description: '检索私有官方条例知识库（《煤矿安全规程（2025年版）》等），获取针对特定风险、点位或作业活动的处置措施、禁止事项与原文引用。',
+      parameters: {
+        type: 'object',
+        properties: {
+          query: { type: 'string', description: '要检索的风险、点位、活动或异常描述，如"回风巷瓦斯超限"、"顶板支护"' },
+          risk_ids: {
+            type: 'array',
+            items: { type: 'string' },
+            description: '可选的风险类别编号列表，如 ["R01", "R26"]',
+          },
+        },
+        required: ['query'],
+      },
+    },
+  },
 ];
 
 interface ToolPointArg {
@@ -392,5 +411,6 @@ ${topPoints}
 - activate_measurement_tool: 激活测量工具(distance/profile/area)
 - select_fracture: 选中裂缝
 - toggle_layer: 开关图层
-- set_gas_threshold / switch_scenario / fit_all_view / clear_markers`;
+- set_gas_threshold / switch_scenario / fit_all_view / clear_markers
+- lookup_regulation_measures: 检索私有官方条例库获取针对性处置措施与条款依据`;
 }

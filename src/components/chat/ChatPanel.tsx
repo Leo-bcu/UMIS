@@ -1,39 +1,25 @@
-import { useRef, useEffect, useState, useMemo } from 'react';
+import { useRef, useEffect, useState } from 'react';
 import { useSceneStore } from '../../store/useSceneStore';
 import { ChatMessage } from './ChatMessage';
 import { ChatInput } from './ChatInput';
 import { QuickCommands } from './QuickCommands';
 import { ScrollArea } from '../ui/scroll-area';
-import { Badge } from '../ui/badge';
-import { Bot, ChevronRight } from 'lucide-react';
+import { Bot } from 'lucide-react';
 import type { AIMarker, ChatMessage as ChatMessageType, SceneAction } from '../../types';
 import type { CoreMessage } from '../../types/api';
 import { streamChat } from '../../api/aiApi';
-import { loadSettings } from '../../lib/llmSettings';
 import { createFindingFromAIMarker } from '../../domain/findingFactory';
 import { fetchFractures } from '../../api/fractureApi';
+import { buildSceneDataset } from '../../domain/sceneDataset';
 import { createAIActionAuditEntry } from '../../domain/aiActionPolicy';
 import { t, tf } from '../../domain/i18nCatalog';
 
 export function ChatPanel() {
   const messages = useSceneStore((s) => s.messages);
-  const collapsed = useSceneStore((s) => s.chatCollapsed);
-  const toggleCollapsed = useSceneStore((s) => s.toggleChatCollapsed);
-  const scenario = useSceneStore((s) => s.scenario);
   const locale = useSceneStore((s) => s.locale);
   const scrollRef = useRef<HTMLDivElement>(null);
   const [streamingText, setStreamingText] = useState<string | null>(null);
   const isSending = streamingText !== null;
-
-  // 动态AI助手名称 — 随场景切换
-  const aiTitle = useMemo(() => {
-    if (locale === 'en-US') {
-      if (scenario === 'coal') return 'Coal Mine Gas Inspection AI';
-      return 'Inspection AI';
-    }
-    if (scenario === 'coal') return '煤矿巡检AI助手';
-    return '巡检AI助手';
-  }, [locale, scenario]);
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -70,6 +56,7 @@ export function ChatPanel() {
         fractures = await fetchFractures(state.scenario);
         useSceneStore.getState().setFractures(fractures);
       }
+      const monitors = buildSceneDataset(state.dataSource, state.scenario).monitors;
       const response = await streamChat(
         coreMessages,
         (delta) => {
@@ -81,6 +68,8 @@ export function ChatPanel() {
           fractures,
           scenario: state.scenario,
           gasThreshold: state.gasThreshold,
+          selectedMonitor: state.selectedMonitor,
+          monitors,
         }
       );
 
@@ -115,59 +104,23 @@ export function ChatPanel() {
     }
   };
 
-  if (collapsed) {
-    return (
-      <div className="h-full bg-white flex items-center justify-center">
-        <button
-          onClick={toggleCollapsed}
-          className="flex items-center gap-2 text-xs text-[#667085] hover:text-[#182230] transition-colors"
-        >
-          <Bot className="w-4 h-4" />
-          <span>{t('chat.expand', locale)}</span>
-        </button>
-      </div>
-    );
-  }
-
   return (
     <div className="h-full bg-white flex flex-col overflow-hidden">
-      <div className="px-3 py-2 border-b border-[#D9E1EA] flex items-center gap-2">
-        <div className="w-6 h-6 rounded-full bg-[#1F2937] border border-[#1F2937] flex items-center justify-center">
-          <Bot className="w-3 h-3 text-white" />
-        </div>
-        <div className="flex-1">
-          <div className="text-xs font-semibold text-[#182230]">{aiTitle}</div>
-          <div className="flex items-center gap-1 text-[9px] text-[#667085]">
-            <span className="w-1 h-1.5 rounded-full bg-[#087443] animate-pulse" />
-            {loadSettings().apiKey ? 'DeepSeek Live' : t('chat.mockHint', locale)}
-          </div>
-          {!loadSettings().apiKey && (
-            <div className="mt-0.5 text-[9px] text-[#7A5A00]">
-              {locale === 'zh-CN' ? '以下为本地模拟回答，仅用于演示与联调。' : 'Replies below are local mock output for demo and integration only.'}
-            </div>
-          )}
-        </div>
-        <Badge variant="neutral">{loadSettings().apiKey ? 'LIVE' : 'MOCK'}</Badge>
-        <button onClick={toggleCollapsed} className="text-[#667085] hover:text-[#182230] transition-colors">
-          <ChevronRight className="w-3.5 h-3.5 rotate-90" />
-        </button>
-      </div>
-
       <ScrollArea className="flex-1">
-        <div ref={scrollRef} className="p-3 space-y-3 min-h-full">
+        <div ref={scrollRef} className="p-3.5 space-y-3.5 min-h-full">
           {messages.map((msg) => (
             <ChatMessage key={msg.id} message={msg} />
           ))}
           {streamingText !== null && (
             <div className="flex justify-start">
-              <div className="flex gap-2 max-w-[90%]">
-                <div className="flex-shrink-0 w-6 h-6 rounded-full bg-[#1F2937] border border-[#1F2937] flex items-center justify-center mt-0.5">
-                  <Bot className="w-3 h-3 text-white" />
+              <div className="flex gap-2.5 max-w-[92%]">
+                <div className="flex-shrink-0 w-7 h-7 rounded-full bg-[#1F2937] border border-[#1F2937] flex items-center justify-center mt-0.5">
+                  <Bot className="w-3.5 h-3.5 text-white" />
                 </div>
-                <div className="bg-[#F8FAFC] border border-[#D9E1EA] rounded-lg rounded-tl-none px-3 py-2">
-                  <div className="text-xs text-[#182230] [&>p]:my-1 [&>h2]:text-sm [&>h2]:text-[#9A6700] [&>h2]:font-semibold [&>ul]:my-1 [&>ul]:ml-3 [&>li]:my-0.5 [&>blockquote]:border-l-2 [&>blockquote]:border-[#C99A2E]/40 [&>blockquote]:pl-2 [&_code]:text-[#9A6700] [&_code]:bg-[#FFFAF0] [&_code]:px-1 [&_code]:rounded">
+                <div className="bg-[#F8FAFC] border border-[#D9E1EA] rounded-xl rounded-tl-sm px-3.5 py-2.5">
+                  <div className="text-[13px] leading-relaxed text-[#182230] [&>p]:my-1 [&>h2]:text-[14.5px] [&>h2]:text-[#9A6700] [&>h2]:font-semibold [&>ul]:my-1 [&>ul]:ml-3 [&>li]:my-0.5 [&>blockquote]:border-l-2 [&>blockquote]:border-[#C99A2E]/40 [&>blockquote]:pl-2 [&_code]:text-[#9A6700] [&_code]:bg-[#FFFAF0] [&_code]:px-1 [&_code]:rounded">
                     <StreamingMarkdown content={streamingText} />
-                    <span className="inline-block w-2 h-3 bg-[#1F2937] animate-pulse ml-0.5" />
+                    <span className="inline-block w-2 h-3.5 bg-[#1F2937] animate-pulse ml-0.5 align-middle" />
                   </div>
                 </div>
               </div>

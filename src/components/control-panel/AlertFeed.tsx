@@ -4,9 +4,11 @@ import { Badge } from '../ui/badge';
 import { useAlerts } from '../../hooks/useAlerts';
 import { useSceneStore } from '../../store/useSceneStore';
 import type { AlertEvent, AlertLevel } from '../../types';
-import { AlertTriangle, AlertOctagon, Info, ChevronDown, Check } from 'lucide-react';
+import { AlertTriangle, AlertOctagon, Info, ChevronDown, Check, Camera, MapPin, ShieldAlert, ArrowRight } from 'lucide-react';
 import { createFindingFromAlert } from '../../domain/findingFactory';
 import { localizeAlertCopy } from '../../lib/alertLocale';
+import { buildSceneDataset } from '../../domain/sceneDataset';
+import { getRegulationEntryById } from '../../domain/regulationRetriever';
 import { PanelSkeleton } from '../ui/Skeleton';
 
 type WebAudioWindow = Window & typeof globalThis & {
@@ -54,21 +56,27 @@ function playAlertSound() {
   }
 }
 
-function AlertItem({ alert, isAcked, onClick, onAck }: {
+function AlertItem({ alert, isAcked, isExpanded, onClick, onAck, onOpenCamera, onLocate, onOpenSafetyDetail }: {
   alert: AlertEvent;
   isAcked: boolean;
+  isExpanded: boolean;
   onClick: () => void;
   onAck: (e: React.MouseEvent) => void;
+  onOpenCamera?: (e: React.MouseEvent) => void;
+  onLocate?: (e: React.MouseEvent) => void;
+  onOpenSafetyDetail: (e: React.MouseEvent) => void;
 }) {
   const { color, bg, Icon } = LEVEL_CONFIG[alert.level];
   const locale = useSceneStore((s) => s.locale);
   const scenario = useSceneStore((s) => s.scenario);
   const display = localizeAlertCopy(alert, locale, scenario);
+  const regIdMatch = alert.regulationRef?.match(/A\d{4}/)?.[0];
+  const regEntry = regIdMatch ? getRegulationEntryById(regIdMatch) : undefined;
 
   return (
     <div
       onClick={onClick}
-      className={`relative px-2 py-1.5 rounded-md border border-[#D9E1EA] cursor-pointer transition-all hover:border-[#D9E1EA] ${isAcked ? 'opacity-40' : ''}`}
+      className={`relative px-2 py-1.5 rounded-md border cursor-pointer transition-all ${isExpanded ? 'border-[#9A6700]/50 shadow-sm' : 'border-[#D9E1EA] hover:border-[#98A2B3]'} ${isAcked ? 'opacity-50' : ''}`}
       style={{ backgroundColor: bg }}
     >
       {alert.level === 'danger' && !isAcked && (
@@ -82,13 +90,77 @@ function AlertItem({ alert, isAcked, onClick, onAck }: {
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-1.5 mb-0.5">
             <span className="text-[10px] font-semibold truncate" style={{ color }}>{display.title}</span>
+            {alert.type === 'camera_risk' && (
+              <span className="text-[8px] px-1 py-0.2 rounded bg-[#1F2937] text-white flex-shrink-0">
+                {locale === 'zh-CN' ? '视觉' : 'CAM'}
+              </span>
+            )}
             {!isAcked && (
               <span className="w-1.5 h-1.5 rounded-full flex-shrink-0 animate-pulse" style={{ backgroundColor: color }} />
             )}
           </div>
-          <p className="text-[9px] text-[#667085]/70 leading-tight line-clamp-2">{display.description}</p>
-          <div className="flex items-center justify-between mt-0.5">
-            <span className="text-[9px] text-[#667085]/40">{timeAgo(alert.timestamp)}</span>
+          <p className={`text-[9px] text-[#475467] leading-tight ${isExpanded ? '' : 'line-clamp-2'}`}>{display.description}</p>
+
+          {isExpanded && (
+            <div className="mt-1.5 pt-1.5 border-t border-[#D9E1EA]/80 space-y-1 text-[9px] text-[#344054]">
+              {regEntry && (regEntry.measurePoints?.[0] || regEntry.violation) && (
+                <div className="flex items-start gap-1 bg-white/80 rounded px-1.5 py-1 border border-[#D9E1EA]">
+                  <ShieldAlert className="w-3 h-3 text-[#9A6700] shrink-0 mt-0.5" />
+                  <div className="min-w-0 space-y-0.5">
+                    <div className="font-medium text-[#9A6700]">{locale === 'zh-CN' ? '建议处置措施' : 'Recommended Action'}</div>
+                    {regEntry.violation && (
+                      <div className="text-[#B42318]">
+                        {locale === 'zh-CN' ? '禁止红线：' : 'Prohibited: '}{regEntry.violation}
+                      </div>
+                    )}
+                    {regEntry.measurePoints?.[0] && (
+                      <div className="text-[#344054]">
+                        {locale === 'zh-CN' ? '处置要求：' : 'Action: '}{regEntry.measurePoints[0]}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+              {alert.position && (
+                <div className="text-[#667085] font-mono">
+                  {locale === 'zh-CN' ? '位置坐标：' : 'Pos: '}[{alert.position.map((v) => v.toFixed(1)).join(', ')}]
+                </div>
+              )}
+              <div className="flex flex-wrap gap-1 pt-0.5">
+                <button
+                  type="button"
+                  onClick={onOpenSafetyDetail}
+                  className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#0074D9] text-white hover:bg-[#005BB5]"
+                >
+                  {locale === 'zh-CN' ? '完整详情' : 'Full Detail'}
+                  <ArrowRight className="w-2.5 h-2.5" />
+                </button>
+                {alert.monitorId && onOpenCamera && (
+                  <button
+                    type="button"
+                    onClick={onOpenCamera}
+                    className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#1F2937] text-white hover:bg-[#111827]"
+                  >
+                    <Camera className="w-2.5 h-2.5" />
+                    {locale === 'zh-CN' ? `看 ${alert.monitorId}` : alert.monitorId}
+                  </button>
+                )}
+                {alert.position && onLocate && (
+                  <button
+                    type="button"
+                    onClick={onLocate}
+                    className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-white border border-[#D9E1EA] text-[#344054] hover:bg-[#F8FAFC]"
+                  >
+                    <MapPin className="w-2.5 h-2.5" />
+                    {locale === 'zh-CN' ? '3D定位' : 'Locate'}
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+
+          <div className="flex items-center justify-between mt-1">
+            <span className="text-[9px] text-[#667085]/60">{timeAgo(alert.timestamp)}</span>
             <button
               onClick={onAck}
               disabled={isAcked}
@@ -109,6 +181,7 @@ function AlertItem({ alert, isAcked, onClick, onAck }: {
 
 export function AlertFeed() {
   const [collapsed, setCollapsed] = useState(false);
+  const [expandedAlertId, setExpandedAlertId] = useState<string | null>(null);
   const [filter, setFilter] = useState<'all' | 'danger' | 'warning' | 'unack'>('all');
   const locale = useSceneStore((s) => s.locale);
   const dataSource = useSceneStore((s) => s.dataSource);
@@ -116,6 +189,9 @@ export function AlertFeed() {
   const { data: alerts, loading } = useAlerts(dataSource, scenario);
   const flyTo = useSceneStore((s) => s.flyTo);
   const highlightWithTimer = useSceneStore((s) => s.highlightWithTimer);
+  const openMonitorDetail = useSceneStore((s) => s.openMonitorDetail);
+  const setSelectedAlertId = useSceneStore((s) => s.setSelectedAlertId);
+  const setActiveNav = useSceneStore((s) => s.setActiveNav);
   const acknowledgedAlertIds = useSceneStore((s) => s.acknowledgedAlertIds);
   const acknowledgeAlert = useSceneStore((s) => s.acknowledgeAlert);
   const acknowledgeAllAlerts = useSceneStore((s) => s.acknowledgeAllAlerts);
@@ -149,13 +225,25 @@ export function AlertFeed() {
     prevDangerCountRef.current = dangerCount;
   }, [dangerCount]);
 
-  const handleAlertClick = (alert: AlertEvent) => {
-    if (alert.position) {
-      const pos = alert.position;
-      flyTo({ position: pos, region: `alert-${alert.id}`, zoom: 'close' });
-      highlightWithTimer(pos, 1.6, 5000);
+  const openMonitorById = (monitorId: string) => {
+    const monitors = buildSceneDataset(dataSource, scenario).monitors;
+    const target = monitors.find((m) => m.id === monitorId);
+    if (target) {
+      openMonitorDetail(target);
+      flyTo({ position: target.position, region: `摄像头: ${target.id}`, zoom: 'close' });
+      highlightWithTimer(target.position, 1.6, 5000);
     }
+  };
+
+  const handleAlertClick = (alert: AlertEvent) => {
+    setExpandedAlertId(alert.id);
+    setSelectedAlertId(alert.id);
     addFinding(createFindingFromAlert(alert));
+    if (alert.position) {
+      flyTo({ position: alert.position, region: alert.monitorId || alert.robotId || `alert-${alert.id}`, zoom: 'close' });
+      highlightWithTimer(alert.position, 1.6, 5000);
+    }
+    setActiveNav('safety');
   };
 
   const handleAck = (e: React.MouseEvent, alert: AlertEvent) => {
@@ -226,8 +314,20 @@ export function AlertFeed() {
                   key={alert.id}
                   alert={alert}
                   isAcked={isAcknowledged(alert)}
+                  isExpanded={expandedAlertId === alert.id}
                   onClick={() => handleAlertClick(alert)}
                   onAck={(e) => handleAck(e, alert)}
+                  onOpenCamera={alert.monitorId ? (e) => { e.stopPropagation(); openMonitorById(alert.monitorId!); } : undefined}
+                  onLocate={alert.position ? (e) => {
+                    e.stopPropagation();
+                    flyTo({ position: alert.position!, region: `alert-${alert.id}`, zoom: 'close' });
+                    highlightWithTimer(alert.position!, 1.6, 5000);
+                  } : undefined}
+                  onOpenSafetyDetail={(e) => {
+                    e.stopPropagation();
+                    setSelectedAlertId(alert.id);
+                    setActiveNav('safety');
+                  }}
                 />
               ))
             )}

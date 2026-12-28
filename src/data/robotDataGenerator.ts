@@ -218,14 +218,35 @@ function generateMonitor(index: number): Monitor {
   const tasks = ['巷道温湿度监测', '瓦斯扩散监测', '风流状态采集', '结构位移预警', '设备振动监听', '边界环境巡查'];
   const coalStructureIds = ['G-000', 'G-001', 'G-002', 'G-003', 'G-004'];
   const relatedCoalStructureId = coalStructureIds[index % coalStructureIds.length];
-  const labelPools: Record<string, string[]> = {
-    'G-000': ['支护结构', '电缆', '管路'],
-    'G-001': ['采掘机械', '轨道', '容器'],
-    'G-002': ['电气设备', '指示装置', '门'],
-    'G-003': ['人员', '救援装备', '电缆'],
-    'G-004': ['支护结构', '管路', '采掘机械'],
+  const labelPools: Record<string, Array<{ labelEn: string; labelZh: string; count: number }>> = {
+    'G-000': [
+      { labelEn: 'support_structure', labelZh: '支护结构', count: 2 },
+      { labelEn: 'cable', labelZh: '电缆', count: 2 },
+      { labelEn: 'tube', labelZh: '管道', count: 1 },
+    ],
+    'G-001': [
+      { labelEn: 'person', labelZh: '人员', count: 1 },
+      { labelEn: 'mining_machine', labelZh: '采掘机械', count: 1 },
+      { labelEn: 'container', labelZh: '容器', count: 1 },
+    ],
+    'G-002': [
+      { labelEn: 'electrical_device', labelZh: '电气设备', count: 1 },
+      { labelEn: 'indicator', labelZh: '指示器', count: 1 },
+      { labelEn: 'door', labelZh: '门', count: 1 },
+    ],
+    'G-003': [
+      { labelEn: 'person', labelZh: '人员', count: 2 },
+      { labelEn: 'rail_track', labelZh: '轨道', count: 1 },
+      { labelEn: 'rescue_equipment', labelZh: '救援装备', count: 1 },
+    ],
+    'G-004': [
+      { labelEn: 'support_structure', labelZh: '支护结构', count: 1 },
+      { labelEn: 'cable', labelZh: '电缆', count: 1 },
+      { labelEn: 'tube', labelZh: '管道', count: 2 },
+    ],
   };
-  const recognizedLabels = labelPools[relatedCoalStructureId];
+  const detectionSummary = labelPools[relatedCoalStructureId];
+  const recognizedLabels = detectionSummary.map((item) => item.labelZh);
   return {
     id: `J-${String(index + 1).padStart(3, '0')}`,
     status,
@@ -237,6 +258,7 @@ function generateMonitor(index: number): Monitor {
     coverageRadius: round(rand(6, 14), 1),
     relatedCoalStructureId,
     recognizedLabels,
+    detectionSummary,
     frameHistory: buildMonitorFrames(`J-${String(index + 1).padStart(3, '0')}`, recognizedLabels, index),
     sensors: { ch4: round(rand(0.1, 4.2), 2), temperature: round(rand(18, 34), 1), humidity: round(rand(45, 92), 1) },
     lastUpdate: Date.now() - Math.floor(rand(0, 180000)),

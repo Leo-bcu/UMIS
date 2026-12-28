@@ -40,6 +40,7 @@ export interface POI {
 export type AlertLevel = 'danger' | 'warning' | 'info';
 export type AlertType =
   | 'gas_overload'
+  | 'camera_risk'
   | 'robot_offline'
   | 'mesh_disconnect'
   | 'temp_anomaly'
@@ -55,6 +56,8 @@ export interface AlertEvent {
   title: string;
   description: string;
   robotId?: string;
+  monitorId?: string;
+  regulationRef?: string;
   position?: [number, number, number];
   timestamp: number;
   acknowledged: boolean;

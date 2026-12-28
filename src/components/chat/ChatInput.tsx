@@ -21,8 +21,8 @@ export function ChatInput({ onSend, disabled = false }: ChatInputProps) {
   };
 
   return (
-    <div className="p-3 border-t border-[#D9E1EA]">
-      <div className="flex gap-2 items-end">
+    <div className="px-3.5 py-3 border-t border-[#D9E1EA] bg-white">
+      <div className="flex items-center gap-2 rounded-xl border border-[#D0D5DD] bg-[#F8FAFC] pl-3 pr-1.5 py-1.5 focus-within:border-[#1F2937]/50 focus-within:bg-white focus-within:ring-2 focus-within:ring-[#1F2937]/10 transition-all">
         <input
           data-testid="chat-command-input"
           type="text"
@@ -31,14 +31,16 @@ export function ChatInput({ onSend, disabled = false }: ChatInputProps) {
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && handleSubmit()}
           placeholder={t('chat.placeholder', locale)}
-          className="flex-1 bg-[#F8FAFC] border border-[#D9E1EA] rounded-lg px-3 py-2 text-xs text-[#182230] placeholder:text-[#98A2B3] focus:outline-none focus:border-[#1F2937]/40 transition-colors"
+          className="flex-1 min-w-0 bg-transparent text-[13px] text-[#182230] placeholder:text-[#98A2B3] focus:outline-none py-1"
         />
         <Button
           size="icon"
           onClick={handleSubmit}
           disabled={disabled || !input.trim()}
+          className="h-8 w-8 shrink-0 rounded-lg bg-[#1F2937] text-white hover:bg-[#111827] disabled:bg-[#E4E7EC] disabled:text-[#98A2B3] transition-colors"
+          aria-label={locale === 'zh-CN' ? '发送' : 'Send'}
         >
-          <Send className="w-3.5 h-3.5" />
+          <Send className="w-4 h-4" />
         </Button>
       </div>
     </div>

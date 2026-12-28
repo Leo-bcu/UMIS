@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { LayerState, CameraTarget, HighlightRegion, ChatMessage, Robot, ScenarioType, DataSourceType, AnnotationTool, Annotation, Fracture, AIMarker, CoalStructure, Monitor, MonitorFrame, MonitorDetectionSummary } from '../types';
+import type { LayerState, CameraTarget, HighlightRegion, ChatMessage, Robot, ScenarioType, DataSourceType, AnnotationTool, Annotation, Fracture, AIMarker, CoalStructure, Monitor, MonitorFrame, MonitorDetectionSummary, AlertEvent } from '../types';
 import type { Finding, FindingStatus } from '../domain/findingTypes';
 import type { AIActionAuditEntry } from '../domain/aiActionPolicy';
 import type { ExportHistoryEntry } from '../domain/exportHistory';
@@ -12,7 +12,7 @@ let _highlightTimer: ReturnType<typeof setTimeout> | null = null;
 
 /** 场景欢迎语 — 切场景时替换第一条系统消息 */
 const SCENARIO_WELCOME: Record<ScenarioType, string> = {
-  coal: '## 系统就绪\n\n煤矿巡检AI助手已上线。\n\n请在设置中配置AI模型（推荐 DeepSeek），或使用快捷指令。',
+  coal: '## 煤矿安全巡检 AI 助手\n\n您好！我可以结合井下**监控视觉识别**与**多源传感器数据**，帮您快速定位异常点位并给出针对性处置建议。\n\n您可以直接提问，或点击下方快捷指令开始：\n- **综合巡检**：联合排查监控画面与瓦斯 / CO / 温度异常\n- **监控风险**：查看摄像头识别到的高危行为并飞越定位\n- **CH₄ / CO 巡检**：分析气体浓度分布与应对措施',
 };
 
 /** 切换场景时更新欢迎语（保留后续对话历史） */
@@ -34,6 +34,14 @@ function clearCrossSceneEvidence(state: SceneStore) {
     volumeMeasureMode: false,
     highlightRegion: { ...state.highlightRegion, active: false },
   };
+}
+
+interface FocusedAlertScreenPosition {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  visible: boolean;
 }
 
 interface AIMarkerScreenPosition {
@@ -139,6 +147,10 @@ interface SceneStore {
   robotDetailOpen: boolean;
   selectedMonitor: Monitor | null;
   monitorDetailOpen: boolean;
+  selectedAlertId: string | null;
+  focusedAlert: AlertEvent | null;
+  focusedAlertScreen: FocusedAlertScreenPosition | null;
+  aiDetailSide: 'left' | 'right';
   monitorRefreshToken: number;
   monitorFrameMap: Record<string, MonitorFrame>;
   refreshMonitorFrame: (monitorId: string, imageUrl?: string, force?: boolean) => Promise<void>;
@@ -182,6 +194,10 @@ interface SceneStore {
   setCameraInfo: (info: { x: number; y: number; z: number; dist: number }) => void;
   openRobotDetail: (robot: Robot) => void;
   openMonitorDetail: (monitor: Monitor) => void;
+  setSelectedAlertId: (alertId: string | null) => void;
+  setFocusedAlert: (alert: AlertEvent | null) => void;
+  setFocusedAlertScreen: (screen: FocusedAlertScreenPosition | null) => void;
+  setAiDetailSide: (side: 'left' | 'right') => void;
   closeRobotDetail: () => void;
   closeMonitorDetail: () => void;
   clearSelection: () => void;
@@ -288,7 +304,7 @@ export const useSceneStore = create<SceneStore>((set) => ({
     {
       id: 'msg-0',
       role: 'assistant',
-      content: '## 系统就绪\n\n煤矿瓦斯巡检AI助手已上线。\n\n请在设置中配置AI模型（推荐 DeepSeek），或使用快捷指令。',
+      content: SCENARIO_WELCOME.coal,
       timestamp: Date.now(),
     },
   ],
@@ -299,6 +315,10 @@ export const useSceneStore = create<SceneStore>((set) => ({
   robotDetailOpen: false,
   selectedMonitor: null,
   monitorDetailOpen: false,
+  selectedAlertId: null,
+  focusedAlert: null,
+  focusedAlertScreen: null,
+  aiDetailSide: 'left',
   monitorRefreshToken: 0,
   monitorFrameMap: {},
   focusedRobotId: null,
@@ -370,6 +390,8 @@ export const useSceneStore = create<SceneStore>((set) => ({
       robotDetailOpen: false,
       selectedMonitor: null,
       monitorDetailOpen: false,
+      focusedAlert: null,
+      focusedAlertScreen: null,
       focusedRobotId: null,
     }));
   },
@@ -399,6 +421,10 @@ export const useSceneStore = create<SceneStore>((set) => ({
     robotDetailOpen: false,
     focusedRobotId: null,
   }),
+  setSelectedAlertId: (alertId) => set({ selectedAlertId: alertId }),
+  setFocusedAlert: (alert) => set({ focusedAlert: alert, ...(alert ? {} : { focusedAlertScreen: null }) }),
+  setFocusedAlertScreen: (screen) => set({ focusedAlertScreen: screen }),
+  setAiDetailSide: (side) => set({ aiDetailSide: side }),
   closeRobotDetail: () => set({ robotDetailOpen: false, selectedRobot: null, focusedRobotId: null }),
   closeMonitorDetail: () => set({ monitorDetailOpen: false, selectedMonitor: null }),
   refreshMonitorFrame: async (monitorId, imageUrl, force = false) => {
@@ -459,6 +485,8 @@ export const useSceneStore = create<SceneStore>((set) => ({
     robotDetailOpen: false,
     selectedMonitor: null,
     monitorDetailOpen: false,
+    focusedAlert: null,
+    focusedAlertScreen: null,
     focusedRobotId: null,
     selectedFracture: null,
     selectedFractureNode: null,
@@ -486,6 +514,8 @@ export const useSceneStore = create<SceneStore>((set) => ({
       playbackProgress: 1,
       aiMarkers: [],
       aiMarkerScreens: [],
+      focusedAlert: null,
+      focusedAlertScreen: null,
       cameraTarget: { position: [0, 0, 0], fitAll: true },
       messages: refreshWelcomeMessage(state.messages, nextScenario),
     };
@@ -506,6 +536,8 @@ export const useSceneStore = create<SceneStore>((set) => ({
     playbackProgress: 1,
     aiMarkers: [],
     aiMarkerScreens: [],
+    focusedAlert: null,
+    focusedAlertScreen: null,
     cameraTarget: s === 'coal'
       ? { position: [0, 0, 0], fitAll: true }
       : { position: [0, 0, 0], zoom: 'wide' },
@@ -604,6 +636,8 @@ export const useSceneStore = create<SceneStore>((set) => ({
     activeNav: tab,
     aiPopoverOpen: false,
     aiMarkers: state.activeNav === 'ai' && tab !== 'ai' ? [] : state.aiMarkers,
+    focusedAlert: tab !== 'overview' ? null : state.focusedAlert,
+    focusedAlertScreen: tab !== 'overview' ? null : state.focusedAlertScreen,
   })),
   aiPopoverOpen: false,
   setAiPopoverOpen: (open) => set({ aiPopoverOpen: open }),

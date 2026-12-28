@@ -46,6 +46,16 @@ export function localizeAlertCopy(
     };
   }
 
+  if (alert.type === 'camera_risk') {
+    const monitorId = alert.monitorId ?? alert.title.match(/J-\d+/)?.[0] ?? 'Camera';
+    return {
+      title: `Camera Visual Risk - ${monitorId}`,
+      description: alert.regulationRef
+        ? `${alert.description} (Ref: ${alert.regulationRef})`
+        : alert.description,
+    };
+  }
+
   if (alert.type === 'robot_error') {
     const model = alert.description.match(/型号\s+([a-zA-Z0-9_-]+)/)?.[1] ?? 'unknown';
     return {

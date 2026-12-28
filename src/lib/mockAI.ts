@@ -1,13 +1,41 @@
-import type { SceneAction, Fracture, ScenarioType } from '../types';
+import type { SceneAction, Fracture, ScenarioType, Monitor } from '../types';
 import type { QuickCommand } from '../types/api';
 import type { Locale } from '../domain/i18nCatalog';
 import { getMeasureConfig } from './sceneMeasureConfig';
 import { getSceneSemantics } from './sceneSemantics';
+import {
+  formatMeasuresMarkdown,
+  retrieveRegulationMeasures,
+} from '../domain/regulationRetriever';
+import { buildCameraVisualRiskReport } from '../domain/cameraVisualRisks';
 
 interface AIResponse {
   message: string;
   action?: SceneAction;
   actions?: SceneAction[];
+}
+
+function appendRegulationMeasures(
+  message: string,
+  params: {
+    query?: string;
+    riskIds?: string[];
+    scenario?: ScenarioType;
+    fractures?: Fracture[];
+    gasThreshold?: number;
+    limit?: number;
+    heading?: string;
+  }
+): string {
+  const matches = retrieveRegulationMeasures({
+    query: params.query,
+    riskIds: params.riskIds,
+    scenario: params.scenario ?? 'coal',
+    fractures: params.fractures ?? [],
+    gasThreshold: params.gasThreshold ?? 1.5,
+    limit: params.limit ?? 3,
+  });
+  return `${message}${formatMeasuresMarkdown(matches, params.heading)}`;
 }
 
 /** 计算裂缝中心点 */
@@ -39,7 +67,13 @@ function findHighGasFractures(fractures: Fracture[]) {
 
 export function generateMockAIResponse(
   input: string,
-  sceneContext?: { fractures: Fracture[]; scenario: ScenarioType; gasThreshold: number }
+  sceneContext?: {
+    fractures: Fracture[];
+    scenario: ScenarioType;
+    gasThreshold: number;
+    selectedMonitor?: Monitor | null;
+    monitors?: Monitor[];
+  }
 ): AIResponse {
   const lowerInput = input.toLowerCase();
   const fractures = sceneContext?.fractures ?? [];
@@ -48,6 +82,168 @@ export function generateMockAIResponse(
   const semantics = getSceneSemantics(scenario);
   const measureConfig = getMeasureConfig(scenario, gasThreshold);
   const isTemperatureRequest = lowerInput.includes('温度') || lowerInput.includes('高温') || lowerInput.includes('温度热力图') || lowerInput.includes('热力图') || lowerInput.includes('temperature');
+
+  // ========== 综合安全巡检（联动监控视觉 + 瓦斯/CO/温度传感器 + 处置措施） ==========
+  if (/综合(安全)?巡检|全面巡检|联合巡检/.test(lowerInput)) {
+    const monitors = sceneContext?.monitors ?? [];
+    const camReport = buildCameraVisualRiskReport(sceneContext?.selectedMonitor ?? null, monitors);
+    const highGas = findHighGasFractures(fractures).filter((x) => x.ch4 >= gasThreshold).slice(0, 3);
+    const highCo = fractures
+      .map((f) => ({ f, co: f.sensorReading.co_ppm }))
+      .filter((x) => x.co >= 24)
+      .sort((a, b) => b.co - a.co)
+      .slice(0, 3);
+    const highTemp = fractures
+      .map((f) => ({ f, temp: f.sensorReading.temperature_c }))
+      .filter((x) => x.temp > 38)
+      .sort((a, b) => b.temp - a.temp)
+      .slice(0, 2);
+
+    const actions: SceneAction[] = [{ type: 'clearMarkers' }];
+    const points: NonNullable<SceneAction['points']> = [];
+
+    for (const item of camReport.topFindings.slice(0, 3)) {
+      points.push({
+        position: item.monitor.position,
+        label: item.label,
+        level: item.level,
+        detail: item.detail,
+        source: '摄像头视觉识别',
+      });
+    }
+    for (const g of highGas.slice(0, 2)) {
+      points.push({
+        position: fractureCenter(g.fracture),
+        label: `${g.fracture.id} CH₄=${g.ch4.toFixed(2)}%`,
+        level: g.ch4 >= 1.5 ? 'danger' : 'warning',
+        detail: `瓦斯浓度 ${g.ch4.toFixed(2)}%，超过报警阈值 ${gasThreshold.toFixed(1)}%`,
+        source: '气体传感器',
+      });
+    }
+
+    if (points.length > 0) {
+      actions.push({ type: 'markPoints', points });
+      actions.push({ type: 'flyTo', position: points[0].position, region: `综合巡检重点: ${points[0].label}` });
+    } else {
+      actions.push({ type: 'fitAll' });
+    }
+
+    const camSummaryLines = camReport.topFindings.length > 0
+      ? camReport.topFindings.slice(0, 3).map((item) => `- ${item.level === 'danger' ? '🔴' : '⚠️'} **${item.monitor.id}**：${item.label.replace(`${item.monitor.id} `, '')}（${item.summary}）`)
+      : ['- 🟢 当前未检测到高危组合画面'];
+
+    const sensorLines: string[] = [];
+    if (highGas.length > 0) {
+      sensorLines.push(`- 🔴 **瓦斯超限**：${highGas.map((x) => `${x.fracture.id}（${x.ch4.toFixed(2)}%）`).join('、')}`);
+    }
+    if (highCo.length > 0) {
+      sensorLines.push(`- ⚠️ **CO 异常**：${highCo.map((x) => `${x.f.id}（${x.co.toFixed(1)}ppm）`).join('、')}`);
+    }
+    if (highTemp.length > 0) {
+      sensorLines.push(`- ⚠️ **温度偏高**：${highTemp.map((x) => `${x.f.id}（${x.temp.toFixed(1)}°C）`).join('、')}`);
+    }
+    if (sensorLines.length === 0) {
+      sensorLines.push('- 🟢 当前关键气体与温度指标均在安全阈值内');
+    }
+
+    const riskIds = new Set<string>(['R26', 'R28']);
+    if (highGas.length > 0) riskIds.add('R01');
+    if (highCo.length > 0) riskIds.add('R06');
+    if (highTemp.length > 0) riskIds.add('R22');
+
+    const body = [
+      '## 矿井综合安全巡检报告',
+      '',
+      `已联合扫描 **${monitors.length}** 台监控摄像头与 **${fractures.length}** 条巷道/裂隙测点${points.length > 0 ? `，并在 3D 场景标记 **${points.length}** 处重点风险点` : ''}。`,
+      '',
+      '### 1. 监控视觉异常',
+      ...camSummaryLines,
+      '',
+      '### 2. 环境传感器异常',
+      ...sensorLines,
+    ].join('\n');
+
+    return {
+      message: appendRegulationMeasures(body, {
+        query: '瓦斯超限 人机交叉 人车混行 一氧化碳 高温 通风',
+        riskIds: Array.from(riskIds),
+        scenario,
+        fractures,
+        gasThreshold,
+        limit: 3,
+      }),
+      actions,
+    };
+  }
+
+  // ========== 摄像头可识别风险分析（基于视觉检测目标 + 官方条例） ==========
+  if (
+    /摄像头|摄像仪|视频|监视|监控画面|监控识别|视觉|画面风险|camera/i.test(lowerInput) ||
+    (lowerInput.includes('监控') && lowerInput.includes('风险'))
+  ) {
+    const selectedMonitor = sceneContext?.selectedMonitor ?? null;
+    const monitors = sceneContext?.monitors ?? [];
+    const report = buildCameraVisualRiskReport(selectedMonitor, monitors);
+    const wantsInstallRules = /布设|漏装|必设|安装|离线|篡改|屏蔽|盲区/.test(lowerInput);
+
+    let message = report.markdown;
+    if (wantsInstallRules) {
+      message = appendRegulationMeasures(message, {
+        query: '摄像仪 视频监视 系统 数据 过滤 篡改 屏蔽',
+        riskIds: ['R28'],
+        scenario,
+        fractures,
+        gasThreshold,
+        limit: 2,
+        heading: '补充：视频监视系统与必设摄像仪规定',
+      });
+    }
+
+    const actions: SceneAction[] = [];
+    if (selectedMonitor) {
+      actions.push({ type: 'clearMarkers' });
+      actions.push({
+        type: 'markPoints',
+        points: [
+          {
+            position: selectedMonitor.position,
+            label: `${selectedMonitor.id} 视觉识别复核`,
+            level: report.compoundRisks.some((r) => r.level === 'danger') ? 'danger' : 'warning',
+            detail: report.compoundRisks[0]?.reason ?? '点击查看该摄像头画面与识别结果',
+            source: '摄像头视觉识别',
+          },
+        ],
+      });
+      actions.push({
+        type: 'flyTo',
+        position: selectedMonitor.position,
+        region: `摄像头画面: ${selectedMonitor.id}`,
+      });
+    } else if (report.topFindings.length > 0) {
+      const top = report.topFindings;
+      actions.push({ type: 'clearMarkers' });
+      actions.push({
+        type: 'markPoints',
+        points: top.map((item) => ({
+          position: item.monitor.position,
+          label: item.label,
+          level: item.level,
+          detail: item.detail,
+          source: '摄像头视觉识别',
+        })),
+      });
+      actions.push({
+        type: 'flyTo',
+        position: top[0].monitor.position,
+        region: `摄像头异常: ${top[0].monitor.id}`,
+      });
+    } else {
+      actions.push({ type: 'fitAll' });
+      actions.push({ type: 'toggleLayer', layer: 'robots', visible: true });
+    }
+
+    return { message, actions };
+  }
 
   // ========== 煤矿通风盲区 / Mesh 覆盖 ==========
   if (lowerInput.includes('通风') || lowerInput.includes('盲区') || lowerInput.includes('mesh') || lowerInput.includes('覆盖')) {
@@ -89,7 +285,10 @@ export function generateMockAIResponse(
     }
 
     return {
-      message: `## 通风盲区与 Mesh 覆盖分析\n\n已展开全景视角，并打开 Mesh、机器人和点云图层。以下结果由当前巷道节点原始读数和连通性计算得出：\n\n| 区域 | 连通性 | CH₄ | CO | 温度 | 状态 |\n|------|-------|-----|----|------|------|\n${rows}\n\n> 判据：连通性≤1、CH₄ 接近/超过阈值、CO≥24ppm、温度>38°C 的区域优先纳入通风复核和 Mesh 补点。${blindSpots.length > 0 ? `\n\n已标记 **${blindSpots.length}** 个疑似通风/Mesh 薄弱点。` : ''}`,
+      message: appendRegulationMeasures(
+        `## 通风盲区与 Mesh 覆盖分析\n\n已展开全景视角，并打开 Mesh、机器人和点云图层。以下结果由当前巷道节点原始读数和连通性计算得出：\n\n| 区域 | 连通性 | CH₄ | CO | 温度 | 状态 |\n|------|-------|-----|----|------|------|\n${rows}\n\n> 判据：连通性≤1、CH₄ 接近/超过阈值、CO≥24ppm、温度>38°C 的区域优先纳入通风复核和 Mesh 补点。${blindSpots.length > 0 ? `\n\n已标记 **${blindSpots.length}** 个疑似通风/Mesh 薄弱点。` : ''}`,
+        { query: `${input} 通风 盲区 局部通风机 监控 通信`, riskIds: ['R26', 'R28'], scenario, fractures, gasThreshold }
+      ),
       actions,
     };
   }
@@ -219,7 +418,10 @@ export function generateMockAIResponse(
     }
 
     return {
-      message: `## CO 浓度分析\n\n已展开全景视角，并标记 CO 高值测点。当前版本尚未接入独立 CO 连续热力图层，因此不使用 CH₄ 热力图冒充 CO；以下分布来自巷道节点 CO 原始读数聚合。\n\n| 巷道/测点 | CO | CH₄ | 温度 | 状态 |\n|------|----|-----|------|------|\n${rows}\n\n**判据**：CO 24-50ppm 需关注，>50ppm 需复核通风、阴燃和人员进入边界。\n\n${danger.length > 0 ? `🔴 共 **${danger.length}** 处 CO 高风险点，已标记并聚焦最高值区域。` : warning.length > 0 ? `⚠️ 共 **${warning.length}** 处 CO 关注点，已标记供复核。` : '当前 CO 浓度未超过关注阈值。'}`,
+      message: appendRegulationMeasures(
+        `## CO 浓度分析\n\n已展开全景视角，并标记 CO 高值测点。当前版本尚未接入独立 CO 连续热力图层，因此不使用 CH₄ 热力图冒充 CO；以下分布来自巷道节点 CO 原始读数聚合。\n\n| 巷道/测点 | CO | CH₄ | 温度 | 状态 |\n|------|----|-----|------|------|\n${rows}\n\n**判据**：CO 24-50ppm 需关注，>50ppm 需复核通风、阴燃和人员进入边界。\n\n${danger.length > 0 ? `🔴 共 **${danger.length}** 处 CO 高风险点，已标记并聚焦最高值区域。` : warning.length > 0 ? `⚠️ 共 **${warning.length}** 处 CO 关注点，已标记供复核。` : '当前 CO 浓度未超过关注阈值。'}`,
+        { query: `${input} 一氧化碳 有害气体 缺氧 自燃`, riskIds: ['R06', 'R04'], scenario, fractures, gasThreshold }
+      ),
       actions,
     };
   }
@@ -261,7 +463,10 @@ export function generateMockAIResponse(
     }
 
     return {
-      message: `## 瓦斯浓度分析\n\n已开启瓦斯热力图，数据来自裂缝节点传感器。\n\n| 裂缝 | CH₄浓度 | 状态 |\n|------|---------|------|\n${tableRows}\n\n**安全阈值**: ${gasThreshold.toFixed(1)}% (报警) / 1.5% (断电)\n\n${allAbove.length > 0 ? `⚠️ 共 **${allAbove.length}** 处裂缝瓦斯超标，已标记并飞行到最高浓度区域。` : '✅ 当前所有裂缝瓦斯浓度在安全范围内。'}`,
+      message: appendRegulationMeasures(
+        `## 瓦斯浓度分析\n\n已开启瓦斯热力图，数据来自裂缝节点传感器。\n\n| 裂缝 | CH₄浓度 | 状态 |\n|------|---------|------|\n${tableRows}\n\n**安全阈值**: ${gasThreshold.toFixed(1)}% (报警) / 1.5% (断电)\n\n${allAbove.length > 0 ? `⚠️ 共 **${allAbove.length}** 处裂缝瓦斯超标，已标记并飞行到最高浓度区域。` : '✅ 当前所有裂缝瓦斯浓度在安全范围内。'}`,
+        { query: `${input} 瓦斯 甲烷 超限 回风巷 断电 撤人`, riskIds: ['R01', 'R26'], scenario, fractures, gasThreshold }
+      ),
       actions,
     };
   }
@@ -306,7 +511,10 @@ export function generateMockAIResponse(
     }
 
     return {
-      message: `## 地应力场分析\n\n基于三轴应力测量数据，已标记应力集中区域：\n\n| 裂缝 | 最大主应力 σ₁ (MPa) | σ₁ 值 | σ₃ 值 | σ₁/σ₃ | 微震/h | 岩爆风险 |\n|------|-------|-------|-------|-------|--------|--------|\n${tableRows}\n\n### 岩爆判据\n- σ₁/σ₃ > 2.0 → 需关注岩爆风险\n- 微震事件 > 15次/h → 需撤离\n\n${top[0] && top[0].micro > 15 ? `⚠️ **${top[0].f.id}** 微震事件 ${top[0].micro}/h 超过警戒线！` : '当前微震活动处于关注级别。'}`,
+      message: appendRegulationMeasures(
+        `## 地应力场分析\n\n基于三轴应力测量数据，已标记应力集中区域：\n\n| 裂缝 | 最大主应力 σ₁ (MPa) | σ₁ 值 | σ₃ 值 | σ₁/σ₃ | 微震/h | 岩爆风险 |\n|------|-------|-------|-------|-------|--------|--------|\n${tableRows}\n\n### 岩爆判据\n- σ₁/σ₃ > 2.0 → 需关注岩爆风险\n- 微震事件 > 15次/h → 需撤离\n\n${top[0] && top[0].micro > 15 ? `⚠️ **${top[0].f.id}** 微震事件 ${top[0].micro}/h 超过警戒线！` : '当前微震活动处于关注级别。'}`,
+        { query: `${input} 冲击地压 岩爆 应力 支护 微震`, riskIds: ['R11', 'R10'], scenario, fractures, gasThreshold }
+      ),
       actions,
     };
   }
@@ -396,7 +604,10 @@ export function generateMockAIResponse(
     const tableRows = top.map((x) => `| ${x.f.id} | ${x.temp.toFixed(1)}°C | ${x.temp > 45 ? '🔴 高温危险' : x.temp > 38 ? '⚠️ 异常' : '🟢 正常'} |`).join('\n');
 
     return {
-      message: `## 温度场分析\n\n已展开全景视角、开启温度热力图，并标记高温危险点位：\n\n| 裂缝 | 温度 | 状态 |\n|------|------|------|\n${tableRows}\n\n> 地温梯度约 3.0°C/100m，属于正常地温带。温度异常区需结合 CH₄、CO 和通风状态复核。${hot.length > 0 ? `\n\n已标记 **${hot.length}** 个高温异常点。` : ''}`,
+      message: appendRegulationMeasures(
+        `## 温度场分析\n\n已展开全景视角、开启温度热力图，并标记高温危险点位：\n\n| 裂缝 | 温度 | 状态 |\n|------|------|------|\n${tableRows}\n\n> 地温梯度约 3.0°C/100m，属于正常地温带。温度异常区需结合 CH₄、CO 和通风状态复核。${hot.length > 0 ? `\n\n已标记 **${hot.length}** 个高温异常点。` : ''}`,
+        { query: `${input} 高温 热害 自燃 防灭火`, riskIds: ['R22', 'R04'], scenario, fractures, gasThreshold }
+      ),
       actions,
     };
   }
@@ -432,7 +643,10 @@ export function generateMockAIResponse(
     const tableRows = top.map((x) => `| ${x.f.id} | ${x.water.toFixed(1)} | ${x.water > 5 ? '🔴 危险' : x.water > 3 ? '⚠️ 关注' : '🟢 正常'} |`).join('\n');
 
     return {
-      message: `## 突水预警分析\n\n当前水压监测数据：\n\n| 裂缝 | 水压 (MPa) | 风险等级 |\n|------|----------|--------|\n${tableRows}\n\n${danger.length > 0 ? `🔴 **${danger.length}** 处裂缝水压接近临界值，存在突水风险！` : '✅ 当前水压数据正常。'}`,
+      message: appendRegulationMeasures(
+        `## 突水预警分析\n\n当前水压监测数据：\n\n| 裂缝 | 水压 (MPa) | 风险等级 |\n|------|----------|--------|\n${tableRows}\n\n${danger.length > 0 ? `🔴 **${danger.length}** 处裂缝水压接近临界值，存在突水风险！` : '✅ 当前水压数据正常。'}`,
+        { query: `${input} 探放水 突水 涌水 注浆 老空水`, riskIds: ['R08', 'R09'], scenario, fractures, gasThreshold }
+      ),
       actions,
     };
   }
@@ -443,6 +657,33 @@ export function generateMockAIResponse(
   );
   if (fractureMatch && (lowerInput.includes('风险') || lowerInput.includes('评估') || lowerInput.includes('分析'))) {
     return analyzeFracture(fractureMatch, gasThreshold);
+  }
+
+  // ========== 官方条例 / 针对性处置措施直接查询 ==========
+  if (
+    lowerInput.includes('措施') ||
+    lowerInput.includes('怎么处理') ||
+    lowerInput.includes('如何处理') ||
+    lowerInput.includes('怎么办') ||
+    lowerInput.includes('处置') ||
+    lowerInput.includes('条例') ||
+    lowerInput.includes('规程') ||
+    lowerInput.includes('规定') ||
+    lowerInput.includes('防治')
+  ) {
+    const matches = retrieveRegulationMeasures({
+      query: input,
+      scenario,
+      fractures,
+      gasThreshold,
+      limit: 4,
+    });
+    if (matches.length > 0) {
+      return {
+        message: `## 官方条例针对性处置措施检索\n\n已根据您的描述「${input}」从私有官方条例库中匹配到 **${matches.length}** 条最相关依据：${formatMeasuresMarkdown(matches, '推荐处置措施与依据')}`,
+        actions: [],
+      };
+    }
   }
 
   // ========== 实验指令 ==========
@@ -463,7 +704,7 @@ export function generateMockAIResponse(
 
   // ========== 兜底 ==========
   return {
-    message: `我已收到您的指令："${input}"\n\n当前场景共 **${fractures.length}** 条裂缝，可通过以下指令分析：\n- 裂缝分布概览\n- 瓦斯浓度分析\n- 应力场分析\n- 渗透率评估\n- 温度场分析\n- 突水预警\n- 找出最危险的点\n- F-xxx 风险评估（如 F-003风险评估）\n\n请问还需要分析什么？`,
+    message: `我已收到您的指令："${input}"\n\n当前场景共 **${fractures.length}** 条裂缝，可通过以下指令分析：\n- 裂缝分布概览\n- 瓦斯浓度分析\n- 摄像头/视频监视风险\n- 应力场分析\n- 渗透率评估\n- 温度场分析\n- 突水预警\n- 找出最危险的点\n- F-xxx 风险评估（如 F-003风险评估）\n\n请问还需要分析什么？`,
   };
 }
 
@@ -508,8 +749,28 @@ function analyzeFracture(f: Fracture, gasThreshold: number): AIResponse {
     actions.push({ type: 'markPoints', points: markers });
   }
 
+  const triggeredRiskIds: string[] = [];
+  if (s.ch4_pct >= gasThreshold) {
+    triggeredRiskIds.push('R01', 'R26');
+  }
+  if (s.co_ppm >= 24) {
+    triggeredRiskIds.push('R06', 'R04');
+  }
+  if (s.temperature_c > 38) {
+    triggeredRiskIds.push('R22', 'R04');
+  }
+  if (s.water_pressure_mpa > 5) {
+    triggeredRiskIds.push('R08');
+  }
+  if (s.microseismic_count > 15 || s.stress_mpa > 12) {
+    triggeredRiskIds.push('R11', 'R10');
+  }
+
   return {
-    message: `## ${f.id} (${f.name}) 风险评估\n\n已自动选中该裂缝并展开详情。\n\n### 基础参数\n- 类型: ${f.type === 'main' ? '主裂缝' : '分支裂缝'}\n- 长度: ${f.length.toFixed(1)}m\n- 开度: ${f.aperture_um.toFixed(0)}µm\n- 倾角: ${f.dip_angle.toFixed(1)}°\n- 连通性: ${f.connectivity.toFixed(2)}\n- 渗透率: ${s.permeability_md.toFixed(2)} mD\n\n### 风险因素\n${risks.length > 0 ? risks.join('\n') : '- 未检测到明显异常'}\n\n### 综合评估\n该裂缝为${overallRisk}区域。`,
+    message: appendRegulationMeasures(
+      `## ${f.id} (${f.name}) 风险评估\n\n已自动选中该裂缝并展开详情。\n\n### 基础参数\n- 类型: ${f.type === 'main' ? '主裂缝' : '分支裂缝'}\n- 长度: ${f.length.toFixed(1)}m\n- 开度: ${f.aperture_um.toFixed(0)}µm\n- 倾角: ${f.dip_angle.toFixed(1)}°\n- 连通性: ${f.connectivity.toFixed(2)}\n- 渗透率: ${s.permeability_md.toFixed(2)} mD\n\n### 风险因素\n${risks.length > 0 ? risks.join('\n') : '- 未检测到明显异常'}\n\n### 综合评估\n该裂缝为${overallRisk}区域。`,
+      { query: f.name, riskIds: Array.from(new Set(triggeredRiskIds)), scenario: 'coal', fractures: [f], gasThreshold }
+    ),
     actions,
   };
 }
@@ -590,9 +851,30 @@ function findDangerousPoints(
     .join('\n');
 
   const title = '最危险区域分析';
+  const topRiskIds = new Set<string>();
+  for (const n of top) {
+    if (n.ch4 > gasThreshold) {
+      topRiskIds.add('R01');
+      topRiskIds.add('R26');
+    }
+    if (n.temp > 38) {
+      topRiskIds.add('R22');
+      topRiskIds.add('R04');
+    }
+    if (n.micro > 15 || n.stress > 12) {
+      topRiskIds.add('R11');
+      topRiskIds.add('R10');
+    }
+    if (n.water > 5) {
+      topRiskIds.add('R08');
+    }
+  }
 
   return {
-    message: `## ${title}\n\n根据实时传感器数据综合评分，标记了 ${top.length} 个高风险点位：\n\n| 编号 | ${semantics.objectLabel} | 关键指标 | 等级 |\n|------|---------|---------|------|\n${tableRows}\n\n已自动飞行到最危险区域（${top[0].fractureId}），脉冲标记已标注在3D场景中。`,
+    message: appendRegulationMeasures(
+      `## ${title}\n\n根据实时传感器数据综合评分，标记了 ${top.length} 个高风险点位：\n\n| 编号 | ${semantics.objectLabel} | 关键指标 | 等级 |\n|------|---------|---------|------|\n${tableRows}\n\n已自动飞行到最危险区域（${top[0].fractureId}），脉冲标记已标注在3D场景中。`,
+      { query: `${top[0].fractureName} ${input}`, riskIds: Array.from(topRiskIds), scenario, fractures, gasThreshold, limit: 3 }
+    ),
     actions: [
       { type: 'clearMarkers' },
       { type: 'markPoints', points },
@@ -616,11 +898,13 @@ export const quickCommands = [
 const QUICK_COMMANDS: Record<string, QuickCommand[]> = {
   // 煤矿瓦斯场景
   fracture: [
+    { label: '综合巡检', command: '执行矿井综合安全巡检' },
     { label: '巷道概览', command: '煤矿巷道瓦斯网络概览' },
     { label: 'CH4巡检', command: '分析当前CH4浓度' },
     { label: 'CO巡检', command: '分析当前CO浓度' },
     { label: '找出最危险的点', command: '找出最危险的点并标记' },
     { label: '通风盲区', command: '分析通风盲区和Mesh覆盖' },
+    { label: '监控风险', command: '检查监控摄像头里的异常风险' },
     { label: 'O2复核', command: '分析当前O2浓度' },
     { label: '温度分析', command: '分析温度场分布' },
   ],
@@ -631,7 +915,7 @@ export function getQuickCommands(_scenario: string, locale: Locale = 'zh-CN'): Q
 
   if (locale === 'zh-CN') return commands;
 
-  const labels = ['Roadway Overview', 'CH4 Review', 'CO Review', 'Find Dangerous Zones', 'Ventilation Blind Spots', 'O2 Review', 'Temperature Review'];
+  const labels = ['Full Patrol', 'Roadway Overview', 'CH4 Review', 'CO Review', 'Find Dangerous Zones', 'Ventilation Blind Spots', 'Monitor Risk', 'O2 Review', 'Temperature Review'];
 
   return commands.map((command, index) => ({
     ...command,

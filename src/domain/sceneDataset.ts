@@ -118,7 +118,7 @@ export function buildSceneDataset(
   const fractures = sanitizeFractures(getFractures(dataSource, scenario), scenario);
   const robots = generateMockRobots(dataSource, scenario);
   const monitors = generateMockMonitors(dataSource, scenario);
-  const alerts = generateMockAlerts(robots, dataSource, scenario);
+  const alerts = generateMockAlerts(robots, dataSource, scenario, monitors);
   const dataset: SceneDataset = {
     dataSource,
     scenario,

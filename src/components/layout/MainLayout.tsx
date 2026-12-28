@@ -53,6 +53,7 @@ export function MainLayout({ scene3D, chatPanel, watermark }: MainLayoutProps) {
   const selectedRobot = useSceneStore((s) => s.selectedRobot);
   const selectedMonitor = useSceneStore((s) => s.selectedMonitor);
   const selectedFracture = useSceneStore((s) => s.selectedFracture);
+  const aiDetailSide = useSceneStore((s) => s.aiDetailSide);
   const clearSelection = useSceneStore((s) => s.clearSelection);
   const physicalTruthMode = useSceneStore((s) => s.physicalTruthMode);
   const setPhysicalTruthMode = useSceneStore((s) => s.setPhysicalTruthMode);
@@ -351,35 +352,67 @@ export function MainLayout({ scene3D, chatPanel, watermark }: MainLayoutProps) {
           {activeNav === 'devices' && <DevicesWorkspace />}
 
           {/* =========================================================
-           * 视图 3：AI 巡检（左侧全高 3D 看飞越 + 右侧固定停靠 AI 舱）
+           * 视图 3：AI 巡检（左侧 3D + 选中详情浮窗，右侧固定停靠 AI 舱）
            * ========================================================= */}
           {activeNav === 'ai' && (
-            <aside className="absolute top-3 right-3 bottom-3 w-[320px] lg:w-[360px] xl:w-[400px] z-20 flex flex-col gap-2">
-              <div className="hud-panel flex-[7] min-h-0 flex flex-col overflow-hidden">
-                <div className="hud-panel-title">
-                  <Bot className="w-3.5 h-3.5 text-[#00D4FF]" />
-                  <span>{locale === 'zh-CN' ? 'AI 智能巡检指挥舱' : 'AI Patrol Console'}</span>
-                  <button
-                    onClick={() => setActiveNav('overview')}
-                    className="ml-auto text-[10px] font-normal text-[#7CEBFF] hover:text-white"
-                  >
-                    {locale === 'zh-CN' ? '返回总览' : 'Overview'}
-                  </button>
-                </div>
-                <div className="flex-1 min-h-0 overflow-hidden hud-light-bridge bg-[#051830]/90">
-                  {chatPanel}
-                </div>
-              </div>
+            <>
+              {hasSelection && (
+                <aside
+                  data-tour="ai-detail-panel"
+                  className={`absolute top-16 bottom-14 w-[260px] lg:w-[290px] xl:w-[320px] z-20 pointer-events-auto flex flex-col ${
+                    aiDetailSide === 'right'
+                      ? 'right-[344px] lg:right-[384px] xl:right-[424px]'
+                      : 'left-3'
+                  }`}
+                >
+                  <div className="hud-panel h-full flex flex-col overflow-hidden shadow-2xl">
+                    <div className="hud-panel-title">
+                      <span className="w-2 h-2 rounded-full bg-[#10E896] shadow-[0_0_8px_#10E896] animate-pulse" />
+                      <div data-testid="detail-panel-title" className="text-[12px] font-semibold truncate flex-1">
+                        {detailTitle}
+                      </div>
+                      <button
+                        onClick={clearSelection}
+                        className="p-1 rounded hover:bg-[#00D4FF]/20 text-[#9CC7E8] hover:text-white"
+                        title={locale === 'zh-CN' ? '关闭详情' : 'Close Details'}
+                      >
+                        <X className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                    <div className="flex-1 overflow-y-auto hud-light-bridge bg-[#051830]/88 p-1">
+                      {selectedMonitor ? <MonitorDetailPanel /> : <FractureDetailPanel />}
+                    </div>
+                  </div>
+                </aside>
+              )}
 
-              <div className="hud-panel flex-[3] min-h-[120px] flex flex-col overflow-hidden">
-                <div className="hud-panel-title">
-                  <span>{locale === 'zh-CN' ? 'AI 操作审计与撤销' : 'AI Action Audit'}</span>
+              <aside className="absolute top-3 right-3 bottom-3 w-[320px] lg:w-[360px] xl:w-[400px] z-20 flex flex-col gap-2">
+                <div className="hud-panel flex-[7] min-h-0 flex flex-col overflow-hidden">
+                  <div className="hud-panel-title">
+                    <Bot className="w-3.5 h-3.5 text-[#00D4FF]" />
+                    <span>{locale === 'zh-CN' ? 'AI 智能巡检指挥舱' : 'AI Patrol Console'}</span>
+                    <button
+                      onClick={() => setActiveNav('overview')}
+                      className="ml-auto text-[10px] font-normal text-[#7CEBFF] hover:text-white"
+                    >
+                      {locale === 'zh-CN' ? '返回总览' : 'Overview'}
+                    </button>
+                  </div>
+                  <div className="flex-1 min-h-0 overflow-hidden hud-light-bridge bg-[#051830]/90">
+                    {chatPanel}
+                  </div>
                 </div>
-                <div className="flex-1 overflow-y-auto hud-light-bridge p-2">
-                  <AIActionAuditPanel />
+
+                <div className="hud-panel flex-[3] min-h-[120px] flex flex-col overflow-hidden">
+                  <div className="hud-panel-title">
+                    <span>{locale === 'zh-CN' ? 'AI 操作审计与撤销' : 'AI Action Audit'}</span>
+                  </div>
+                  <div className="flex-1 overflow-y-auto hud-light-bridge p-2">
+                    <AIActionAuditPanel />
+                  </div>
                 </div>
-              </div>
-            </aside>
+              </aside>
+            </>
           )}
 
           {/* =========================================================

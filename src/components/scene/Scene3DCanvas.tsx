@@ -15,6 +15,7 @@ import { TextAnnotationTool } from './TextAnnotationTool';
 import { AnnotationOverlay } from './AnnotationOverlay';
 import { POIMarkers } from './POIMarkers';
 import { AIMarkers3D, AIMarkerScreenOverlay } from './AIMarkers3D';
+import { AlertPointAnchor3D, AlertPointOverlay } from './AlertPointOverlay';
 import { SceneErrorBoundary } from './SceneErrorBoundary';
 import { RockMass } from './RockMass';
 import { ScenarioStructureLayer, COAL_STRUCTURE_DEFINITIONS } from './ScenarioStructureLayer';
@@ -235,6 +236,7 @@ export function Scene3DCanvas() {
           {/* 煤矿新版使用原始巷道/机器人/测点数据表达异常，不显示旧 POI 数据。 */}
           {layers.poi && dataSource === 'fracture' && scenario !== 'coal' && <POIMarkers />}
           <AIMarkers3D />
+          <AlertPointAnchor3D />
           <HighlightRegion />
           <VolumeMeasure />
           <ProfileLineTool />
@@ -274,6 +276,7 @@ export function Scene3DCanvas() {
 
       <OverlapPickMenu />
 
+      {activeNav === 'overview' && <AlertPointOverlay />}
       {activeNav === 'ai' && <AIMarkerScreenOverlay />}
 
       {/* 任务回放控制条 */}

@@ -176,6 +176,30 @@ function coalContext() {
   return { fractures, scenario: 'coal' as const, gasThreshold: 1.5 };
 }
 
+function sseToolCallResponse(toolName: string, args: Record<string, unknown>): Response {
+  const encoder = new TextEncoder();
+  const delta = {
+    tool_calls: [
+      {
+        index: 0,
+        id: 'call-reg-1',
+        function: {
+          name: toolName,
+          arguments: JSON.stringify(args),
+        },
+      },
+    ],
+  };
+  const stream = new ReadableStream({
+    start(controller) {
+      controller.enqueue(encoder.encode(`data: ${JSON.stringify({ choices: [{ delta }] })}\n\n`));
+      controller.enqueue(encoder.encode('data: [DONE]\n\n'));
+      controller.close();
+    },
+  });
+  return new Response(stream, { status: 200 });
+}
+
 afterEach(restoreGlobals);
 
 describe('streamChat live LLM fallback behavior', () => {
@@ -277,5 +301,47 @@ describe('streamChat live LLM fallback behavior', () => {
     assert.ok(response.actions?.some((action) => action.type === 'toggleLayer' && action.layer === 'mesh' && action.visible === true));
     assert.ok(response.actions?.some((action) => action.type === 'toggleLayer' && action.layer === 'robots' && action.visible === true));
     assert.ok(response.actions?.some((action) => action.type === 'markPoints'));
+  });
+
+  it('injects private regulation KB measures into the live LLM system prompt', async () => {
+    installLiveSettings();
+    let capturedSystemPrompt = '';
+    globalThis.fetch = async (_input, init) => {
+      const body = JSON.parse(String(init?.body ?? '{}')) as {
+        messages?: Array<{ role: string; content: string }>;
+      };
+      capturedSystemPrompt = body.messages?.[0]?.content ?? '';
+      return sseResponse('已结合《煤矿安全规程（2025年版）》给出针对性处置建议。');
+    };
+
+    await streamChat(
+      [{ role: 'user', content: '回风巷瓦斯超限如何处理' }],
+      () => undefined,
+      undefined,
+      coalContext()
+    );
+
+    assert.match(capturedSystemPrompt, /私有官方条例措施库检索结果/);
+    assert.match(capturedSystemPrompt, /《煤矿安全规程（2025年版）》/);
+  });
+
+  it('executes lookup_regulation_measures tool calls locally and returns cited measures', async () => {
+    installLiveSettings();
+    globalThis.fetch = async () =>
+      sseToolCallResponse('lookup_regulation_measures', {
+        query: '回风巷瓦斯超限',
+        risk_ids: ['R01'],
+      });
+
+    const response = await streamChat(
+      [{ role: 'user', content: '查一下回风巷瓦斯超限的处置条例' }],
+      () => undefined,
+      undefined,
+      coalContext()
+    );
+
+    assert.match(response.message, /针对性处置措施/);
+    assert.match(response.message, /《煤矿安全规程（2025年版）》/);
+    assert.match(response.message, /A\d{4}\/E\d{4}/);
   });
 });

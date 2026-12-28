@@ -11,7 +11,7 @@ import { getDataSourceCopy, getFractureScenarioLabel } from '../../lib/scenarioS
 function getWelcomeMessage(mode: ScenarioType, locale: Locale) {
   const welcomeMap: Record<Locale, Record<string, string>> = {
     'zh-CN': {
-      coal: '## 系统就绪\n\n煤矿集群巡测AI助手已上线。\n\n当前展示矿井巷道切片内的微型机器人集群，可使用快捷指令分析 CH₄、CO、O₂、温度、通风盲区与 Mesh 覆盖。',
+      coal: '## 煤矿安全巡检 AI 助手\n\n您好！我可以结合井下**监控视觉识别**与**多源传感器数据**，帮您快速定位异常点位并给出针对性处置建议。\n\n您可以直接提问，或点击下方快捷指令开始：\n- **综合巡检**：联合排查监控画面与瓦斯 / CO / 温度异常\n- **监控风险**：查看摄像头识别到的高危行为并飞越定位\n- **CH₄ / CO 巡检**：分析气体浓度分布与应对措施',
     },
     'en-US': {
       coal: '## System Ready\n\nThe Coal Gas Swarm AI is online.\n\nThe current view shows a mine-roadway slice with micro-robots surveying CH4, CO, O2, temperature, ventilation blind spots, and mesh coverage.',

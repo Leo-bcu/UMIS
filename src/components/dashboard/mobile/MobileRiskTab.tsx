@@ -231,7 +231,16 @@ export function MobileRiskTab({ onLocateIn3D, onJumpEmergency }: MobileRiskTabPr
             return (
               <div
                 key={fracture.id}
-                className="rounded-xl p-3 bg-[#072244]/82 space-y-2"
+                role="button"
+                tabIndex={0}
+                onClick={() => selectFracture(fracture)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    selectFracture(fracture);
+                  }
+                }}
+                className="rounded-xl p-3 bg-[#072244]/82 active:bg-[#0B305C]/90 space-y-2 cursor-pointer transition-colors"
                 style={{ borderLeft: `3px solid ${rm.color}` }}
               >
                 <div className="flex items-start justify-between gap-2">
@@ -283,7 +292,8 @@ export function MobileRiskTab({ onLocateIn3D, onJumpEmergency }: MobileRiskTabPr
                   </span>
                   {position && (
                     <button
-                      onClick={() => {
+                      onClick={(e) => {
+                        e.stopPropagation();
                         selectFracture(fracture);
                         onLocateIn3D(position, fracture.id, 5.5);
                       }}
@@ -332,7 +342,23 @@ export function MobileRiskTab({ onLocateIn3D, onJumpEmergency }: MobileRiskTabPr
             return (
               <div
                 key={`${item.source}-${item.id}`}
-                className="rounded-xl p-3 bg-[#072244]/82 flex items-center justify-between gap-2.5"
+                role="button"
+                tabIndex={0}
+                onClick={() => {
+                  if (item.source === 'alert') {
+                    onJumpEmergency();
+                  } else {
+                    setSection('evidence');
+                  }
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    if (item.source === 'alert') onJumpEmergency();
+                    else setSection('evidence');
+                  }
+                }}
+                className="rounded-xl p-3 bg-[#072244]/82 active:bg-[#0B305C]/90 flex items-center justify-between gap-2.5 cursor-pointer transition-colors"
                 style={{ borderLeft: `3px solid ${color}` }}
               >
                 <div className="min-w-0">
@@ -353,12 +379,25 @@ export function MobileRiskTab({ onLocateIn3D, onJumpEmergency }: MobileRiskTabPr
                       : isZh ? '已进入人工边界范围' : 'Within human-verified boundary'}
                   </div>
                 </div>
-                {item.source === 'alert' && (
+                {item.source === 'alert' ? (
                   <button
-                    onClick={onJumpEmergency}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onJumpEmergency();
+                    }}
                     className="shrink-0 px-2.5 py-1 rounded-md bg-[#FF4D4F]/18 text-[#FFB4B4] text-[11px] font-semibold"
                   >
                     {isZh ? '处置' : 'Handle'}
+                  </button>
+                ) : (
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setSection('evidence');
+                    }}
+                    className="shrink-0 px-2.5 py-1 rounded-md bg-[#00A8FF]/18 text-[#7CEBFF] text-[11px] font-semibold"
+                  >
+                    {isZh ? '查看证据' : 'Evidence'}
                   </button>
                 )}
               </div>

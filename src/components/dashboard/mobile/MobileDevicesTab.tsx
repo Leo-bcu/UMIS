@@ -164,7 +164,16 @@ export function MobileDevicesTab({ onLocateIn3D }: MobileDevicesTabProps) {
               return (
                 <div
                   key={r.id}
-                  className="rounded-lg bg-[#061D3A]/76 px-3 py-2.5 space-y-1.5"
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => openRobotDetail(r)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      openRobotDetail(r);
+                    }
+                  }}
+                  className="rounded-lg bg-[#061D3A]/76 active:bg-[#0B305C]/90 px-3 py-2.5 space-y-1.5 cursor-pointer transition-colors"
                   style={{ borderLeft: `3px solid ${st.color}` }}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -191,7 +200,8 @@ export function MobileDevicesTab({ onLocateIn3D }: MobileDevicesTabProps) {
                       CH₄ {r.sensors.ch4.toFixed(2)}%
                     </span>
                     <button
-                      onClick={() => {
+                      onClick={(e) => {
+                        e.stopPropagation();
                         openRobotDetail(r);
                         onLocateIn3D(r.position, r.id, 4.5);
                       }}
@@ -209,7 +219,16 @@ export function MobileDevicesTab({ onLocateIn3D }: MobileDevicesTabProps) {
               return (
                 <div
                   key={m.id}
-                  className="rounded-lg bg-[#061D3A]/76 px-3 py-2.5 flex items-center justify-between gap-2"
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => openMonitorDetail(m)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      openMonitorDetail(m);
+                    }
+                  }}
+                  className="rounded-lg bg-[#061D3A]/76 active:bg-[#0B305C]/90 px-3 py-2.5 flex items-center justify-between gap-2 cursor-pointer transition-colors"
                   style={{ borderLeft: `3px solid ${st.color}` }}
                 >
                   <div className="min-w-0">
@@ -226,7 +245,8 @@ export function MobileDevicesTab({ onLocateIn3D }: MobileDevicesTabProps) {
                   <div className="flex flex-col items-end gap-1 shrink-0">
                     <span className="font-mono text-[11px] text-[#10E896]">{m.battery}%</span>
                     <button
-                      onClick={() => {
+                      onClick={(e) => {
+                        e.stopPropagation();
                         openMonitorDetail(m);
                         onLocateIn3D(m.position, `monitor-${m.id}`, m.coverageRadius);
                       }}

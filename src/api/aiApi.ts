@@ -12,9 +12,16 @@ import type { CoreMessage, AIResponse } from '../types/api';
 import { loadSettings } from '../lib/llmSettings';
 import { generateMockAIResponse, quickCommands, getQuickCommands } from '../lib/mockAI';
 import { SCENE_TOOLS, parseToolCall, buildSceneContext } from './llmTools';
-import type { Fracture, ScenarioType, SceneAction } from '../types';
+import type { Fracture, Monitor, ScenarioType, SceneAction } from '../types';
 import { useSceneStore } from '../store/useSceneStore';
 import { createFindingFromAIMarker } from '../domain/findingFactory';
+import {
+  formatMeasuresForPrompt,
+  formatMeasuresForToolResult,
+  formatMeasuresMarkdown,
+  retrieveRegulationMeasures,
+} from '../domain/regulationRetriever';
+import { formatCameraVisualPromptContext } from '../domain/cameraVisualRisks';
 import type { AIMarker } from '../types';
 
 export { quickCommands as fetchQuickCommands, getQuickCommands };
@@ -36,7 +43,8 @@ const COMMON_RULES = `
 ## 回答规范
 - 使用中文回答
 - 引用具体数值时必须标注单位
-- 给出分级的建议（正常/关注/警告/危险）
+- **风险处理闭环**：每次识别风险时，必须按「风险等级（正常/关注/警告/危险）→ 识别依据（传感器或摄像头画面）→ 针对性处置措施（含禁止红线）」输出清晰、简洁、可执行的建议
+- **引用格式约束**：不要在回复中输出“依据：《煤矿安全规程（2025年版）》 第XX条（PDF第XX页 | A00XX/E00XX）”这类带页码和内部编号的原始引用串，直接呈现精炼措施即可
 - 回答要简洁专业，避免空泛`;
 
 /** Layer 3b: 防幻觉约束（7 条硬规则，强制追加到每个 prompt 尾部） */
@@ -104,8 +112,31 @@ function isTrivialAcknowledgement(message: string): boolean {
 function isUnfulfilledSceneOperation(message: string): boolean {
   const normalized = message.replace(/\s/g, '').toLowerCase();
   const actionVerb = /(开启|打开|展开|调取|标记|定位|切换|高亮|飞到|activate|open|show|mark|focus|switch)/;
-  const sceneObject = /(图层|热力图|全景|视图|标记|点位|位置|场景|layer|heatmap|view|marker|scene)/;
+  const sceneObject = /(图层|热力图|全景|视图|标记|点位|位置|场景|摄像头|画面|监控|layer|heatmap|view|marker|scene|camera)/;
   return actionVerb.test(normalized) && sceneObject.test(normalized);
+}
+
+/**
+ * 过滤 DeepSeek 等模型偶发泄漏到正文里的 raw DSML/tool markup
+ * 例如：<｜｜DSML｜｜ calls>...</｜｜DSML｜｜ calls>
+ */
+export function stripLeakedToolMarkup(text: string): string {
+  if (!text) return '';
+  return text
+    // 匹配任意竖线变体（ASCII |、全角 ｜、box-drawing │/┃）包裹的 DSML 工具调用块
+    .replace(/<[|｜│┃\s]{1,4}DSML[|｜│┃\s]{1,4}[\s\S]*?<\/[|｜│┃\s]{1,4}DSML[|｜│┃\s]{1,4}[^>]*>/gi, '')
+    .replace(/<[|｜│┃\s]{1,4}DSML[\s\S]*$/gi, '')
+    .replace(/[ \t]+\n/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
+function containsLeakedToolMarkup(text: string): boolean {
+  return /<[|｜│┃\s]{0,4}DSML/i.test(text);
+}
+
+function hasActionableMeasures(text: string): boolean {
+  return /(处置措施|处理措施|处置要求|禁止红线|建议措施|应对措施)/.test(text);
 }
 
 const SCENE_PROMPTS: Record<ScenarioType, ScenePromptConfig> = {
@@ -164,7 +195,13 @@ export async function streamChat(
   messages: CoreMessage[],
   onToken: (delta: string) => void,
   signal?: AbortSignal,
-  sceneContext?: { fractures: Fracture[]; scenario: ScenarioType; gasThreshold: number }
+  sceneContext?: {
+    fractures: Fracture[];
+    scenario: ScenarioType;
+    gasThreshold: number;
+    selectedMonitor?: Monitor | null;
+    monitors?: Monitor[];
+  }
 ): Promise<AIResponse> {
   const settings = loadSettings();
 
@@ -176,14 +213,38 @@ export async function streamChat(
   // 真实 LLM 调用（带 Function Calling）
   const url = `${settings.baseUrl.replace(/\/$/, '')}/chat/completions`;
 
-  // 构建系统提示（含场景上下文）
+  // 构建系统提示（含场景上下文 + 私有官方条例知识库检索结果）
   const contextStr = sceneContext
     ? buildSceneContext(sceneContext.fractures, sceneContext.scenario, sceneContext.gasThreshold)
     : '';
-  const systemContent = `${getSystemPrompt(sceneContext?.scenario ?? 'coal')}\n\n${contextStr}`;
+  const userInput = messages[messages.length - 1]?.content || '';
+  const regMatches = retrieveRegulationMeasures({
+    query: userInput,
+    scenario: sceneContext?.scenario ?? 'coal',
+    fractures: sceneContext?.fractures ?? [],
+    gasThreshold: sceneContext?.gasThreshold ?? 1.5,
+    limit: 4,
+  });
+  const regContextStr = formatMeasuresForPrompt(regMatches);
+  const explicitCameraQuery = /摄像头|摄像仪|视频|画面|视觉|监控/.test(userInput);
+  const explicitSensorQuery = /ch4|甲烷|瓦斯|\bco\b|一氧化碳|\bo2\b|氧气|温度|高温|突水|涌水|水压|应力|岩爆|渗透/i.test(userInput);
+  // 仅当明确询问监控/摄像头，或已选中摄像头且未明确询问气体/传感器时，才注入摄像头上下文，避免串题
+  const wantsCameraContext =
+    explicitCameraQuery ||
+    (Boolean(sceneContext?.selectedMonitor) && !explicitSensorQuery);
+  const cameraContextStr = wantsCameraContext
+    ? `${formatCameraVisualPromptContext(sceneContext?.selectedMonitor, sceneContext?.monitors ?? [])}\n\n**注意**：用户当前正在询问摄像头/监控识别到的风险，请优先基于上面的摄像头画面检测目标和真实坐标回答，切勿用传感器 CH₄/CO 列表代替。`
+    : '';
+  const systemContent = [
+    getSystemPrompt(sceneContext?.scenario ?? 'coal'),
+    contextStr,
+    cameraContextStr,
+    regContextStr,
+  ]
+    .filter(Boolean)
+    .join('\n\n');
   const systemMsg: CoreMessage = { role: 'system', content: systemContent };
   const allMessages = [systemMsg, ...messages];
-  const userInput = messages[messages.length - 1]?.content || '';
 
   try {
     // 超时保护 — 30秒未响应自动降级到 mock，避免 UI 无限等待
@@ -223,6 +284,7 @@ export async function streamChat(
     const decoder = new TextDecoder();
     let buffer = '';
     let fullMessage = '';
+    let leakedMarkupDetected = false;
     const toolCalls: CollectedToolCall[] = [];
 
     while (true) {
@@ -243,7 +305,12 @@ export async function streamChat(
           const delta = chunk.choices?.[0]?.delta;
           if (delta?.content) {
             fullMessage += delta.content;
-            onToken(delta.content);
+            // 一旦检测到模型将 DSML 工具标签泄漏进正文，立刻停止把脏标签流式输出到界面
+            if (containsLeakedToolMarkup(fullMessage) || leakedMarkupDetected) {
+              leakedMarkupDetected = true;
+            } else {
+              onToken(delta.content);
+            }
           }
           // 收集 tool_calls（流式分片）
           if (delta?.tool_calls) {
@@ -262,12 +329,48 @@ export async function streamChat(
       }
     }
 
-    // 解析 tool_calls → SceneAction[]
+    // 无条件过滤一次，防止跨分片漏网
+    if (containsLeakedToolMarkup(fullMessage)) {
+      leakedMarkupDetected = true;
+    }
+    fullMessage = stripLeakedToolMarkup(fullMessage);
+
+    // 解析 tool_calls → SceneAction[]（并对知识库检索工具执行真正的第二轮 LLM 汇总）
     const actions: SceneAction[] = [];
+    const lookupToolCalls: Array<{
+      id: string;
+      name: string;
+      arguments: string;
+      resultJson: string;
+      fallbackMarkdown: string;
+    }> = [];
+
     for (const tc of toolCalls) {
       if (tc?.function?.name) {
         try {
-          const args = JSON.parse(tc.function.arguments || '{}');
+          const args = JSON.parse(tc.function.arguments || '{}') as Record<string, unknown>;
+          if (tc.function.name === 'lookup_regulation_measures') {
+            const lookupQuery = typeof args.query === 'string' ? args.query : userInput;
+            const lookupRiskIds = Array.isArray(args.risk_ids)
+              ? args.risk_ids.filter((x): x is string => typeof x === 'string')
+              : [];
+            const lookupMatches = retrieveRegulationMeasures({
+              query: lookupQuery,
+              riskIds: lookupRiskIds,
+              scenario: sceneContext?.scenario ?? 'coal',
+              fractures: sceneContext?.fractures ?? [],
+              gasThreshold: sceneContext?.gasThreshold ?? 1.5,
+              limit: 4,
+            });
+            lookupToolCalls.push({
+              id: tc.id || `call-reg-${lookupToolCalls.length + 1}`,
+              name: tc.function.name,
+              arguments: tc.function.arguments || '{}',
+              resultJson: formatMeasuresForToolResult(lookupMatches),
+              fallbackMarkdown: formatMeasuresMarkdown(lookupMatches),
+            });
+            continue;
+          }
           const action = parseToolCall(tc.function.name, args);
           if (action) actions.push(action);
         } catch {
@@ -276,21 +379,123 @@ export async function streamChat(
       }
     }
 
-    // 如果 LLM 没有调用任何工具，用 mock 逻辑补充场景动作
+    // 第二轮：将检索到的结构化条例作为 role='tool' 回传给大模型，让大模型精炼、归纳、排版
+    if (lookupToolCalls.length > 0) {
+      try {
+        const round2Messages = [
+          ...allMessages,
+          {
+            role: 'assistant' as const,
+            content: fullMessage || null,
+            tool_calls: lookupToolCalls.map((item) => ({
+              id: item.id,
+              type: 'function' as const,
+              function: { name: item.name, arguments: item.arguments },
+            })),
+          },
+          ...lookupToolCalls.map((item) => ({
+            role: 'tool' as const,
+            tool_call_id: item.id,
+            content: item.resultJson,
+          })),
+        ];
+        const round2Resp = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${settings.apiKey}`,
+          },
+          body: JSON.stringify({
+            model: settings.model,
+            messages: round2Messages,
+            stream: true,
+            temperature: 0.4,
+            max_tokens: 1500,
+          }),
+          signal,
+        });
+
+        if (round2Resp.ok && round2Resp.body) {
+          const r2Reader = round2Resp.body.getReader();
+          const r2Decoder = new TextDecoder();
+          let r2Buffer = '';
+          let synthesized = '';
+          while (true) {
+            const { done, value } = await r2Reader.read();
+            if (done) break;
+            r2Buffer += r2Decoder.decode(value, { stream: true });
+            const r2Lines = r2Buffer.split('\n');
+            r2Buffer = r2Lines.pop()!;
+            for (const line of r2Lines) {
+              if (!line.startsWith('data: ')) continue;
+              const payload = line.slice(6).trim();
+              if (payload === '[DONE]') continue;
+              try {
+                const chunk = JSON.parse(payload);
+                const delta = chunk.choices?.[0]?.delta;
+                if (delta?.content) {
+                  synthesized += delta.content;
+                  onToken(delta.content);
+                }
+              } catch {
+                // skip
+              }
+            }
+          }
+          if (synthesized.trim()) {
+            fullMessage = `${fullMessage}${fullMessage ? '\n\n' : ''}${synthesized}`;
+          } else {
+            const fb = lookupToolCalls.map((i) => i.fallbackMarkdown).filter(Boolean).join('\n');
+            if (fb) {
+              fullMessage = `${fullMessage}${fb}`;
+              onToken(fb);
+            }
+          }
+        } else {
+          const fb = lookupToolCalls.map((i) => i.fallbackMarkdown).filter(Boolean).join('\n');
+          if (fb) {
+            fullMessage = `${fullMessage}${fb}`;
+            onToken(fb);
+          }
+        }
+      } catch {
+        const fb = lookupToolCalls.map((i) => i.fallbackMarkdown).filter(Boolean).join('\n');
+        if (fb) {
+          fullMessage = `${fullMessage}${fb}`;
+          onToken(fb);
+        }
+      }
+    }
+
+    // 如果 LLM 没有调用任何场景操作工具，用 mock 逻辑补充场景动作（含飞越/标记摄像头异常点）
     let fallbackActions: SceneAction[] = [];
     if (actions.length === 0 && sceneContext) {
       const mockResp = generateMockAIResponse(userInput, sceneContext);
       if (mockResp.actions && mockResp.actions.length > 0) {
         fallbackActions = mockResp.actions;
       }
-      // 真实模型有时只回"好的"，或口头承诺开启图层/标记点位但没有工具调用。
-      // 对巡检面板来说这仍是不完整执行，必须回退到本地场景动作。
-      if (!fullMessage.trim() || isTrivialAcknowledgement(fullMessage) || isUnfulfilledSceneOperation(fullMessage)) {
+      // 真实模型有时只回"好的"、泄漏 DSML 标签，或口头承诺开启图层/标记点位但没有工具调用。
+      // 对巡检面板来说这仍是不完整执行，必须回退到本地准确分析与场景动作。
+      if (
+        !fullMessage.trim() ||
+        leakedMarkupDetected ||
+        isTrivialAcknowledgement(fullMessage) ||
+        isUnfulfilledSceneOperation(fullMessage)
+      ) {
         fullMessage = mockResp.message;
       }
     }
 
-    return { message: fullMessage || '(已执行场景操作)', actions: actions.length > 0 ? actions : fallbackActions };
+    // 如果 LLM 最终回复里仍没有给出具体处置措施，补齐基于私有条例库的精炼措施（不含原始页码/编号）
+    const isRiskQuery = /风险|异常|超限|超标|报警|危险|巡检|监控|摄像头|ch4|甲烷|瓦斯|\bco\b|一氧化碳|高温|温度|突水|涌水|应力|岩爆|盲区|怎么处理|措施/i.test(userInput);
+    if (isRiskQuery && fullMessage.trim() && !hasActionableMeasures(fullMessage) && regMatches.length > 0) {
+      const measuresMd = formatMeasuresMarkdown(regMatches.slice(0, 3), '建议处置措施');
+      if (measuresMd) {
+        fullMessage = `${fullMessage}${measuresMd}`;
+      }
+    }
+
+    return { message: stripLeakedToolMarkup(fullMessage) || '(已执行场景操作)', actions: actions.length > 0 ? actions : fallbackActions };
   } catch (err: unknown) {
     if (err instanceof DOMException && err.name === 'AbortError') throw err;
     // API 失败 → 降级到 mock
@@ -304,7 +509,13 @@ async function mockStreamChat(
   messages: CoreMessage[],
   onToken: (delta: string) => void,
   signal?: AbortSignal,
-  sceneContext?: { fractures: Fracture[]; scenario: ScenarioType; gasThreshold: number }
+  sceneContext?: {
+    fractures: Fracture[];
+    scenario: ScenarioType;
+    gasThreshold: number;
+    selectedMonitor?: Monitor | null;
+    monitors?: Monitor[];
+  }
 ): Promise<AIResponse> {
   const lastMessage = messages[messages.length - 1];
   const userInput = lastMessage?.content || '';

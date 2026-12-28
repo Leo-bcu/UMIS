@@ -252,6 +252,8 @@ function LiveAlertCard() {
   const acknowledgedAlertIds = useSceneStore((s) => s.acknowledgedAlertIds);
   const flyTo = useSceneStore((s) => s.flyTo);
   const highlightWithTimer = useSceneStore((s) => s.highlightWithTimer);
+  const setSelectedAlertId = useSceneStore((s) => s.setSelectedAlertId);
+  const setFocusedAlert = useSceneStore((s) => s.setFocusedAlert);
   const setActiveNav = useSceneStore((s) => s.setActiveNav);
   const mockEmergency = useSceneStore((s) => s.mockEmergency);
   const { data: alerts } = useAlerts(dataSource, scenario);
@@ -324,9 +326,13 @@ function LiveAlertCard() {
             <button
               key={alert.id}
               onClick={() => {
+                setSelectedAlertId(alert.id);
                 if (alert.position) {
-                  flyTo({ position: alert.position, region: alert.robotId || alert.id, zoom: 'close' });
+                  setFocusedAlert(alert);
+                  flyTo({ position: alert.position, region: alert.monitorId || alert.robotId || alert.id, zoom: 'close' });
                   highlightWithTimer(alert.position, 5, 4500);
+                } else {
+                  setActiveNav('safety');
                 }
               }}
               className={`w-full text-left rounded-md px-2.5 py-2 transition-all hover:bg-[#0B305C]/70 ${
