@@ -1,8 +1,6 @@
 <div align="center">
 
-<img src="./public/brand-logo.png" alt="矿安智盾 - 智慧矿山安全监测系统" width="240" />
-
-# 智慧矿山安全监测系统
+<h1><img src="./public/logo-icon.png" alt="矿安智盾" width="38" height="38" align="absmiddle" />&nbsp;&nbsp;智慧矿山安全监测系统</h1>
 
 **Smart Mine Safety Command Center · 矿安智盾**
 
