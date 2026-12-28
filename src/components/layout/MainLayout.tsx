@@ -185,7 +185,7 @@ export function MainLayout({ scene3D, chatPanel, watermark }: MainLayoutProps) {
           {activeNav === 'overview' && (
             <>
               {/* 左侧 3 个浮动面板（适配笔记本 1280px 至大屏 1920px） */}
-              <aside className="absolute top-3 left-3 bottom-14 w-[224px] lg:w-[248px] xl:w-[280px] z-20 pointer-events-auto">
+              <aside data-tour="left-hud" className="absolute top-3 left-3 bottom-14 w-[224px] lg:w-[248px] xl:w-[280px] z-20 pointer-events-auto">
                 <OverviewLeftHUD />
               </aside>
 
@@ -219,7 +219,7 @@ export function MainLayout({ scene3D, chatPanel, watermark }: MainLayoutProps) {
               </aside>
 
               {/* 底部居中悬浮快捷控制条（不使用 overflow-x-auto，避免裁剪向上弹出的浮层） */}
-              <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1 lg:gap-1.5 xl:gap-2 flex-nowrap pointer-events-auto [&_button.hud-pill]:px-2.5 [&_button.hud-pill]:xl:px-3.5 [&_button.hud-pill]:py-1.5 [&_button.hud-pill]:xl:py-2 [&_button.hud-pill]:text-[11px] [&_button.hud-pill]:xl:text-[12px]">
+              <div data-tour="quick-bar" className="absolute bottom-3 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1 lg:gap-1.5 xl:gap-2 flex-nowrap pointer-events-auto [&_button.hud-pill]:px-2.5 [&_button.hud-pill]:xl:px-3.5 [&_button.hud-pill]:py-1.5 [&_button.hud-pill]:xl:py-2 [&_button.hud-pill]:text-[11px] [&_button.hud-pill]:xl:text-[12px]">
                 {/* 图层与阈值浮层 */}
                 <div className="relative">
                   <button
@@ -422,6 +422,7 @@ export function MainLayout({ scene3D, chatPanel, watermark }: MainLayoutProps) {
               <button
                 onClick={() => setAiPopoverOpen(!aiPopoverOpen)}
                 data-testid="ai-launcher-ball"
+                data-tour="ai-fab"
                 className="w-11 h-11 rounded-full bg-gradient-to-br from-[#00D4FF] to-[#0055CC] text-white border border-[#9CEEFF] shadow-[0_0_20px_rgba(0,212,255,0.55)] flex items-center justify-center hover:scale-105 transition-transform ml-auto"
                 title={locale === 'zh-CN' ? '呼出 AI 巡检助手' : 'Open AI Assistant'}
               >

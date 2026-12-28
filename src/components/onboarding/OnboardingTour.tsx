@@ -1,27 +1,56 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { useSceneStore } from '../../store/useSceneStore';
 import { t } from '../../domain/i18nCatalog';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 
 const TOUR_KEY = 'smart_mine_onboarding_done';
+const MOBILE_BREAKPOINT = 768;
 
 interface TourStep {
-  /** 目标元素选择器，定位气泡 */
-  selector: string;
+  /** 目标元素选择器（支持多区域同时高亮） */
+  selectors: string[];
+  /** 是否使用中间可视 3D 视口作为高亮框 */
+  useCentralViewport?: boolean;
   titleKey: Parameters<typeof t>[0];
   bodyKey: Parameters<typeof t>[0];
   /** 气泡优先贴附方向 */
-  prefer?: 'bottom' | 'top' | 'center' | 'left';
+  prefer?: 'bottom' | 'center';
 }
 
 const STEPS: TourStep[] = [
-  { selector: '[data-tour="nav-tabs"]', titleKey: 'tour.step1.title', bodyKey: 'tour.step1.body', prefer: 'bottom' },
-  { selector: '[data-tour="scene-3d"]', titleKey: 'tour.step2.title', bodyKey: 'tour.step2.body', prefer: 'center' },
-  { selector: '[data-tour="detail-panel"]', titleKey: 'tour.step3.title', bodyKey: 'tour.step3.body', prefer: 'left' },
-  { selector: '[data-tour="ai-export"]', titleKey: 'tour.step4.title', bodyKey: 'tour.step4.body', prefer: 'bottom' },
+  {
+    selectors: ['[data-tour="nav-tabs"]'],
+    titleKey: 'tour.step1.title',
+    bodyKey: 'tour.step1.body',
+    prefer: 'bottom',
+  },
+  {
+    selectors: ['[data-tour="scene-3d"]'],
+    useCentralViewport: true,
+    titleKey: 'tour.step2.title',
+    bodyKey: 'tour.step2.body',
+    prefer: 'center',
+  },
+  {
+    selectors: ['[data-tour="left-hud"]', '[data-tour="detail-panel"]', '[data-tour="quick-bar"]'],
+    titleKey: 'tour.step3.title',
+    bodyKey: 'tour.step3.body',
+    prefer: 'center',
+  },
+  {
+    selectors: ['[data-tour="ai-export"]', '[data-testid="nav-tab-ai"]', '[data-tour="ai-fab"]'],
+    titleKey: 'tour.step4.title',
+    bodyKey: 'tour.step4.body',
+    prefer: 'bottom',
+  },
 ];
 
-interface Rect { top: number; left: number; width: number; height: number; }
+interface Rect {
+  top: number;
+  left: number;
+  width: number;
+  height: number;
+}
 
 function getTargetRect(selector: string): Rect | null {
   const el = document.querySelector(selector);
@@ -31,13 +60,54 @@ function getTargetRect(selector: string): Rect | null {
   return { top: r.top, left: r.left, width: r.width, height: r.height };
 }
 
+function getCentralSceneRect(): Rect | null {
+  const scene = getTargetRect('[data-tour="scene-3d"]');
+  if (!scene) return null;
+  const leftHud = getTargetRect('[data-tour="left-hud"]');
+  const rightHud = getTargetRect('[data-tour="detail-panel"]');
+  const quickBar = getTargetRect('[data-tour="quick-bar"]');
+
+  const left = leftHud ? leftHud.left + leftHud.width + 12 : scene.left + 12;
+  const right = rightHud ? rightHud.left - 12 : scene.left + scene.width - 12;
+  const top = scene.top + 12;
+  const bottom = quickBar ? quickBar.top - 12 : scene.top + scene.height - 12;
+
+  if (right - left < 80 || bottom - top < 80) {
+    return {
+      top: scene.top + 12,
+      left: scene.left + 12,
+      width: Math.max(80, scene.width - 24),
+      height: Math.max(80, scene.height - 24),
+    };
+  }
+
+  return { top, left, width: right - left, height: bottom - top };
+}
+
+function padRect(rect: Rect, pad: number): Rect {
+  const top = Math.max(4, rect.top - pad);
+  const left = Math.max(4, rect.left - pad);
+  const right = Math.min(window.innerWidth - 4, rect.left + rect.width + pad);
+  const bottom = Math.min(window.innerHeight - 4, rect.top + rect.height + pad);
+  return {
+    top,
+    left,
+    width: Math.max(0, right - left),
+    height: Math.max(0, bottom - top),
+  };
+}
+
 export function OnboardingTour() {
   const skipAutoTour = import.meta.env.VITE_TEST_HOOKS === '1';
   const active = useSceneStore((s) => s.onboardingActive);
   const stopOnboarding = useSceneStore((s) => s.stopOnboarding);
   const locale = useSceneStore((s) => s.locale);
   const [step, setStep] = useState(0);
-  const [rect, setRect] = useState<Rect | null>(null);
+  const [rects, setRects] = useState<Rect[]>([]);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < MOBILE_BREAKPOINT : false
+  );
+  const maskId = `tour-mask-${useId().replace(/:/g, '')}`;
 
   // 首次访问自动启动（仅一次）
   useEffect(() => {
@@ -68,12 +138,30 @@ export function OnboardingTour() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [active, stopOnboarding]);
 
-  // 跟踪当前步骤的目标位置
+  // 跟踪屏幕尺寸与当前步骤的高亮目标位置
   useEffect(() => {
     if (!active) return;
     const update = () => {
+      const mobile = window.innerWidth < MOBILE_BREAKPOINT;
+      setIsMobile(mobile);
+      if (mobile) {
+        setRects([]);
+        return;
+      }
       const current = STEPS[step];
-      setRect(current ? getTargetRect(current.selector) : null);
+      if (!current) {
+        setRects([]);
+        return;
+      }
+      if (current.useCentralViewport) {
+        const central = getCentralSceneRect();
+        setRects(central ? [central] : []);
+        return;
+      }
+      const next = current.selectors
+        .map((sel) => getTargetRect(sel))
+        .filter((item): item is Rect => item !== null);
+      setRects(next);
     };
     const raf = requestAnimationFrame(update);
     const id = setInterval(update, 180);
@@ -95,22 +183,13 @@ export function OnboardingTour() {
     stopOnboarding();
   };
 
-  // Spotlight 蒙层（严禁拦截鼠标事件）
+  // 移动端不需要高亮框，仅桌面端计算多区域 Spotlight 镂空
   const PAD = 6;
-  const isFullScreenTarget =
-    !rect || (rect.width >= window.innerWidth * 0.9 && rect.height >= window.innerHeight * 0.75);
-  const hole = !isFullScreenTarget && rect
-    ? {
-        top: Math.max(4, rect.top - PAD),
-        left: Math.max(4, rect.left - PAD),
-        width: Math.min(window.innerWidth - 8, rect.width + PAD * 2),
-        height: Math.min(window.innerHeight - 8, rect.height + PAD * 2),
-      }
-    : null;
+  const holes = isMobile ? [] : rects.map((r) => padRect(r, PAD));
 
   // 气泡定位并严格夹紧在可视区域内，绝不飞出屏幕
-  const BUBBLE_W = 320;
-  const BUBBLE_H = 190;
+  const BUBBLE_W = isMobile ? Math.min(320, window.innerWidth - 32) : 320;
+  const BUBBLE_H = 196;
   const MARGIN = 16;
   const clampLeft = (x: number) => Math.max(MARGIN, Math.min(x, window.innerWidth - BUBBLE_W - MARGIN));
   const clampTop = (y: number) => Math.max(66, Math.min(y, window.innerHeight - BUBBLE_H - MARGIN));
@@ -121,44 +200,70 @@ export function OnboardingTour() {
     transform: 'translate(-50%, -50%)',
   };
 
-  if (hole && current.prefer !== 'center') {
-    const spacing = 14;
-    if (current.prefer === 'bottom') {
-      bubbleStyle = {
-        top: clampTop(hole.top + hole.height + spacing),
-        left: clampLeft(hole.left + hole.width / 2 - BUBBLE_W / 2),
-      };
-    } else if (current.prefer === 'top') {
-      bubbleStyle = {
-        top: clampTop(hole.top - BUBBLE_H - spacing),
-        left: clampLeft(hole.left + hole.width / 2 - BUBBLE_W / 2),
-      };
-    } else if (current.prefer === 'left') {
-      bubbleStyle = {
-        top: clampTop(hole.top + 36),
-        left: clampLeft(hole.left - BUBBLE_W - spacing),
-      };
-    }
+  if (!isMobile && holes.length > 0 && current.prefer === 'bottom') {
+    const primary = holes[0];
+    bubbleStyle = {
+      top: clampTop(primary.top + primary.height + 16),
+      left: clampLeft(primary.left + primary.width / 2 - BUBBLE_W / 2),
+    };
   }
 
   return (
     <div className="fixed inset-0 z-[9999] pointer-events-none">
-      {/* 半透明遮罩：点击空白处也可直接关闭 */}
-      {hole ? (
-        <div
-          className="pointer-events-none rounded-lg border-2 border-[#00D4FF]/80 transition-all duration-300"
-          style={{
-            position: 'fixed',
-            top: hole.top,
-            left: hole.left,
-            width: hole.width,
-            height: hole.height,
-            boxShadow: '0 0 0 9999px rgba(3, 12, 28, 0.65), 0 0 24px rgba(0, 212, 255, 0.45)',
-          }}
-        />
+      {/* 遮罩：桌面端使用 SVG mask 支持多区域同时高亮镂空；移动端保持纯净遮罩无高亮框 */}
+      {holes.length > 0 ? (
+        <>
+          <svg
+            className="fixed inset-0 w-full h-full pointer-events-auto"
+            onClick={handleClose}
+            aria-hidden="true"
+          >
+            <defs>
+              <mask id={maskId}>
+                <rect x="0" y="0" width="100%" height="100%" fill="white" />
+                {holes.map((hole, i) => (
+                  <rect
+                    key={i}
+                    x={hole.left}
+                    y={hole.top}
+                    width={hole.width}
+                    height={hole.height}
+                    rx="10"
+                    ry="10"
+                    fill="black"
+                  />
+                ))}
+              </mask>
+            </defs>
+            <rect
+              x="0"
+              y="0"
+              width="100%"
+              height="100%"
+              fill="rgba(3, 12, 28, 0.68)"
+              mask={`url(#${maskId})`}
+            />
+          </svg>
+
+          {holes.map((hole, i) => (
+            <div
+              key={i}
+              data-testid={`onboarding-highlight-${i}`}
+              className="pointer-events-none rounded-[10px] border-2 border-[#00D4FF]/90 transition-all duration-300"
+              style={{
+                position: 'fixed',
+                top: hole.top,
+                left: hole.left,
+                width: hole.width,
+                height: hole.height,
+                boxShadow: '0 0 22px rgba(0, 212, 255, 0.5), inset 0 0 12px rgba(0, 212, 255, 0.12)',
+              }}
+            />
+          ))}
+        </>
       ) : (
         <div
-          className="pointer-events-auto fixed inset-0 bg-[#030C1C]/60 backdrop-blur-[1px]"
+          className="pointer-events-auto fixed inset-0 bg-[#030C1C]/65 backdrop-blur-[2px]"
           onClick={handleClose}
         />
       )}
@@ -166,7 +271,7 @@ export function OnboardingTour() {
       {/* 气泡：深蓝科技 HUD 样式，始终位于屏幕内且可点击 */}
       <div
         data-testid="onboarding-bubble"
-        className="pointer-events-auto fixed w-[320px] hud-panel p-3.5 shadow-[0_12px_40px_rgba(0,0,0,0.65)]"
+        className="pointer-events-auto fixed w-[calc(100vw-32px)] max-w-[320px] hud-panel p-3.5 shadow-[0_12px_40px_rgba(0,0,0,0.65)]"
         style={bubbleStyle}
       >
         <div className="mb-1.5 flex items-center justify-between">
