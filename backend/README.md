@@ -30,7 +30,7 @@ uvicorn main:app --host 0.0.0.0 --port 8000 --reload
 ```bash
 cd backend
 pip install -r requirements.txt
-export MINE_WEIGHTS_PATH=/Users/leo/Downloads/UMIS-backup/approch/Mine.pt
+export MINE_WEIGHTS_PATH=../approch/Mine.pt
 uvicorn monitor_infer_service:app --host 0.0.0.0 --port 8010 --reload
 ```
 
@@ -51,8 +51,6 @@ API 文档：`http://localhost:8000/docs`
 ```bash
 # 获取裂缝网络（按场景）
 curl http://localhost:8000/api/fractures?scenario=coal
-curl http://localhost:8000/api/fractures?scenario=gold
-curl http://localhost:8000/api/fractures?scenario=oil
 
 # 单条裂缝详情
 curl http://localhost:8000/api/fractures/F-001

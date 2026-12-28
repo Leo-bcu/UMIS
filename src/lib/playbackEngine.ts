@@ -66,7 +66,7 @@ let _rootEntryCache = new Map<string, [number, number, number]>();
  * - parentId: 母体裂缝 ID
  * - junctionFraction: 汇合点在母体路径上的位置比例 (0~1)
  *
- * 优先使用显式 parentFractureId；若为 null（如核反应堆管网），
+ * 优先使用显式 parentFractureId；若为 null，
  * 则通过空间最近匹配在所有主裂缝中查找。
  */
 function computeBranchJunction(
@@ -124,7 +124,7 @@ function computeBranchJunction(
  *
  * 物理逻辑：
  * - 主裂缝（type='main'）的地表入口 = 自己的 path[0]
- *   但如果该主裂缝入口本身在地下深处（如地下暗流的主干3），
+ *   但如果该主裂缝入口本身在地下深处，
  *   则回退到最近的地表主裂缝入口
  * - 非主裂缝的地表入口 = 沿母体关系追溯到根主裂缝的 path[0]
  *
@@ -596,7 +596,7 @@ export function computePlaybackState(
         const junctionDist = Math.sqrt(jdx*jdx + jdy*jdy + jdz*jdz);
 
         if (junctionDist > 3.0) {
-          // 母体连接点和裂缝入口距离较远（如核反应堆管网节点不完全重合）
+          // 母体连接点和裂缝入口距离较远（节点不完全重合）
           // 留在母体曲线上，不做直线过渡（避免穿过空隙）
           finalPos = [pPos.x, pPos.y, pPos.z];
         } else {

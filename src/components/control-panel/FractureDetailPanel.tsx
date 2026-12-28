@@ -33,7 +33,6 @@ const MODEL_LABELS: Record<RobotModel, { zh: string; en: string }> = {
   climbing: { zh: '攀爬式', en: 'Climbing' },
   aerial: { zh: '飞行', en: 'Aerial' },
   spider: { zh: '蛛型', en: 'Spider' },
-  floatwalker: { zh: '浮走式', en: 'Floatwalker' },
 };
 
 const STATUS_LABELS: Record<RobotStatus, { zh: string; en: string }> = {
@@ -501,12 +500,6 @@ export function FractureDetailPanel() {
   if (!selectedFracture) {
     const emptyStateMap: Record<string, { icon: string; hint: Record<Locale, string>; label: Record<Locale, string> }> = {
       coal: { icon: '⛏', hint: { 'zh-CN': '点击 3D 场景中的机器人、监控或位置', 'en-US': 'Click a robot or fracture in the 3D scene' }, label: { 'zh-CN': '查看设备状态、瓦斯、应力、渗透率等参数', 'en-US': 'Inspect robot status, CH4, stress, and permeability readings' } },
-      gold: { icon: '🪨', hint: { 'zh-CN': '点击 3D 场景中的机器人或裂缝', 'en-US': 'Click a robot or fracture in the 3D scene' }, label: { 'zh-CN': '查看机器人状态、微震、岩爆风险、应力集中数据', 'en-US': 'Inspect robot status, microseismic activity, burst risk, and stress concentration' } },
-      oil: { icon: '🛢', hint: { 'zh-CN': '点击 3D 场景中的机器人或裂缝', 'en-US': 'Click a robot or reservoir fracture in the 3D scene' }, label: { 'zh-CN': '查看机器人状态、孔隙压力、渗透率、含油饱和度', 'en-US': 'Inspect robot status, pore pressure, permeability, and saturation' } },
-      pipeline: { icon: '🛢', hint: { 'zh-CN': '点击 3D 场景中的机器人或管道', 'en-US': 'Click a robot or pipe segment in the 3D scene' }, label: { 'zh-CN': '查看机器人状态、泄漏、壁厚、腐蚀、H₂S 数据', 'en-US': 'Inspect robot status, leakage, wall loss, corrosion, and H2S readings' } },
-      nuclear: { icon: '☢', hint: { 'zh-CN': '点击 3D 场景中的机器人或管道', 'en-US': 'Click a robot or reactor pipe in the 3D scene' }, label: { 'zh-CN': '查看机器人状态、剂量率、疲劳、FAC、振动数据', 'en-US': 'Inspect robot status, dose rate, fatigue usage, FAC, and vibration' } },
-      refinery: { icon: '🏭', hint: { 'zh-CN': '点击 3D 场景中的机器人或密闭空间测点', 'en-US': 'Click a robot or confined-space checkpoint in the 3D scene' }, label: { 'zh-CN': '查看机器人状态、H₂S、O₂、可燃气体、壁厚、腐蚀数据', 'en-US': 'Inspect robot status, H2S, O2, flammable gas, wall loss, and corrosion readings' } },
-      underground: { icon: '🌊', hint: { 'zh-CN': '点击 3D 场景中的机器人或暗流通道', 'en-US': 'Click a robot or underground channel in the 3D scene' }, label: { 'zh-CN': '查看机器人状态、流速、渗透率、矿化度、地温数据', 'en-US': 'Inspect robot status, flow, permeability, salinity, and geothermal readings' } },
     };
     const ds = dataSource === 'fracture' ? scenario : dataSource;
     const emptyInfo = emptyStateMap[ds] || emptyStateMap.coal;
@@ -536,57 +529,18 @@ export function FractureDetailPanel() {
     : { safe: 'Safe', caution: 'Watch', warning: 'Warning', danger: 'Danger' }[safetyLevel];
   const safetyColor = RISK_COLORS[safetyLevel === 'safe' ? 'normal' : safetyLevel];
 
-  // 危险进度条配置 — 每个场景不同
-  const dangerBars = scenario === 'coal' ? [
+  // 危险进度条配置（煤矿）
+  const dangerBars = [
     { label: 'CH₄ 瓦斯', value: sr.ch4_pct, unit: '%', max: 5, threshold: 1.5, danger: sr.ch4_pct > 1.5, spark: [0.8, 1.2, 1.0, 1.8, 2.14] },
     { label: 'CO 一氧化碳', value: sr.co_ppm, unit: 'ppm', max: 50, threshold: 24, danger: sr.co_ppm > 24 },
     { label: 'H₂S 硫化氢', value: sr.h2s_ppm, unit: 'ppm', max: 20, threshold: 10, danger: sr.h2s_ppm > 10 },
     { label: '水压', value: sr.water_pressure_mpa, unit: 'MPa', max: 10, threshold: 5, danger: sr.water_pressure_mpa > 5 },
     { label: '微震活动', value: sr.microseismic_count, unit: '次/h', max: 30, threshold: 15, danger: sr.microseismic_count > 15 },
     { label: '温度', value: sr.temperature_c, unit: '°C', max: 50, threshold: 35, danger: sr.temperature_c > 35 },
-  ] : scenario === 'gold' ? [
-    { label: '微震活动', value: sr.microseismic_count, unit: '次/h', max: 30, threshold: 15, danger: sr.microseismic_count > 15 },
-    { label: '最大主应力 σ₁', value: sr.stress_sigma1, unit: 'MPa', max: 40, threshold: 25, danger: sr.stress_sigma1 > 25 },
-    { label: '位移', value: sr.displacement_mm, unit: 'mm', max: 10, threshold: 5, danger: sr.displacement_mm > 5 },
-    { label: '声发射', value: sr.acoustic_emission_mv, unit: 'mV·s', max: 10000, threshold: 5000, danger: sr.acoustic_emission_mv > 5000 },
-    { label: '岩体强度', value: sr.rock_strength_mpa, unit: 'MPa', max: 150, threshold: 999, danger: false },
-  ] : scenario === 'pipeline' ? [
-    { label: '可燃气体', value: sr.ch4_pct, unit: '%LEL', max: 40, threshold: 20, danger: sr.ch4_pct > 20 },
-    { label: 'H₂S 硫化氢', value: sr.h2s_ppm, unit: 'ppm', max: 500, threshold: 50, danger: sr.h2s_ppm > 50 },
-    { label: '壁厚损失', value: sr.rock_strength_mpa, unit: '%', max: 60, threshold: 50, danger: sr.rock_strength_mpa > 50 },
-    { label: '运行压力', value: sr.stress_mpa, unit: 'MPa', max: 15, threshold: 12, danger: sr.stress_mpa > 12 },
-    { label: '腐蚀速率', value: sr.permeability_md, unit: 'mm/yr', max: 0.5, threshold: 0.25, danger: sr.permeability_md > 0.25 },
-    { label: '屈服利用率', value: sr.stress_sigma1, unit: '%', max: 100, threshold: 72, danger: sr.stress_sigma1 > 72 },
-  ] : scenario === 'nuclear' ? [
-    { label: '剂量率', value: sr.ch4_pct, unit: 'mSv/h', max: 100, threshold: 25, danger: sr.ch4_pct > 25 },
-    { label: '疲劳使用因子', value: sr.water_pressure_mpa, unit: '%', max: 100, threshold: 60, danger: sr.water_pressure_mpa > 60 },
-    { label: '冷却剂活度', value: sr.h2s_ppm, unit: 'Bq/mL', max: 50, threshold: 5, danger: sr.h2s_ppm > 5 },
-    { label: 'FAC速率', value: sr.permeability_md, unit: 'mm/yr', max: 0.2, threshold: 0.1, danger: sr.permeability_md > 0.1 },
-    { label: '振动速度', value: sr.microseismic_count, unit: 'mm/s', max: 10, threshold: 7.1, danger: sr.microseismic_count > 7.1 },
-    { label: '热应力利用率', value: sr.stress_sigma1, unit: '%', max: 100, threshold: 75, danger: sr.stress_sigma1 > 75 },
-  ] : scenario === 'refinery' ? [
-    { label: '壁厚损失', value: sr.rock_strength_mpa, unit: '%', max: 20, threshold: 3, danger: sr.rock_strength_mpa > 3 },
-    { label: '腐蚀速率', value: sr.permeability_md, unit: 'mm/yr', max: 1.0, threshold: 0.3, danger: sr.permeability_md > 0.3 },
-    { label: 'H₂S 硫化氢', value: sr.h2s_ppm, unit: 'ppm', max: 1000, threshold: 50, danger: sr.h2s_ppm > 50 },
-    { label: 'O₂ 复核', value: sr.stress_mpa, unit: '%', max: 25, threshold: 19.5, danger: sr.stress_mpa < 19.5 || sr.stress_mpa > 23.5 },
-    { label: '可燃气体', value: sr.ch4_pct, unit: '%LEL', max: 40, threshold: 20, danger: sr.ch4_pct > 20 },
-    { label: '温度', value: sr.temperature_c, unit: '°C', max: 80, threshold: 60, danger: sr.temperature_c > 60 },
-  ] : scenario === 'underground' ? [
-    { label: '渗透率', value: sr.permeability_md, unit: 'mD', max: 12000, threshold: 5000, danger: sr.permeability_md > 5000 },
-    { label: '水压', value: sr.water_pressure_mpa, unit: 'MPa', max: 12, threshold: 8, danger: sr.water_pressure_mpa > 8 },
-    { label: '地温', value: sr.temperature_c, unit: '°C', max: 120, threshold: 90, danger: sr.temperature_c > 90 },
-    { label: 'H₂S', value: sr.h2s_ppm, unit: 'ppm', max: 20, threshold: 10, danger: sr.h2s_ppm > 10 },
-    { label: '微震扰动', value: sr.microseismic_count, unit: '次/h', max: 30, threshold: 15, danger: sr.microseismic_count > 15 },
-    { label: '含水饱和度', value: sr.water_saturation_pct, unit: '%', max: 100, threshold: 999, danger: false },
-  ] : [
-    { label: '孔隙压力', value: sr.pore_pressure_mpa, unit: 'MPa', max: 50, threshold: 30, danger: sr.pore_pressure_mpa > 30 },
-    { label: '渗透率', value: sr.permeability_md, unit: 'mD', max: 5, threshold: 999, danger: false },
-    { label: '温度', value: sr.temperature_c, unit: '°C', max: 150, threshold: 80, danger: sr.temperature_c > 80 },
-    { label: '含水饱和度', value: sr.water_saturation_pct, unit: '%', max: 100, threshold: 999, danger: false },
   ];
 
   // 辅助参数（无进度条）
-  const auxParams = scenario === 'coal' ? [
+  const auxParams = [
     { label: 'σ₁', value: `${sr.stress_sigma1}MPa` },
     { label: 'σ₂', value: `${sr.stress_sigma2}MPa` },
     { label: 'σ₃', value: `${sr.stress_sigma3}MPa` },
@@ -595,54 +549,6 @@ export function FractureDetailPanel() {
     { label: '声发射', value: `${sr.acoustic_emission_mv}mV·s` },
     { label: '湿度', value: `${sr.humidity_pct}%` },
     { label: '位移', value: `${sr.displacement_mm}mm` },
-  ] : scenario === 'gold' ? [
-    { label: 'σ₂', value: `${sr.stress_sigma2}MPa` },
-    { label: 'σ₃', value: `${sr.stress_sigma3}MPa` },
-    { label: '渗透率', value: `${sr.permeability_md}mD` },
-    { label: '开度', value: `${sr.fracture_aperture_um}µm` },
-    { label: '岩体强度', value: `${sr.rock_strength_mpa}MPa` },
-    { label: '温度', value: `${sr.temperature_c}°C` },
-  ] : scenario === 'pipeline' ? [
-    { label: '壁厚', value: `${(sr.fracture_aperture_um / 1000).toFixed(1)}mm` },
-    { label: '钢级', value: `X${Math.round(sr.stress_sigma3 / 6.9)}` },
-    { label: '流量', value: `${(sr.stress_sigma2 * 1000).toFixed(0)}m³/h` },
-    { label: '温度', value: `${sr.temperature_c}°C` },
-    { label: '振动', value: `${sr.microseismic_count}Hz` },
-    { label: '声发射', value: `${sr.acoustic_emission_mv}mV·s` },
-    { label: '沉降', value: `${sr.displacement_mm}mm` },
-    { label: '涂层', value: `${sr.water_saturation_pct}%` },
-  ] : scenario === 'nuclear' ? [
-    { label: '壁厚', value: `${(sr.fracture_aperture_um / 1000).toFixed(1)}mm` },
-    { label: '运行压力', value: `${sr.stress_mpa}MPa` },
-    { label: '温度', value: `${sr.temperature_c}°C` },
-    { label: '流量', value: `${(sr.stress_sigma2 * 1000).toFixed(0)}m³/h` },
-    { label: '硼酸浓度', value: `${(sr.co_ppm * 10).toFixed(0)}ppm` },
-    { label: 'Cs-137活度', value: `${sr.pore_pressure_mpa}Bq/mL` },
-    { label: 'pH', value: `${(sr.humidity_pct / 10).toFixed(1)}` },
-    { label: '壁厚损失', value: `${sr.rock_strength_mpa}%` },
-  ] : scenario === 'refinery' ? [
-    { label: '壁厚', value: `${(sr.fracture_aperture_um / 1000).toFixed(1)}mm` },
-    { label: '管径', value: `DN${Math.round(sr.stress_sigma3)}` },
-    { label: '运行压力', value: `${sr.stress_mpa}MPa` },
-    { label: 'O₂ 复核', value: `${sr.stress_mpa}%` },
-    { label: '结垢厚度', value: `${sr.stress_sigma2.toFixed(2)}mm` },
-    { label: '人孔复核', value: `${(sr.water_saturation_pct * 100).toFixed(0)}h` },
-    { label: '声发射', value: `${sr.acoustic_emission_mv}mV·s` },
-    { label: 'H₂S', value: `${sr.h2s_ppm}ppm` },
-  ] : scenario === 'underground' ? [
-    { label: '通道直径', value: `${(sr.fracture_aperture_um / 1000).toFixed(2)}m` },
-    { label: 'pH值', value: `${sr.fluid_ph}` },
-    { label: '含水饱和度', value: `${sr.water_saturation_pct}%` },
-    { label: '矿化度估算', value: `${sr.co_ppm}mg/L` },
-    { label: '孔隙压力', value: `${sr.pore_pressure_mpa}MPa` },
-    { label: '岩石强度', value: `${sr.rock_strength_mpa}MPa` },
-    { label: '位移', value: `${sr.displacement_mm}mm` },
-    { label: '声发射', value: `${sr.acoustic_emission_mv}mV·s` },
-  ] : [
-    { label: '孔隙度', value: `${sr.porosity_pct}%` },
-    { label: '开度', value: `${sr.fracture_aperture_um}µm` },
-    { label: 'pH值', value: `${sr.fluid_ph}` },
-    { label: '地应力', value: `${sr.stress_mpa}MPa` },
   ];
   const localizedDangerBars = dangerBars.map((bar) => ({ ...bar, label: sensorLabel(bar.label, locale) }));
   const localizedAuxParams = auxParams.map((param) => ({ ...param, label: sensorLabel(param.label, locale) }));
@@ -657,24 +563,8 @@ export function FractureDetailPanel() {
               <div className="text-sm font-bold text-[#182230]">{selectedFracture.name}</div>
               <div className="text-[9px] text-[#667085]">
                 {locale === 'zh-CN'
-                  ? scenario === 'pipeline'
-                    ? `${selectedFracture.type === 'main' ? '主干线' : '支线'} · ${selectedFracture.length}m · DN${Math.round(selectedFracture.porosity * 1000)}`
-                    : scenario === 'nuclear'
-                    ? `${selectedFracture.type === 'main' ? '主管道' : '辅助管道'} · ${selectedFracture.length}m · DN${Math.round(selectedFracture.porosity * 1000)}`
-                    : scenario === 'refinery'
-                    ? `${selectedFracture.type === 'main' ? '主通道' : '支通道'} · ${selectedFracture.length}m · DN${Math.round(selectedFracture.porosity * 1000)}`
-                    : scenario === 'underground'
-                    ? `${selectedFracture.type === 'main' ? '主干暗流' : '分支暗流'} · ${selectedFracture.length}m · 直径${(selectedFracture.aperture_um / 1000).toFixed(2)}m`
-                    : `${selectedFracture.type === 'main' ? '主裂缝' : '分支裂缝'} · ${selectedFracture.length}m`
-                  : scenario === 'pipeline'
-                    ? `${selectedFracture.type === 'main' ? 'Trunk Line' : 'Branch Line'} · ${selectedFracture.length}m · DN${Math.round(selectedFracture.porosity * 1000)}`
-                    : scenario === 'nuclear'
-                    ? `${selectedFracture.type === 'main' ? 'Primary Pipe' : 'Aux Pipe'} · ${selectedFracture.length}m · DN${Math.round(selectedFracture.porosity * 1000)}`
-                    : scenario === 'refinery'
-                    ? `${selectedFracture.type === 'main' ? 'Main Passage' : 'Branch Passage'} · ${selectedFracture.length}m · DN${Math.round(selectedFracture.porosity * 1000)}`
-                    : scenario === 'underground'
-                    ? `${selectedFracture.type === 'main' ? 'Main Channel' : 'Branch Channel'} · ${selectedFracture.length}m · Dia ${(selectedFracture.aperture_um / 1000).toFixed(2)}m`
-                    : `${selectedFracture.type === 'main' ? 'Main Fracture' : 'Branch Fracture'} · ${selectedFracture.length}m`}
+                  ? `${selectedFracture.type === 'main' ? '主裂缝' : '分支裂缝'} · ${selectedFracture.length}m`
+                  : `${selectedFracture.type === 'main' ? 'Main Fracture' : 'Branch Fracture'} · ${selectedFracture.length}m`}
               </div>
             </div>
             <Badge style={{ color: safetyColor, borderColor: safetyColor + '40' }}>
@@ -759,29 +649,14 @@ export function FractureDetailPanel() {
 
         {/* 几何参数 */}
         <div className="grid grid-cols-2 gap-1.5 text-[10px]">
-          {scenario === 'pipeline' || scenario === 'nuclear' || scenario === 'refinery' || scenario === 'underground' ? (
-            <>
-              <ParamItem label={locale === 'zh-CN' ? (scenario === 'underground' ? '通道直径' : scenario === 'refinery' ? '壁厚' : '壁厚') : (scenario === 'underground' ? 'Channel Diameter' : 'Wall Thickness')} value={scenario === 'underground' ? `${(selectedFracture.aperture_um / 1000).toFixed(2)}m` : `${(selectedFracture.aperture_um / 1000).toFixed(1)}mm`} />
-              <ParamItem label={locale === 'zh-CN' ? (scenario === 'underground' ? '等效孔径' : '管径') : (scenario === 'underground' ? 'Equivalent Void Ratio' : 'Nominal Diameter')} value={scenario === 'underground' ? `${(selectedFracture.porosity * 100).toFixed(1)}%` : `DN${Math.round(selectedFracture.porosity * 1000)}`} />
-              <ParamItem label={locale === 'zh-CN' ? (scenario === 'underground' ? '通道长度' : '管段长度') : (scenario === 'underground' ? 'Channel Length' : 'Segment Length')} value={`${selectedFracture.length}m`} />
-              <ParamItem label={locale === 'zh-CN' ? '粗糙度Ra' : 'Roughness Ra'} value={selectedFracture.roughness_coeff.toString()} />
-              <ParamItem label={locale === 'zh-CN' ? '倾角' : 'Dip'} value={`${selectedFracture.dip_angle}°`} />
-              <ParamItem label={locale === 'zh-CN' ? '走向' : 'Azimuth'} value={`${selectedFracture.azimuth_angle}°`} />
-              <ParamItem label={locale === 'zh-CN' ? '连接数' : 'Connections'} value={locale === 'zh-CN' ? `${selectedFracture.connectivity}条` : `${selectedFracture.connectivity}`} />
-              <ParamItem label={locale === 'zh-CN' ? '迂曲度' : 'Tortuosity'} value={selectedFracture.tortuosity.toFixed(3)} />
-            </>
-          ) : (
-            <>
-              <ParamItem label={locale === 'zh-CN' ? '开度' : 'Aperture'} value={`${selectedFracture.aperture_um}µm`} />
-              <ParamItem label={locale === 'zh-CN' ? '孔隙率' : 'Porosity'} value={`${(selectedFracture.porosity * 100).toFixed(2)}%`} />
-              <ParamItem label={locale === 'zh-CN' ? '分形维数' : 'Fractal Dim'} value={selectedFracture.fractal_dim.toFixed(3)} />
-              <ParamItem label={locale === 'zh-CN' ? '迂曲度' : 'Tortuosity'} value={selectedFracture.tortuosity.toFixed(3)} />
-              <ParamItem label={locale === 'zh-CN' ? '倾角' : 'Dip'} value={`${selectedFracture.dip_angle}°`} />
-              <ParamItem label={locale === 'zh-CN' ? '走向' : 'Azimuth'} value={`${selectedFracture.azimuth_angle}°`} />
-              <ParamItem label={locale === 'zh-CN' ? '粗糙度' : 'Roughness'} value={selectedFracture.roughness_coeff.toString()} />
-              <ParamItem label={locale === 'zh-CN' ? '连通性' : 'Connectivity'} value={locale === 'zh-CN' ? `${selectedFracture.connectivity}条` : `${selectedFracture.connectivity}`} />
-            </>
-          )}
+          <ParamItem label={locale === 'zh-CN' ? '开度' : 'Aperture'} value={`${selectedFracture.aperture_um}µm`} />
+          <ParamItem label={locale === 'zh-CN' ? '孔隙率' : 'Porosity'} value={`${(selectedFracture.porosity * 100).toFixed(2)}%`} />
+          <ParamItem label={locale === 'zh-CN' ? '分形维数' : 'Fractal Dim'} value={selectedFracture.fractal_dim.toFixed(3)} />
+          <ParamItem label={locale === 'zh-CN' ? '迂曲度' : 'Tortuosity'} value={selectedFracture.tortuosity.toFixed(3)} />
+          <ParamItem label={locale === 'zh-CN' ? '倾角' : 'Dip'} value={`${selectedFracture.dip_angle}°`} />
+          <ParamItem label={locale === 'zh-CN' ? '走向' : 'Azimuth'} value={`${selectedFracture.azimuth_angle}°`} />
+          <ParamItem label={locale === 'zh-CN' ? '粗糙度' : 'Roughness'} value={selectedFracture.roughness_coeff.toString()} />
+          <ParamItem label={locale === 'zh-CN' ? '连通性' : 'Connectivity'} value={locale === 'zh-CN' ? `${selectedFracture.connectivity}条` : `${selectedFracture.connectivity}`} />
         </div>
 
         {/* 危险进度条区 — 核心可视化 */}
@@ -823,30 +698,8 @@ export function FractureDetailPanel() {
               const isSelected = selectedFractureNode === node.id;
               // 节点状态灯
               let nodeStatus: 'ok' | 'warn' | 'danger' = 'ok';
-              if (scenario === 'coal') {
-                if (node.sensors.ch4_pct > 3.0) nodeStatus = 'danger';
-                else if (node.sensors.ch4_pct > 1.5) nodeStatus = 'warn';
-              }
-              if (scenario === 'gold') {
-                if (node.sensors.microseismic_count > 15) nodeStatus = 'danger';
-                else if (node.sensors.microseismic_count > 8) nodeStatus = 'warn';
-              }
-              if (scenario === 'pipeline') {
-                if (node.sensors.ch4_pct > 20 || node.sensors.h2s_ppm > 50) nodeStatus = 'danger';
-                else if (node.sensors.ch4_pct > 10 || node.sensors.h2s_ppm > 20) nodeStatus = 'warn';
-              }
-              if (scenario === 'nuclear') {
-                if (node.sensors.ch4_pct > 25 || node.sensors.h2s_ppm > 5) nodeStatus = 'danger';
-                else if (node.sensors.ch4_pct > 10 || node.sensors.h2s_ppm > 2) nodeStatus = 'warn';
-              }
-              if (scenario === 'refinery') {
-                if (node.sensors.rock_strength_mpa > 5 || node.sensors.h2s_ppm > 100 || node.sensors.ch4_pct > 20) nodeStatus = 'danger';
-                else if (node.sensors.rock_strength_mpa > 3 || node.sensors.h2s_ppm > 50 || node.sensors.ch4_pct > 10) nodeStatus = 'warn';
-              }
-              if (scenario === 'underground') {
-                if (node.sensors.permeability_md > 10000 || node.sensors.water_pressure_mpa > 8 || node.sensors.temperature_c > 90) nodeStatus = 'danger';
-                else if (node.sensors.permeability_md > 5000 || node.sensors.water_pressure_mpa > 5 || node.sensors.temperature_c > 70) nodeStatus = 'warn';
-              }
+              if (node.sensors.ch4_pct > 3.0) nodeStatus = 'danger';
+              else if (node.sensors.ch4_pct > 1.5) nodeStatus = 'warn';
 
               return (
                 <div

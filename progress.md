@@ -1,5 +1,7 @@
 # Project Recon Progress
 
+> **归档说明（2026-12-28）**：本文件为 2026 年 6 月阶段性历史日志（记录了原 `HIVE` 多场景重构过程，包括已移除的 `pipeline`/`nuclear`/`refinery`/`underground`/`gold`/`oil` 场景）。当前产品已统一为「智慧矿山安全监测系统」（仅保留 `coal` / 煤矿瓦斯巡测场景）。
+
 ## 2026-06-13
 
 - Started project reconnaissance.

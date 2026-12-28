@@ -3,19 +3,13 @@ import type { LayerState, ScenarioType } from '../../types';
 import { Card, CardHeader, CardTitle, CardContent } from '../ui/card';
 import { Switch } from '../ui/switch';
 import { Tooltip, TooltipTrigger, TooltipContent } from '../ui/tooltip';
-import { Bot, Mountain, GitBranch, MapPin, Boxes, Atom } from 'lucide-react';
+import { Bot, Mountain, GitBranch, MapPin, Boxes } from 'lucide-react';
 import { getLocalizedNetworkLabel, getSceneSemantics } from '../../lib/sceneSemantics';
 import { getLocalizedStructureLayerCopy } from '../../lib/sceneControlCopy';
 import { t } from '../../domain/i18nCatalog';
 
 const STRUCTURE_ICON: Record<ScenarioType, React.ComponentType<{ className?: string }>> = {
   coal: Mountain,
-  gold: Mountain,
-  oil: Mountain,
-  pipeline: Mountain,
-  nuclear: Atom,
-  refinery: Mountain,
-  underground: Mountain,
 };
 
 export function LayerToggle() {

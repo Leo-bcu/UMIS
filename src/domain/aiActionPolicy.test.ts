@@ -56,7 +56,7 @@ describe('createUndoAction', () => {
   });
 
   it('does not invent undo actions for workflow transitions', () => {
-    const undo = createUndoAction({ type: 'switchScenario', scenario: 'nuclear' }, { gasThreshold: 1.5 });
+    const undo = createUndoAction({ type: 'switchScenario', scenario: 'coal' }, { gasThreshold: 1.5 });
 
     assert.equal(undo, null);
   });

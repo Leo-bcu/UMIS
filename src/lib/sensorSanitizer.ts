@@ -5,9 +5,9 @@ const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, n
 const nonNeg = (v: number) => Math.max(0, num(v));
 const pct = (v: number) => clamp(v, 0, 100);
 
-export function sanitizeSensorReading(reading: SensorReading, scenario: ScenarioType): SensorReading {
-  const ch4Max = scenario === 'coal' ? 5 : Number.POSITIVE_INFINITY;
-  const temperatureMax = scenario === 'nuclear' ? 350 : 200;
+export function sanitizeSensorReading(reading: SensorReading, _scenario: ScenarioType): SensorReading {
+  const ch4Max = 5;
+  const temperatureMax = 200;
   return {
     ch4_pct: clamp(reading.ch4_pct, 0, ch4Max),
     co_ppm: nonNeg(reading.co_ppm),

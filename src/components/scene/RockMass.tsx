@@ -15,23 +15,8 @@ export function RockMass() {
   const dataSource = useSceneStore((s) => s.dataSource);
   const scenario = useSceneStore((s) => s.scenario);
 
-  // 地下暗流场景使用更大更深的岩体，完全包裹通道
-  const isUnderground = dataSource === 'underground';
-
   const { outerShell, innerShell, strata1, strata2, strata3 } = useMemo(() => {
     const noise3D = createNoise3D(() => 0.42);
-
-    if (isUnderground) {
-      // 地下场景: 大块深部岩体，覆盖整个通道范围
-      // 通道范围 x[-55,55], y[-38,-3], z[-45,45]
-      const w = 130, h = 90, d = 110;
-      const outerGeo = createRockGeometry(w, h, d, 24, 10, 20, noise3D, 3.5);
-      const innerGeo = createRockGeometry(w * 0.9, h * 0.85, d * 0.9, 18, 8, 14, noise3D, 2.5);
-      const s1 = createStratumLayer(w, h, d, -15, noise3D);
-      const s2 = createStratumLayer(w, h, d, -25, noise3D);
-      const s3 = createStratumLayer(w, h, d, -5, noise3D);
-      return { outerShell: outerGeo, innerShell: innerGeo, strata1: s1, strata2: s2, strata3: s3 };
-    }
 
     if (dataSource === 'fracture' && scenario === 'coal') {
       const w = 136, h = 66, d = 108;
@@ -51,64 +36,16 @@ export function RockMass() {
     const s2 = createStratumLayer(w, h, d, 4, noise3D);
     const s3 = createStratumLayer(w, h, d, 12, noise3D);
     return { outerShell: outerGeo, innerShell: innerGeo, strata1: s1, strata2: s2, strata3: s3 };
-  }, [dataSource, scenario, isUnderground]);
+  }, [dataSource, scenario]);
 
-  if (!visible || dataSource === 'nuclear' || dataSource === 'refinery') return null;
+  if (!visible) return null;
 
   const isCoal = dataSource === 'fracture' && scenario === 'coal';
-  const isOil = dataSource === 'fracture' && scenario === 'oil';
-  const outerOpacity = isCoal ? 0.045 : isOil ? 0.38 : 0.55;
-  const innerOpacity = isCoal ? 0.025 : isOil ? 0.28 : 0.42;
+  const outerOpacity = isCoal ? 0.045 : 0.55;
+  const innerOpacity = isCoal ? 0.025 : 0.42;
   const strataOpacity = isCoal
     ? { s1: 0.055, s2: 0.045, s3: 0.04, base: 0.055 }
     : { s1: 0.35, s2: 0.28, s3: 0.22, base: 0.4 };
-
-  if (isUnderground) {
-    // 地下暗流场景: 岩体中心下沉到 y=-20，完全包裹地下通道
-    return (
-      <group position={[0, -20, 0]}>
-        {/* 外层深部岩壳 — 降低不透明度以暴露内部水流通道 */}
-        <mesh geometry={outerShell} renderOrder={0}>
-          <meshStandardMaterial
-            color={GEO_IDENTITY.deepRock}
-            roughness={0.95}
-            metalness={0.02}
-            transparent
-            opacity={0.5}
-            side={THREE.DoubleSide}
-            depthWrite={false}
-          />
-        </mesh>
-        {/* 内层岩壳 */}
-        <mesh geometry={innerShell} renderOrder={0}>
-          <meshStandardMaterial
-            color={GEO_IDENTITY.sedimentaryLight}
-            roughness={0.9}
-            metalness={0.03}
-            transparent
-            opacity={0.38}
-            side={THREE.DoubleSide}
-            depthWrite={false}
-          />
-        </mesh>
-        {/* 地层分界线 — 水平岩层 */}
-        <mesh geometry={strata3} rotation={[-Math.PI / 2, 0, 0]} position={[0, -5, 0]}>
-          <meshStandardMaterial color={GEO_IDENTITY.strata3} transparent opacity={0.25} side={THREE.DoubleSide} depthWrite={false} roughness={1} />
-        </mesh>
-        <mesh geometry={strata1} rotation={[-Math.PI / 2, 0, 0]} position={[0, -15, 0]}>
-          <meshStandardMaterial color={GEO_IDENTITY.strata1} transparent opacity={0.3} side={THREE.DoubleSide} depthWrite={false} roughness={1} />
-        </mesh>
-        <mesh geometry={strata2} rotation={[-Math.PI / 2, 0, 0]} position={[0, -25, 0]}>
-          <meshStandardMaterial color={GEO_IDENTITY.basement} transparent opacity={0.35} side={THREE.DoubleSide} depthWrite={false} roughness={1} />
-        </mesh>
-        {/* 底部基岩 */}
-        <mesh position={[0, -42, 0]}>
-          <boxGeometry args={[130, 2, 110]} />
-          <meshStandardMaterial color={GEO_IDENTITY.basement} roughness={1} metalness={0} transparent opacity={0.4} />
-        </mesh>
-      </group>
-    );
-  }
 
   return (
     <group>

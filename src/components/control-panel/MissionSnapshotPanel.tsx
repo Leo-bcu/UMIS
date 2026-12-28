@@ -38,7 +38,7 @@ export function MissionSnapshotPanel() {
     });
 
     return createMissionSnapshot({
-      projectName: projectNameFor(dataSource, scenario, locale),
+      projectName: projectNameFor(locale),
       scenario,
       locale,
       startedAt: missionStartedAt(fractures, findings),
@@ -93,25 +93,12 @@ export function MissionSnapshotPanel() {
 }
 
 function projectNameFor(
-  dataSource: ReturnType<typeof useSceneStore.getState>['dataSource'],
-  scenario: ReturnType<typeof useSceneStore.getState>['scenario'],
   locale: ReturnType<typeof useSceneStore.getState>['locale']
 ): string {
-  if (dataSource === 'fracture') {
-    const names: Record<'coal' | 'gold' | 'oil', Record<'zh-CN' | 'en-US', string>> = {
-      coal: { 'zh-CN': '煤矿瓦斯与裂缝分析任务', 'en-US': 'Coal Mine Gas and Fracture Mission' },
-      gold: { 'zh-CN': '金矿微震与裂缝分析任务', 'en-US': 'Gold Mine Microseismic and Fracture Mission' },
-      oil: { 'zh-CN': '油气储层孔压与裂缝分析任务', 'en-US': 'Reservoir Pore Pressure and Fracture Mission' },
-    };
-    return names[scenario as 'coal' | 'gold' | 'oil'][locale];
-  }
-  const names: Record<'pipeline' | 'nuclear' | 'refinery' | 'underground', Record<'zh-CN' | 'en-US', string>> = {
-    pipeline: { 'zh-CN': '管廊巡检任务', 'en-US': 'Pipeline Corridor Inspection Mission' },
-    nuclear: { 'zh-CN': '核设施受限区巡检', 'en-US': 'Nuclear Restricted-Zone Inspection Mission' },
-    refinery: { 'zh-CN': '炼化装置巡检任务', 'en-US': 'Refinery Equipment Inspection Mission' },
-    underground: { 'zh-CN': '地下流体探测任务', 'en-US': 'Underground Fluid Exploration Mission' },
-  };
-  return names[dataSource][locale];
+  return {
+    'zh-CN': '煤矿瓦斯与裂缝分析任务',
+    'en-US': 'Coal Mine Gas and Fracture Mission',
+  }[locale];
 }
 
 function missionStartedAt(

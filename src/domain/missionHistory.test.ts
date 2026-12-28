@@ -21,8 +21,8 @@ describe('createMissionSnapshot', () => {
 
   it('marks well-covered missions as export ready', () => {
     const snapshot = createMissionSnapshot({
-      projectName: '核岛安全壳',
-      scenario: 'nuclear',
+      projectName: '南翼主运巷',
+      scenario: 'coal',
       startedAt: 100,
       finishedAt: 200,
       coveragePct: 0.86,

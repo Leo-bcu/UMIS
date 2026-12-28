@@ -13,7 +13,6 @@ const MODEL_LABELS: Record<RobotModel, { zh: string; en: string }> = {
   climbing: { zh: '攀爬式', en: 'Climbing' },
   aerial: { zh: '飞行', en: 'Aerial' },
   spider: { zh: '蛛型', en: 'Spider' },
-  floatwalker: { zh: '浮走式', en: 'Floatwalker' },
 };
 
 const STATUS_LABELS: Record<RobotStatus, { zh: string; en: string }> = {

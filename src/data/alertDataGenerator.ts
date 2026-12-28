@@ -1,6 +1,6 @@
 /**
  * 实时告警事件 mock 数据生成器
- * 按数据源生成场景特定的告警：瓦斯/剂量率/泄漏/减薄、温度异常、设备离线等
+ * 按数据源生成场景特定的告警：瓦斯超限、温度异常、设备离线等
  */
 
 import type { Robot, DataSourceType, ScenarioType, AlertEvent, AlertLevel, AlertType } from '../types';
@@ -20,52 +20,10 @@ interface ScenarioAlertCfg {
   robotCount: number;        // 系统告警中的机器人数量
 }
 
-type AlertScenarioKey = DataSourceType | ScenarioType;
-
-const SCENARIO_CFG: Record<AlertScenarioKey, ScenarioAlertCfg> = {
-  fracture: {
-    primaryLabel: 'CH₄', primaryUnit: '%', primaryThreshold: 1.5,
-    primaryTitle: 'CH₄ 浓度超标', tempLabel: '环境温度', tempThreshold: 40,
-    secondaryLabel: 'CO', secondaryThreshold: 50,
-    depthLabel: 'Z', robotCount: 200,
-  },
-  coal: {
-    primaryLabel: 'CH₄', primaryUnit: '%', primaryThreshold: 1.5,
-    primaryTitle: 'CH₄ 浓度超标', tempLabel: '环境温度', tempThreshold: 40,
-    depthLabel: 'Z', robotCount: 200,
-  },
-  gold: {
-    primaryLabel: '微震事件', primaryUnit: '次/h', primaryThreshold: 15,
-    primaryTitle: '微震活动异常', tempLabel: '岩温', tempThreshold: 45,
-    depthLabel: '深度', robotCount: 200,
-  },
-  oil: {
-    primaryLabel: '孔隙压力', primaryUnit: 'MPa', primaryThreshold: 30,
-    primaryTitle: '储层孔隙压力异常', tempLabel: '地层温度', tempThreshold: 90,
-    depthLabel: '深度', robotCount: 200,
-  },
-  pipeline: {
-    primaryLabel: '泄漏', primaryUnit: '%LEL', primaryThreshold: 20,
-    primaryTitle: '小口径管道泄漏超标', tempLabel: '管道温度', tempThreshold: 50,
-    secondaryLabel: 'H₂S', secondaryThreshold: 50,
-    depthLabel: '行程', robotCount: 150,
-  },
-  nuclear: {
-    primaryLabel: '剂量', primaryUnit: 'mSv/h', primaryThreshold: 25,
-    primaryTitle: '剂量率超标', tempLabel: '冷却剂温度', tempThreshold: 325,
-    depthLabel: '距RPV', robotCount: 180,
-  },
-  refinery: {
-    primaryLabel: 'H₂S', primaryUnit: 'ppm', primaryThreshold: 50,
-    primaryTitle: '密闭空间 H₂S 超标', tempLabel: '操作温度', tempThreshold: 60,
-    secondaryLabel: 'LEL', secondaryThreshold: 10,
-    depthLabel: '行程', robotCount: 160,
-  },
-  underground: {
-    primaryLabel: '矿化度', primaryUnit: 'mg/L', primaryThreshold: 50000,
-    primaryTitle: '矿化度异常', tempLabel: '地温', tempThreshold: 90,
-    depthLabel: '深度', robotCount: 160,
-  },
+const SCENARIO_CFG: ScenarioAlertCfg = {
+  primaryLabel: 'CH₄', primaryUnit: '%', primaryThreshold: 1.5,
+  primaryTitle: 'CH₄ 浓度超标', tempLabel: '环境温度', tempThreshold: 40,
+  depthLabel: 'Z', robotCount: 200,
 };
 
 function systemAlertsFor(cfg: ScenarioAlertCfg): { type: AlertType; level: AlertLevel; title: string; desc: string }[] {
@@ -74,7 +32,7 @@ function systemAlertsFor(cfg: ScenarioAlertCfg): { type: AlertType; level: Alert
       type: 'system',
       level: 'info',
       title: '系统启动完成',
-      desc: `HIVE 数字孪生主控舱初始化完毕，${cfg.robotCount} 台机器人已注册，Mesh 网络拓扑建立成功`,
+      desc: `智慧矿山安全监测系统初始化完毕，${cfg.robotCount} 台机器人已注册，Mesh 网络拓扑建立成功`,
     },
     {
       type: 'task_complete',
@@ -85,22 +43,11 @@ function systemAlertsFor(cfg: ScenarioAlertCfg): { type: AlertType; level: Alert
   ];
 }
 
-// 按数据源 + 子场景分别缓存，避免 fracture 下煤矿/金矿/油气共用告警语义。
+// 按数据源 + 子场景分别缓存。
 const cache: Record<string, AlertEvent[]> = {};
-
-function resolveAlertScenarioKey(dataSource: DataSourceType, scenario: ScenarioType): AlertScenarioKey {
-  return dataSource === 'fracture' ? scenario : dataSource;
-}
 
 function cacheKeyFor(dataSource: DataSourceType, scenario: ScenarioType): string {
   return dataSource === 'fracture' ? `fracture:${scenario}` : dataSource;
-}
-
-function primaryReadingFor(robot: Robot, key: AlertScenarioKey): number {
-  if (key === 'gold') return robot.sensors.ch4;
-  if (key === 'oil') return robot.sensors.ch4;
-  if (key === 'underground') return robot.sensors.ch4;
-  return robot.sensors.ch4;
 }
 
 export function generateMockAlerts(
@@ -112,8 +59,7 @@ export function generateMockAlerts(
   if (cache[cacheKey]) return cache[cacheKey]!;
   if (!robots) return [];
 
-  const scenarioKey = resolveAlertScenarioKey(dataSource, scenario);
-  const cfg = SCENARIO_CFG[scenarioKey];
+  const cfg = SCENARIO_CFG;
   const alerts: AlertEvent[] = [];
   let counter = 0;
 
@@ -154,8 +100,8 @@ export function generateMockAlerts(
       triggered = true; level = 'warning'; type = 'mesh_disconnect';
       title = `Mesh 组网中断 — ${r.id}`;
       desc = `${r.id} 从 Mesh 网络掉线，角色 ${r.meshRole}，影响区域 ${cfg.depthLabel}=${r.depth}m 通信链路`;
-    } else if (primaryReadingFor(r, scenarioKey) > cfg.primaryThreshold) {
-      const primaryReading = primaryReadingFor(r, scenarioKey);
+    } else if (r.sensors.ch4 > cfg.primaryThreshold) {
+      const primaryReading = r.sensors.ch4;
       triggered = true; level = 'danger'; type = 'gas_overload';
       title = `${cfg.primaryTitle} — ${r.id}`;
       desc = `${r.id} 检测到 ${cfg.primaryLabel} ${primaryReading}${cfg.primaryUnit}，超过安全阈值 ${cfg.primaryThreshold}${cfg.primaryUnit}，位置 ${cfg.depthLabel}=${r.depth}m`;

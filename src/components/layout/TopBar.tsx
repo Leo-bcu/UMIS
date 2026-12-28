@@ -1,117 +1,127 @@
 import { useEffect, useState } from 'react';
-import { ScenarioSelector as ScenarioSelectorRaw } from './ScenarioSelector';
-import { MeasurementToolbar } from './MeasurementToolbar';
+import { Activity, Bot, Cpu, ShieldAlert, Download, HelpCircle } from 'lucide-react';
 import { SettingsDialog } from './SettingsDialog';
 import { ExportHub } from './ExportHub';
-import { canPerformAction, roleLabel, type ProductRole } from '../../domain/accessControl';
+import { canPerformAction, roleLabel } from '../../domain/accessControl';
 import { t } from '../../domain/i18nCatalog';
 import { useSceneStore } from '../../store/useSceneStore';
+import { isMockMode } from '../../api/config';
 
-function ScenarioSelector() {
-  return <>{ScenarioSelectorRaw()}</>;
-}
+type NavTab = 'overview' | 'devices' | 'ai' | 'safety';
 
 export function TopBar() {
   const [time, setTime] = useState(new Date());
   const [exportHubOpen, setExportHubOpen] = useState(false);
-  const refreshMonitorFrames = useSceneStore((s) => s.refreshMonitorFrames);
   const locale = useSceneStore((s) => s.locale);
-  const setLocale = useSceneStore((s) => s.setLocale);
-  const [role, setRole] = useState<ProductRole>('engineer');
+  const activeNav = useSceneStore((s) => s.activeNav);
+  const setActiveNav = useSceneStore((s) => s.setActiveNav);
+  const productRole = useSceneStore((s) => s.productRole);
 
   useEffect(() => {
     const timer = setInterval(() => setTime(new Date()), 1000);
     return () => clearInterval(timer);
   }, []);
 
+  const leftTabs: { key: NavTab; labelZh: string; labelEn: string; Icon: typeof Activity }[] = [
+    { key: 'overview', labelZh: '态势总览', labelEn: 'Overview', Icon: Activity },
+    { key: 'devices', labelZh: '设备管理', labelEn: 'Devices', Icon: Cpu },
+  ];
+
+  const rightTabs: { key: NavTab; labelZh: string; labelEn: string; Icon: typeof Bot }[] = [
+    { key: 'ai', labelZh: 'AI 巡检', labelEn: 'AI Patrol', Icon: Bot },
+    { key: 'safety', labelZh: '安全态势', labelEn: 'Safety', Icon: ShieldAlert },
+  ];
+
+  const renderTab = ({ key, labelZh, labelEn, Icon }: (typeof leftTabs)[number]) => {
+    const active = activeNav === key;
+    return (
+      <button
+        key={key}
+        onClick={() => setActiveNav(key)}
+        data-testid={`nav-tab-${key}`}
+        className={`hud-nav-btn flex items-center gap-1.5 px-2.5 lg:px-3.5 xl:px-4 text-[12px] xl:text-[13px] ${active ? 'hud-nav-btn-active' : ''}`}
+      >
+        <Icon className="w-3.5 h-3.5 xl:w-4 xl:h-4 shrink-0" />
+        <span>{locale === 'zh-CN' ? labelZh : labelEn}</span>
+      </button>
+    );
+  };
+
   return (
-    <div className="h-14 bg-white/95 backdrop-blur-md border-b border-[#D9E1EA] flex items-center px-4 gap-4 relative z-[200] shadow-sm">
-      {/* Logo */}
-      <div className="flex items-center gap-2">
-        <div className="w-9 h-9 rounded-lg bg-[#1F2937] flex items-center justify-center shadow-sm">
-          <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-            <rect x="3" y="11" width="18" height="10" rx="2" />
-            <circle cx="12" cy="5" r="2" />
-            <path d="M12 7v4M8 16h.01M16 16h.01" />
-          </svg>
-        </div>
+    <header className="hidden md:flex h-[56px] xl:h-[62px] relative z-[200] items-center justify-between px-3 xl:px-5 bg-gradient-to-b from-[#07264B]/96 to-[#031224]/92 border-b border-[#00D4FF]/35 backdrop-blur-md shadow-[0_6px_28px_rgba(0,0,0,0.55)] flex-shrink-0 overflow-hidden gap-2">
+      {/* 顶部科技流光线 */}
+      <div className="pointer-events-none absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#00D4FF]/70 to-transparent" />
+      <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#00D4FF]/85 to-transparent" />
+
+      {/* 左侧：时间 + 角色/数据源状态 */}
+      <div className="flex items-center gap-2.5 shrink-0" data-tour="scenario-selector">
         <div>
-          <div className="text-sm font-extrabold text-[#182230] tracking-wide leading-none">{t('app.title', locale)}</div>
-          <div className="text-[9px] text-[#667085] tracking-widest mt-0.5">Safety-First Monitoring Platform</div>
-        </div>
-      </div>
-
-      {/* Center: scenario + tools */}
-      <div className="flex-1 flex items-center justify-center gap-6">
-        <ScenarioSelector/>
-        <button
-          onClick={refreshMonitorFrames}
-          className="h-8 rounded-md border border-[#D9E1EA] bg-[#F8FAFC] px-2 text-[10px] text-[#667085] hover:text-[#182230]"
-          title={locale === 'zh-CN' ? '刷新监控画面' : 'Refresh monitor frames'}
-        >
-          {locale === 'zh-CN' ? '刷新监控' : 'Refresh Monitor'}
-        </button>
-        {/* <div className="w-px h-5 bg-[#D9E1EA]" /> */}
-        <MeasurementToolbar />
-      </div>
-
-      {/* Right: clock + export */}
-      <div data-tour="ai-export" className="flex items-center gap-3">
-        <div className="flex items-center gap-1">
-          <select
-            value={role}
-            onChange={(e) => setRole(e.target.value as ProductRole)}
-            className="h-8 rounded-md border border-[#D9E1EA] bg-[#F8FAFC] px-2 text-[10px] text-[#344054] outline-none hover:border-[#B7C3D0]"
-            title={t('top.role', locale)}
-          >
-            {(['manager', 'safety', 'engineer', 'operator'] as ProductRole[]).map((item) => (
-              <option key={item} value={item}>{roleLabel(item, locale)}</option>
-            ))}
-          </select>
-          <button
-            onClick={() => setLocale(locale === 'zh-CN' ? 'en-US' : 'zh-CN')}
-            aria-label={locale === 'zh-CN' ? 'Switch to English' : '切换到中文'}
-            data-testid="locale-toggle"
-            className="h-8 rounded-md border border-[#D9E1EA] bg-[#F8FAFC] px-2 text-[10px] text-[#667085] hover:text-[#182230]"
-          >
-            {locale === 'zh-CN' ? 'EN' : '中文'}
-          </button>
-        </div>
-        <div className="text-right">
-          <div className="text-xs font-mono text-[#1F2937] leading-none">
+          <div className="text-[12px] xl:text-[14px] font-mono font-bold text-[#EBF7FF] tracking-wider tabular-nums leading-none">
             {time.toLocaleTimeString(locale === 'zh-CN' ? 'zh-CN' : 'en-GB', { hour12: false })}
           </div>
-          <div className="text-[9px] text-[#667085] mt-0.5">
+          <div className="text-[9px] font-mono text-[#7CB7E8] mt-1">
             {time.toLocaleDateString(locale === 'zh-CN' ? 'zh-CN' : 'en-CA')}
           </div>
         </div>
+        <div className="h-6 w-px bg-[#00D4FF]/25 hidden lg:block" />
+        <div className="hidden lg:flex flex-col">
+          <span className="text-[10px] font-semibold text-[#00D4FF] tracking-wider leading-none">
+            {locale === 'zh-CN' ? '煤矿瓦斯' : 'COAL GAS'}
+          </span>
+          <span className="mt-1 inline-flex items-center gap-1.5 text-[9px] font-mono text-[#10E896]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#10E896] shadow-[0_0_6px_#10E896] animate-pulse" />
+            {isMockMode ? 'MOCK' : 'LIVE'}
+            <span className="hidden xl:inline text-[#6BA0CC]">· {roleLabel(productRole, locale)}</span>
+          </span>
+        </div>
+      </div>
+
+      {/* 中间：左导航 + 梯形发光主标题 + 右导航 */}
+      <div data-tour="nav-tabs" className="flex items-center justify-center gap-1.5 lg:gap-2.5 min-w-0">
+        <div className="flex items-center gap-1 lg:gap-1.5">
+          {leftTabs.map(renderTab)}
+        </div>
+
+        <div className="hud-title-trapezoid h-[50px] xl:h-[56px] px-5 lg:px-8 xl:px-11 flex flex-col items-center justify-center shrink-0 mx-0.5 lg:mx-1.5">
+          <h1 className="text-[14px] lg:text-[17px] xl:text-[21px] font-extrabold tracking-[0.1em] xl:tracking-[0.15em] text-white leading-none drop-shadow-[0_0_16px_rgba(0,212,255,0.85)] whitespace-nowrap">
+            {t('app.title', locale)}
+          </h1>
+          <span className="hidden xl:block text-[8px] font-mono tracking-[0.24em] text-[#8CEEFF]/90 uppercase mt-1 whitespace-nowrap">
+            Smart Mine Safety Command Center
+          </span>
+        </div>
+
+        <div className="flex items-center gap-1 lg:gap-1.5">
+          {rightTabs.map(renderTab)}
+        </div>
+      </div>
+
+      {/* 右侧：精简工具区 */}
+      <div data-tour="ai-export" className="flex items-center justify-end gap-1.5 xl:gap-2 shrink-0">
         <button
           onClick={() => setExportHubOpen(true)}
-          disabled={!canPerformAction(role, 'export_data')}
-          className="flex items-center gap-1.5 px-3 py-1.5 bg-[#1F2937] border border-[#1F2937] text-white rounded-md text-[10px] font-semibold hover:bg-[#111827] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-          title={canPerformAction(role, 'export_data') ? t('top.exportOpen', locale) : t('top.exportDenied', locale)}
+          disabled={!canPerformAction(productRole, 'export_data')}
+          className="h-8 flex items-center gap-1.5 px-2.5 xl:px-3.5 rounded-lg bg-gradient-to-b from-[#0A8EFF]/80 to-[#044A99]/90 text-white text-[12px] font-semibold hover:brightness-115 shadow-[0_0_16px_rgba(0,180,255,0.28)] transition-all disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap"
+          title={canPerformAction(productRole, 'export_data') ? t('top.exportOpen', locale) : t('top.exportDenied', locale)}
         >
-          <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
-          </svg>
-          {locale === 'zh-CN' ? '数据导出' : 'Export'}
+          <Download className="w-3.5 h-3.5" />
+          <span className="hidden xl:inline">{locale === 'zh-CN' ? '数据导出' : 'Export'}</span>
         </button>
+
         <SettingsDialog />
+
         <button
           onClick={() => useSceneStore.getState().startOnboarding()}
           aria-label={t('tour.help', locale)}
           title={t('tour.help', locale)}
           data-testid="help-tour-button"
-          className="h-8 w-8 rounded-md border border-[#D9E1EA] bg-[#F8FAFC] text-[#667085] hover:text-[#C99A2E] hover:border-[#C99A2E]/40 flex items-center justify-center"
+          className="h-8 w-8 rounded-lg bg-[#082B54]/70 text-[#A8D4F5] hover:text-[#00D4FF] hover:bg-[#0B3A70]/90 flex items-center justify-center transition-all"
         >
-          <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <circle cx="12" cy="12" r="10" />
-            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01" />
-          </svg>
+          <HelpCircle className="w-4 h-4" />
         </button>
       </div>
 
       <ExportHub open={exportHubOpen} onClose={() => setExportHubOpen(false)} />
-    </div>
+    </header>
   );
 }

@@ -15,7 +15,6 @@ const MODEL_LABELS: Record<RobotModel, { zh: string; en: string }> = {
   climbing: { zh: '攀爬式', en: 'Climbing' },
   aerial: { zh: '飞行', en: 'Aerial' },
   spider: { zh: '蛛型', en: 'Spider' },
-  floatwalker: { zh: '浮走式', en: 'Floatwalker' },
 };
 
 const STATUS_LABELS: Record<RobotStatus, { zh: string; en: string }> = {
@@ -133,7 +132,6 @@ export function RobotFleet() {
     { value: 'wheeled', label: MODEL_LABELS.wheeled[locale === 'zh-CN' ? 'zh' : 'en'] },
     { value: 'climbing', label: MODEL_LABELS.climbing[locale === 'zh-CN' ? 'zh' : 'en'] },
     { value: 'aerial', label: MODEL_LABELS.aerial[locale === 'zh-CN' ? 'zh' : 'en'] },
-    { value: 'floatwalker', label: MODEL_LABELS.floatwalker[locale === 'zh-CN' ? 'zh' : 'en'] },
   ];
 
   const MESH_OPTIONS: { value: string; label: string }[] = [
@@ -150,9 +148,7 @@ export function RobotFleet() {
     openRobotDetail(robot);
   };
 
-  const depthLabel = locale === 'zh-CN'
-    ? (scenario === 'nuclear' ? '距RPV' : (scenario === 'pipeline' || scenario === 'refinery') ? '行程' : scenario === 'underground' ? '深度' : 'Z')
-    : (scenario === 'nuclear' ? 'RPV Dist' : (scenario === 'pipeline' || scenario === 'refinery') ? 'Travel' : scenario === 'underground' ? 'Depth' : 'Z');
+  const depthLabel = 'Z';
 
   return (
     <>

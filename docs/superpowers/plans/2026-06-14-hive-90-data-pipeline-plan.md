@@ -1,5 +1,7 @@
 # HIVE 90+ Data Pipeline Implementation Plan
 
+> **归档说明（2026-12-28）**：本文档为 2026-06-14（旧名 `HIVE`、多场景阶段）的历史实施计划。当前产品已收敛为「智慧矿山安全监测系统」（仅保留 `coal` / 煤矿瓦斯巡测场景）。
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Replace hand-maintained dashboard outputs with a unified raw-mock-to-derived-data pipeline, add tolerant API normalization, and harden scenario consistency/interaction until HIVE reaches a 90+ demo standard.

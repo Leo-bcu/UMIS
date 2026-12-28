@@ -28,12 +28,12 @@ export function SceneSwitchProgress() {
         className="h-full"
         style={{
           background: 'linear-gradient(90deg, #C99A2E 0%, #FFE600 50%, #C99A2E 100%)',
-          animation: 'hive-scene-progress 0.9s ease-out forwards',
+          animation: 'sm-scene-progress 0.9s ease-out forwards',
           boxShadow: '0 0 8px rgba(201,154,46,0.6)',
         }}
       />
       <style>{`
-        @keyframes hive-scene-progress {
+        @keyframes sm-scene-progress {
           0% { width: 0%; opacity: 1; }
           60% { width: 75%; opacity: 1; }
           100% { width: 100%; opacity: 0; }

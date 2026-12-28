@@ -4,27 +4,15 @@ import type { Finding, FindingStatus } from '../domain/findingTypes';
 import type { AIActionAuditEntry } from '../domain/aiActionPolicy';
 import type { ExportHistoryEntry } from '../domain/exportHistory';
 import type { Locale } from '../domain/i18nCatalog';
+import type { ProductRole } from '../domain/accessControl';
 import { getSceneSemantics } from '../lib/sceneSemantics';
 
 // 模块级高亮计时器 — 统一管理，避免多组件 setTimeout 竞态
 let _highlightTimer: ReturnType<typeof setTimeout> | null = null;
 
-const DATA_SOURCE_SCENARIO: Record<Exclude<DataSourceType, 'fracture'>, ScenarioType> = {
-  pipeline: 'pipeline',
-  nuclear: 'nuclear',
-  refinery: 'refinery',
-  underground: 'underground',
-};
-
-/** 场景化欢迎语 — 切场景时替换第一条系统消息 */
+/** 场景欢迎语 — 切场景时替换第一条系统消息 */
 const SCENARIO_WELCOME: Record<ScenarioType, string> = {
   coal: '## 系统就绪\n\n煤矿巡检AI助手已上线。\n\n请在设置中配置AI模型（推荐 DeepSeek），或使用快捷指令。',
-  gold: '## 系统就绪\n\n金矿安全AI助手已上线。\n\n请在设置中配置AI模型（推荐 DeepSeek），或使用快捷指令。',
-  oil: '## 系统就绪\n\n油气储层AI助手已上线。\n\n请在设置中配置AI模型（推荐 DeepSeek），或使用快捷指令。',
-  pipeline: '## 系统就绪\n\n管线巡检AI助手已上线。\n\n请在设置中配置AI模型（推荐 DeepSeek），或使用快捷指令。',
-  nuclear: '## 系统就绪\n\n核反应堆检修AI助手已上线。\n\n请在设置中配置AI模型（推荐 DeepSeek），或使用快捷指令。',
-  refinery: '## 系统就绪\n\n化工密闭空间AI助手已上线。\n\n请在设置中配置AI模型（推荐 DeepSeek），或使用快捷指令。',
-  underground: '## 系统就绪\n\n地下暗流探测AI助手已上线。\n\n请在设置中配置AI模型（推荐 DeepSeek），或使用快捷指令。',
 };
 
 /** 切换场景时更新欢迎语（保留后续对话历史） */
@@ -34,10 +22,6 @@ function refreshWelcomeMessage(messages: ChatMessage[], scenario: ScenarioType):
     { ...messages[0], content: SCENARIO_WELCOME[scenario] },
     ...messages.slice(1),
   ];
-}
-
-function isFractureScenario(scenario: ScenarioType): scenario is 'coal' | 'gold' | 'oil' {
-  return scenario === 'coal' || scenario === 'gold' || scenario === 'oil';
 }
 
 function clearCrossSceneEvidence(state: SceneStore) {
@@ -251,6 +235,17 @@ interface SceneStore {
   onboardingActive: boolean;
   startOnboarding: () => void;
   stopOnboarding: () => void;
+
+  // === 智慧矿山 HUD 导航 ===
+  activeNav: 'overview' | 'devices' | 'ai' | 'safety';
+  setActiveNav: (tab: 'overview' | 'devices' | 'ai' | 'safety') => void;
+  aiPopoverOpen: boolean;
+  setAiPopoverOpen: (open: boolean) => void;
+  productRole: ProductRole;
+  setProductRole: (role: ProductRole) => void;
+  // === Mock 应急演练模式 ===
+  mockEmergency: 'none' | 'fire' | 'rib_spall';
+  setMockEmergency: (mode: 'none' | 'fire' | 'rib_spall') => void;
 
   // === 任务回放 ===
   /** 回放进度 0~1（0=刚开始，1=全部渲染完毕） */
@@ -472,10 +467,7 @@ export const useSceneStore = create<SceneStore>((set) => ({
 
   // v2 actions
   setDataSource: (d) => set((state) => {
-    const nextScenario =
-      d === 'fracture'
-        ? isFractureScenario(state.scenario) ? state.scenario : 'coal'
-        : DATA_SOURCE_SCENARIO[d];
+    const nextScenario: ScenarioType = 'coal';
     return {
       ...clearCrossSceneEvidence(state),
       dataSource: d,
@@ -494,9 +486,7 @@ export const useSceneStore = create<SceneStore>((set) => ({
       playbackProgress: 1,
       aiMarkers: [],
       aiMarkerScreens: [],
-      cameraTarget: nextScenario === 'coal'
-        ? { position: [0, 0, 0], fitAll: true }
-        : { position: [0, 0, 0], zoom: 'wide' },
+      cameraTarget: { position: [0, 0, 0], fitAll: true },
       messages: refreshWelcomeMessage(state.messages, nextScenario),
     };
   }),
@@ -607,6 +597,21 @@ export const useSceneStore = create<SceneStore>((set) => ({
   onboardingActive: false,
   startOnboarding: () => set({ onboardingActive: true }),
   stopOnboarding: () => set({ onboardingActive: false }),
+
+  // 智慧矿山 HUD 导航（从 AI 模式切回主页/其他页时自动清除 AI 临时标记，保持画面干净）
+  activeNav: 'overview',
+  setActiveNav: (tab) => set((state) => ({
+    activeNav: tab,
+    aiPopoverOpen: false,
+    aiMarkers: state.activeNav === 'ai' && tab !== 'ai' ? [] : state.aiMarkers,
+  })),
+  aiPopoverOpen: false,
+  setAiPopoverOpen: (open) => set({ aiPopoverOpen: open }),
+  productRole: 'engineer',
+  setProductRole: (role) => set({ productRole: role }),
+  // Mock 应急演练模式
+  mockEmergency: 'none',
+  setMockEmergency: (mode) => set({ mockEmergency: mode }),
 
   // 任务回放
   playbackProgress: 1,

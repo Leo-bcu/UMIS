@@ -6,21 +6,25 @@
 
 @layer base {
   :root {
-    --background: #EEF2F6;
-    --background-secondary: #F8FAFC;
-    --background-tertiary: #FFFFFF;
-    --background-panel: #E5EAF1;
-    --scene-background: #101820;
-    --primary-yellow: #C99A2E;
-    --primary-red: #B42318;
-    --primary-blue: #1F2937;
-    --primary-orange: #B54708;
-    --text: #182230;
-    --text-muted: #667085;
-    --border-glow: rgba(31, 41, 55, 0.12);
-    --border-subtle: #D9E1EA;
-    --safe: #087443;
-    --warning: #9A6700;
+    --background: #041022;
+    --background-secondary: #061A34;
+    --background-tertiary: #0A2546;
+    --background-panel: #0B2A4F;
+    --scene-background: #041022;
+    --primary-yellow: #FFAE33;
+    --primary-red: #FF4D4F;
+    --primary-blue: #00D4FF;
+    --primary-orange: #FF8C42;
+    --text: #E8F4FF;
+    --text-muted: #8BB3D6;
+    --border-glow: rgba(0, 212, 255, 0.35);
+    --border-subtle: rgba(0, 212, 255, 0.22);
+    --safe: #10E896;
+    --warning: #FFAE33;
+    --hud-bg: rgba(5, 22, 46, 0.78);
+    --hud-bg-solid: rgba(5, 20, 42, 0.92);
+    --hud-cyan: #00D4FF;
+    --hud-blue: #1C8EFF;
   }
 
   * {
@@ -33,36 +37,228 @@
     width: 100%;
     height: 100%;
     overflow: hidden;
-    background: var(--background);
+    background: radial-gradient(circle at 50% 35%, #0B2A4D 0%, #051529 55%, #030C1A 100%);
     color: var(--text);
     font-family: 'Inter', 'Noto Sans SC', system-ui, sans-serif;
     font-size: 13px;
   }
 
-  /* Custom Scrollbar - Light Graphite */
+  /* Custom Scrollbar - Dark Cyber */
   ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 5px;
+    height: 5px;
   }
   ::-webkit-scrollbar-track {
-    background: #E5EAF1;
+    background: rgba(6, 26, 52, 0.45);
   }
   ::-webkit-scrollbar-thumb {
-    background: #C4CDD9;
+    background: rgba(0, 212, 255, 0.32);
     border-radius: 3px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #98A2B3;
+    background: rgba(0, 212, 255, 0.58);
   }
 }
 
 @layer components {
   .glass-panel {
-    @apply bg-background-secondary/95 backdrop-blur-md border border-[#D9E1EA] rounded-lg shadow-sm;
+    background: rgba(6, 26, 52, 0.78);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 212, 255, 0.26);
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35), inset 0 0 18px rgba(0, 148, 255, 0.08);
+    color: #E8F4FF;
   }
 
   .glass-panel-hover {
-    @apply transition-all duration-300 hover:border-[#B7C3D0] hover:bg-white;
+    @apply transition-all duration-300;
+  }
+  .glass-panel-hover:hover {
+    border-color: rgba(0, 212, 255, 0.55);
+    box-shadow: 0 0 16px rgba(0, 212, 255, 0.22);
+  }
+
+  /* === 智慧矿山科技风无硬边框玻璃 HUD 面板 === */
+  .hud-panel {
+    position: relative;
+    background: linear-gradient(180deg, rgba(9, 36, 72, 0.76) 0%, rgba(4, 18, 38, 0.82) 100%);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(110, 200, 255, 0.14);
+    border-radius: 10px;
+    box-shadow:
+      0 10px 32px rgba(0, 0, 0, 0.42),
+      inset 0 1px 0 rgba(160, 232, 255, 0.16);
+    color: #EBF6FF;
+    overflow: hidden;
+  }
+  .hud-panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 16px;
+    right: 16px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.55), transparent);
+    pointer-events: none;
+    z-index: 2;
+  }
+  .hud-panel::after {
+    content: none;
+  }
+
+  .hud-panel-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: linear-gradient(90deg, rgba(0, 152, 255, 0.24) 0%, transparent 90%);
+    border-bottom: 1px solid rgba(110, 200, 255, 0.12);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #F4FBFF;
+  }
+
+  .hud-title-trapezoid {
+    position: relative;
+    background: linear-gradient(180deg, rgba(14, 72, 138, 0.92) 0%, rgba(5, 28, 60, 0.96) 100%);
+    clip-path: polygon(0 0, 100% 0, 92% 100%, 8% 100%);
+    box-shadow: 0 8px 28px rgba(0, 180, 255, 0.35), inset 0 -10px 22px rgba(0, 212, 255, 0.18);
+  }
+
+  .hud-nav-btn {
+    position: relative;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: #A2C7E8;
+    border: none;
+    background: transparent;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .hud-nav-btn:hover {
+    color: #FFFFFF;
+    background: rgba(0, 180, 255, 0.14);
+  }
+  .hud-nav-btn-active {
+    color: #FFFFFF;
+    background: linear-gradient(180deg, rgba(0, 175, 255, 0.34) 0%, rgba(0, 95, 195, 0.38) 100%);
+    box-shadow: 0 0 18px rgba(0, 212, 255, 0.28), inset 0 1px 0 rgba(160, 232, 255, 0.25);
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.55);
+  }
+
+  .hud-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #DCF2FF;
+    background: rgba(8, 34, 68, 0.84);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(110, 200, 255, 0.20);
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .hud-pill:hover {
+    color: #FFFFFF;
+    background: rgba(0, 148, 255, 0.28);
+    border-color: rgba(0, 212, 255, 0.45);
+  }
+  .hud-pill-active {
+    color: #031526;
+    background: linear-gradient(180deg, #4CE4FF 0%, #00B4E6 100%);
+    border-color: transparent;
+    font-weight: 700;
+    box-shadow: 0 0 18px rgba(0, 212, 255, 0.45);
+  }
+
+  /* 复用现有组件时的柔和深蓝自适应主题（去除硬边框堆叠） */
+  .hud-light-bridge {
+    background: transparent;
+    color: #E8F4FF;
+    border-radius: 8px;
+  }
+  .hud-light-bridge .bg-white,
+  .hud-light-bridge [class*="bg-white/"],
+  .hud-light-bridge .bg-\[\#FFFFFF\],
+  .hud-light-bridge [class*="bg-[#FFFFFF]/"] {
+    background-color: rgba(10, 36, 68, 0.56) !important;
+  }
+  .hud-light-bridge .bg-\[\#F8FAFC\],
+  .hud-light-bridge [class*="bg-[#F8FAFC]/"],
+  .hud-light-bridge .bg-\[\#EEF2F6\],
+  .hud-light-bridge .bg-\[\#E5EAF1\],
+  .hud-light-bridge .bg-\[\#F2F5F9\] {
+    background-color: rgba(6, 24, 48, 0.52) !important;
+  }
+  .hud-light-bridge .border-\[\#D9E1EA\],
+  .hud-light-bridge .border-\[\#B7C3D0\],
+  .hud-light-bridge .border-border-subtle {
+    border-color: rgba(110, 200, 255, 0.12) !important;
+  }
+  .hud-light-bridge .text-\[\#182230\],
+  .hud-light-bridge .text-\[\#1F2937\],
+  .hud-light-bridge .text-\[\#111827\],
+  .hud-light-bridge .text-\[\#344054\],
+  .hud-light-bridge .text-gray-900,
+  .hud-light-bridge .text-gray-800 {
+    color: #E8F4FF !important;
+  }
+  .hud-light-bridge .text-\[\#667085\],
+  .hud-light-bridge [class*="text-[#667085]/"],
+  .hud-light-bridge .text-\[\#475467\] {
+    color: #8BB3D6 !important;
+  }
+  .hud-light-bridge input,
+  .hud-light-bridge textarea,
+  .hud-light-bridge select {
+    background-color: rgba(4, 18, 38, 0.9) !important;
+    color: #E8F4FF !important;
+    border-color: rgba(0, 212, 255, 0.3) !important;
+  }
+  .hud-light-bridge input::placeholder,
+  .hud-light-bridge textarea::placeholder {
+    color: #5E87B0 !important;
+  }
+  .hud-light-bridge button[class*="bg-[#1F2937]"] {
+    background: linear-gradient(180deg, #00B8E6 0%, #0077B6 100%) !important;
+    border-color: #7CEBFF !important;
+    color: #FFFFFF !important;
+  }
+  .hud-light-bridge [class*="bg-[#E7F7EF]"] {
+    background-color: rgba(16, 232, 150, 0.16) !important;
+    border-color: rgba(16, 232, 150, 0.35) !important;
+  }
+  .hud-light-bridge .text-\[\#087443\] {
+    color: #10E896 !important;
+  }
+  .hud-light-bridge .text-\[\#B42318\] {
+    color: #FF6B6B !important;
+  }
+  .hud-light-bridge .text-\[\#B54708\],
+  .hud-light-bridge .text-\[\#C99A2E\] {
+    color: #FFAE33 !important;
+  }
+  .hud-light-bridge .hover\:bg-\[\#FFFFFF\]:hover,
+  .hud-light-bridge .hover\:bg-\[\#F8FAFC\]:hover,
+  .hud-light-bridge .hover\:bg-\[\#EEF2F6\]:hover {
+    background-color: rgba(0, 148, 255, 0.22) !important;
+  }
+
+  .hud-grid-bg {
+    background-image:
+      linear-gradient(rgba(0, 180, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 180, 255, 0.05) 1px, transparent 1px);
+    background-size: 36px 36px;
   }
 
   .industrial-slider {
@@ -115,7 +311,7 @@
 }
 
 /* 骨架屏 shimmer — 全局复用，避免每个组件重复定义 */
-@keyframes hive-skeleton-shimmer {
+@keyframes sm-skeleton-shimmer {
   0% { background-position: 200% 0; }
   100% { background-position: -200% 0; }
 }

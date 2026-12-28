@@ -77,16 +77,16 @@ export function exportOBJ(
   const obj: string[] = [];
   const mtl: string[] = [];
 
-  obj.push('# HIVE Digital Twin - OBJ Export');
+  obj.push('# Smart Mine Safety Monitoring System - OBJ Export');
   obj.push(`# Scenario: ${scenario}`);
   obj.push(`# Exported: ${new Date().toISOString()}`);
   obj.push(`# Fractures: ${fractures.length}`);
   obj.push(`# Robots: ${robots?.filter((r) => r.status !== 'offline').length ?? 0}`);
-  obj.push('mtllib hive_export.mtl');
+  obj.push('mtllib smart_mine_export.mtl');
   obj.push('');
 
   // MTL definitions
-  mtl.push('# HIVE Digital Twin - Material Library');
+  mtl.push('# Smart Mine Safety Monitoring System - Material Library');
   mtl.push('# Exported: ' + new Date().toISOString());
   mtl.push('');
   mtl.push('newmtl mat_fracture_main');
@@ -159,9 +159,9 @@ export function exportOBJ(
   const ts = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
 
   // Download OBJ
-  downloadBlob(new Blob([objText], { type: 'text/plain' }), `HIVE-Mesh-${scenario}-${ts}.obj`);
+  downloadBlob(new Blob([objText], { type: 'text/plain' }), `SmartMine-Mesh-${scenario}-${ts}.obj`);
   // Download MTL
-  downloadBlob(new Blob([mtlText], { type: 'text/plain' }), `HIVE-Mesh-${scenario}-${ts}.mtl`);
+  downloadBlob(new Blob([mtlText], { type: 'text/plain' }), `SmartMine-Mesh-${scenario}-${ts}.mtl`);
 }
 
 function geometryToOBJData(geo: THREE.BufferGeometry): OBJMeshData {

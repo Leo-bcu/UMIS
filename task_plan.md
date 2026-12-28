@@ -1,6 +1,8 @@
-# HIVE 90+ Product Development Plan
+# 智慧矿山安全监测系统 90+ 产品开发计划
 
-Goal: Continue HIVE from the completed Phase 1 safety cognition MVP toward a 90+ international industrial-grade product.
+> **归档说明（2026-12-28）**：本文件为 2026 年 6 月（旧名 `HIVE`、多场景阶段）的研发记录。当前产品已收敛为单场景「智慧矿山安全监测系统」（仅保留 `coal` / 煤矿瓦斯巡测场景，`dataSource = 'fracture'`）。
+
+Goal: Continue advancing the Smart Mine Safety Monitoring System from the completed Phase 1 safety cognition MVP toward a 90+ international industrial-grade product.
 
 ## Phases
 

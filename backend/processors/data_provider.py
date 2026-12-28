@@ -28,30 +28,6 @@ SCENARIO_PARAMS = {
         "rock_strength_range": (20, 60),
         "humidity_range": (60, 95),
     },
-    "gold": {
-        "name": "金矿井下",
-        "ch4_range": (0.01, 0.5),
-        "co_range": (0, 10),
-        "h2s_range": (0, 5),
-        "temp_range": (25, 45),
-        "stress_range": (15, 45),
-        "permeability_range": (0.001, 0.5),
-        "aperture_range": (10, 80),
-        "rock_strength_range": (80, 180),
-        "humidity_range": (50, 80),
-    },
-    "oil": {
-        "name": "油气储层",
-        "ch4_range": (0.5, 15),
-        "co_range": (0, 5),
-        "h2s_range": (0, 50),
-        "temp_range": (40, 90),
-        "stress_range": (20, 60),
-        "permeability_range": (0.1, 100),
-        "aperture_range": (20, 200),
-        "rock_strength_range": (30, 120),
-        "humidity_range": (10, 40),
-    },
 }
 
 

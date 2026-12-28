@@ -1,4 +1,4 @@
-# HIVE 场景包与客户定制展示接入规范
+# 智慧矿山安全监测系统 场景包与客户定制展示接入规范
 
 > **文档级别**：强制规范（Mandatory）
 >
@@ -19,7 +19,7 @@
 
 ## 1. 目标
 
-HIVE 新增客户或行业场景时，必须按“场景包（Scene Pack）+ 客户展示包（Customer Presentation Pack）”接入。
+智慧矿山安全监测系统新增客户或行业场景时，必须按“场景包（Scene Pack）+ 客户展示包（Customer Presentation Pack）”接入。
 
 目标不是把前端组件复制一套，也不是在各个面板里手填数字，而是：
 
@@ -35,7 +35,7 @@ HIVE 新增客户或行业场景时，必须按“场景包（Scene Pack）+ 客
 
 ### 2.1 场景包 Scene Pack
 
-场景包描述“这个行业/工况是什么”。例如：煤矿裂缝、金矿采区、油气储层、油气管线、核反应堆管道、炼化设备、地下暗流。
+场景包描述“这个行业/工况是什么”。当前项目聚焦煤矿瓦斯（`coal`）场景。
 
 必须包含：
 
@@ -319,7 +319,7 @@ interface HiveCustomerPresentationPack {
 npm test
 npm run lint
 npm run build:check
-HIVE_UI_BASE_URL=http://127.0.0.1:5177/ node scripts/ui-regression.mjs
+SMART_MINE_UI_BASE_URL=http://127.0.0.1:5177/ node scripts/ui-regression.mjs
 ```
 
 ---
@@ -364,7 +364,7 @@ HIVE_UI_BASE_URL=http://127.0.0.1:5177/ node scripts/ui-regression.mjs
 
 ## 9. 当前系统成熟度
 
-当前 HIVE 已具备场景包化基础：
+当前智慧矿山安全监测系统已具备场景包化基础：
 
 - 统一 mock/source-first 数据集已经存在。
 - normalizer 已支持字段漂移、单位/枚举/缺省容错。
@@ -402,7 +402,7 @@ HIVE_UI_BASE_URL=http://127.0.0.1:5177/ node scripts/ui-regression.mjs
 npm test
 npm run lint
 npm run build:check
-HIVE_UI_BASE_URL=http://127.0.0.1:5177/ node scripts/ui-regression.mjs
+SMART_MINE_UI_BASE_URL=http://127.0.0.1:5177/ node scripts/ui-regression.mjs
 ```
 
 如果只修改文档，可以不跑 UI regression，但必须说明本次没有改动运行时代码。

@@ -145,11 +145,11 @@ export const SCENE_TOOLS = [
     type: 'function' as const,
     function: {
       name: 'switch_scenario',
-      description: '切换行业场景（煤矿瓦斯/金矿/油气储层/小口径管道/核反应堆/化工密闭空间/地下暗流）。',
+      description: '切换行业场景（煤矿瓦斯）。',
       parameters: {
         type: 'object',
         properties: {
-          scenario: { type: 'string', enum: ['coal', 'gold', 'oil', 'pipeline', 'nuclear', 'refinery', 'underground'], description: '场景类型' },
+          scenario: { type: 'string', enum: ['coal'], description: '场景类型' },
         },
         required: ['scenario'],
       },
@@ -303,32 +303,14 @@ export function buildSceneContext(
 ): string {
   const scenarioNames: Record<ScenarioType, string> = {
     coal: '煤矿',
-    gold: '金矿',
-    oil: '油气',
-    pipeline: '小口径管道',
-    nuclear: '核反应堆',
-    refinery: '化工密闭空间',
-    underground: '地下暗流',
   };
 
   const sensorKey: Record<ScenarioType, keyof SensorReading> = {
     coal: 'ch4_pct',
-    gold: 'stress_mpa',
-    oil: 'permeability_md',
-    pipeline: 'rock_strength_mpa',
-    nuclear: 'ch4_pct',
-    refinery: 'h2s_ppm',
-    underground: 'permeability_md',
   };
 
   const sensorLabel: Record<ScenarioType, string> = {
     coal: 'CH4浓度(%)',
-    gold: '应力(MPa)',
-    oil: '渗透率(mD)',
-    pipeline: '壁厚损失(%)',
-    nuclear: '剂量率(mSv/h)',
-    refinery: 'H2S浓度(ppm)',
-    underground: '流速(m/s)',
   };
 
   const key = sensorKey[scenario];
@@ -337,12 +319,6 @@ export function buildSceneContext(
   // 场景特定的报警阈值标签
   const thresholdLabelMap: Record<ScenarioType, string> = {
     coal: `瓦斯报警阈值：${gasThreshold}%`,
-    gold: `微震预警阈值：15 次/h`,
-    oil: `孔隙压力预警：30 MPa`,
-    pipeline: `壁厚损失阈值：20%`,
-    nuclear: `剂量率控制阈值：25 mSv/h`,
-    refinery: `H2S 报警阈值：50 ppm`,
-    underground: `流速异常阈值：3.0 m/s`,
   };
 
   // 找出最危险的节点（按场景关键传感器排序）
@@ -363,26 +339,10 @@ export function buildSceneContext(
   );
 
   // 按危险度排序
-  const sorted = [...allNodes].sort((a, b) => {
-    if (scenario === 'coal') return b.ch4 - a.ch4;
-    if (scenario === 'gold') return b.stress - a.stress;
-    if (scenario === 'pipeline') return b.value - a.value;
-    if (scenario === 'nuclear') return b.ch4 - a.ch4;
-    if (scenario === 'refinery') return b.value - a.value; // 按 H2S 排序
-    // oil / underground 按渗透率/流速排序
-    return b.permeability - a.permeability;
-  });
+  const sorted = [...allNodes].sort((a, b) => b.ch4 - a.ch4);
 
   const top5 = sorted.slice(0, 5);
-  const overThreshold = allNodes.filter((n) => {
-    if (scenario === 'coal') return n.ch4 > gasThreshold;
-    if (scenario === 'gold') return n.stress > 15;
-    if (scenario === 'pipeline') return n.value > 20;
-    if (scenario === 'nuclear') return n.ch4 > 25;
-    if (scenario === 'refinery') return n.value > 50; // H2S >50ppm
-    if (scenario === 'underground') return n.permeability > 3.0; // 流速 >3.0 m/s
-    return n.permeability > 1.0; // oil
-  });
+  const overThreshold = allNodes.filter((n) => n.ch4 > gasThreshold);
 
   const fractureSummary = fractures
     .slice(0, 8)
@@ -391,23 +351,13 @@ export function buildSceneContext(
         f.nodes.length > 0
           ? (f.nodes.reduce((sum, n) => sum + sensorValue(n.sensors, key), 0) / f.nodes.length).toFixed(2)
           : 'N/A';
-      const isPipeMode = scenario === 'pipeline' || scenario === 'nuclear' || scenario === 'refinery';
-  const geomLabel = isPipeMode ? '壁厚' : '开度';
-  const geomUnit = isPipeMode ? 'mm' : 'µm';
-  const geomVal = isPipeMode ? (f.aperture_um / 1000).toFixed(1) : f.aperture_um.toString();
-  return `  - ${f.id} (${f.name}): 类型=${f.type}, 长度=${f.length.toFixed(1)}m, ${geomLabel}=${geomVal}${geomUnit}, 节点${f.nodes.length}个, 均值${label}=${avgSensor}`;
+      return `  - ${f.id} (${f.name}): 类型=${f.type}, 长度=${f.length.toFixed(1)}m, 开度=${f.aperture_um.toString()}µm, 节点${f.nodes.length}个, 均值${label}=${avgSensor}`;
     })
     .join('\n');
 
   // 场景特定的 TOP5 节点辅助参数描述
   const auxDescMap: Record<ScenarioType, (n: typeof top5[0]) => string> = {
     coal: (n) => `CH₄=${n.ch4}%, CO=${n.ch4}ppm, 温度=${n.temp}°C, 井下压力=${n.stress}MPa, 风流=${n.waterPressure}MPa, 采样密度=${n.permeability}mD`,
-    gold: (n) => `微震=${n.microseismic}次/h, 温度=${n.temp}°C, 应力=${n.stress}MPa, 渗透率=${n.permeability}mD`,
-    oil: (n) => `孔隙压力=${n.waterPressure}MPa, 温度=${n.temp}°C, 渗透率=${n.permeability}mD`,
-    pipeline: (n) => `壁厚损失=${n.value.toFixed(1)}%, 温度=${n.temp}°C, 压力=${n.stress}MPa, 腐蚀=${n.permeability.toFixed(2)}mm/yr`,
-    nuclear: (n) => `剂量率=${n.ch4}mSv/h, 疲劳=${(n.waterPressure).toFixed(0)}%, FAC=${n.permeability}mm/yr, 振动=${n.microseismic}mm/s, 温度=${n.temp}°C`,
-    refinery: (n) => `H2S=${n.value.toFixed(0)}ppm, LEL=${n.ch4.toFixed(1)}%LEL, 温度=${n.temp}°C, O2=${n.stress}MPa`,
-    underground: (n) => `流速=${n.permeability}m/s, 温度=${n.temp}°C, 水压=${n.waterPressure}MPa, 渗透率=${n.permeability}mD`,
   };
 
   const topPoints = top5
@@ -421,7 +371,7 @@ export function buildSceneContext(
 
 ### 场景：${scenarioNames[scenario]}
 ### ${thresholdLabelMap[scenario]}
-### 裂缝/管道总数：${fractures.length} 条
+### 裂缝总数：${fractures.length} 条
 ### 超阈值节点：${overThreshold.length} 个
 
 ### 裂缝概览（前8条）

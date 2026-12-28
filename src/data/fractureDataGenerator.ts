@@ -17,7 +17,7 @@
 import type { Fracture, SensorReading, ScenarioType } from '../types';
 import { seedScenarioAnomalies } from './anomalySeeding';
 
-type GeologicalScenario = 'coal' | 'gold' | 'oil';
+type GeologicalScenario = 'coal';
 
 // 随机工具
 const rand = (min: number, max: number) => min + Math.random() * (max - min);
@@ -25,8 +25,7 @@ const randInt = (min: number, max: number) => Math.floor(rand(min, max + 1));
 const pick = <T>(arr: T[]): T => arr[Math.floor(Math.random() * arr.length)];
 const randRange = (range: readonly [number, number]) => rand(range[0], range[1]);
 const randIntRange = (range: readonly [number, number]) => randInt(range[0], range[1]);
-const toGeologicalScenario = (scenario: ScenarioType): GeologicalScenario =>
-  scenario === 'gold' || scenario === 'oil' ? scenario : 'coal';
+const toGeologicalScenario = (_scenario: ScenarioType): GeologicalScenario => 'coal';
 const clamp = (value: number, min: number, max: number): number => Math.max(min, Math.min(max, value));
 
 function dedupePath(points: [number, number, number][]): [number, number, number][] {
@@ -57,48 +56,6 @@ const SCENARIO_RANGES: Record<GeologicalScenario, Record<string, readonly [numbe
     acoustic_emission_mv: [0, 5000],
     humidity_pct: [40, 95],
     fracture_aperture_um: [38, 68],
-  },
-  gold: {
-    stress_mpa: [8, 35],
-    stress_sigma1: [12, 30],
-    stress_sigma2: [8, 20],
-    stress_sigma3: [6, 15],
-    temperature_c: [25, 50],
-    displacement_mm: [0, 12],
-    microseismic_count: [0, 30],
-    acoustic_emission_mv: [0, 8000],
-    permeability_md: [0.001, 2.0],
-    rock_strength_mpa: [30, 120],
-    fracture_aperture_um: [20, 55],
-    humidity_pct: [35, 85],
-    water_pressure_mpa: [0.2, 5.0],
-    ch4_pct: [0, 0.1],
-    co_ppm: [0, 2],
-    h2s_ppm: [0, 1],
-  },
-  oil: {
-    pore_pressure_mpa: [5, 35],
-    permeability_md: [0.01, 100],
-    porosity_pct: [2, 25],
-    fracture_aperture_um: [10, 300],
-    temperature_c: [30, 90],
-    stress_mpa: [10, 45],
-    stress_sigma1: [15, 40],
-    stress_sigma2: [10, 25],
-    stress_sigma3: [8, 18],
-    fluid_ph: [5.5, 8.5],
-    salinity_ppm: [5000, 80000],
-    gas_oil_ratio: [100, 5000],
-    water_saturation_pct: [10, 60],
-    humidity_pct: [20, 70],
-    ch4_pct: [0, 0.1],
-    co_ppm: [0, 2],
-    h2s_ppm: [0, 5],
-    water_pressure_mpa: [2, 30],
-    microseismic_count: [0, 5],
-    acoustic_emission_mv: [0, 500],
-    displacement_mm: [0, 2],
-    rock_strength_mpa: [20, 80],
   },
 };
 
@@ -600,14 +557,8 @@ export function generateFractureNetwork(scenario: ScenarioType): Fracture[] {
   if (cache[scenario]) return cache[scenario]!;
   const geologicalScenario = toGeologicalScenario(scenario);
 
-  let fractures: Fracture[];
-
   // 煤矿：矿坑腔体 + 约1m巷道连通 + 矿坑内壁裂隙
-  if (geologicalScenario === 'coal') {
-    fractures = generateCoalWorkings();
-  } else {
-    fractures = generateDefaultFractureNetwork(geologicalScenario);
-  }
+  let fractures = generateCoalWorkings();
 
   // === 分配机器人到裂缝节点 ===
   assignRobotsToNodes(fractures);
@@ -616,41 +567,9 @@ export function generateFractureNetwork(scenario: ScenarioType): Fracture[] {
   // 收集所有节点位置供外部使用
   cachedNodePositions = fractures.flatMap((f) => f.nodes.map((n) => n.position));
   // 收集所有路径点（更密集，供机器人精确部署在裂缝线上）
-  cachedPathPoints = geologicalScenario === 'coal'
-    ? [...fractures.flatMap((f) => f.path), ...coalDeploymentPathPoints]
-    : fractures.flatMap((f) => f.path);
+  cachedPathPoints = [...fractures.flatMap((f) => f.path), ...coalDeploymentPathPoints];
 
   cache[scenario] = fractures;
-  return fractures;
-}
-
-/** 默认裂缝网络（金矿/油气：主裂缝从地表向下延伸，分支从主裂缝分叉） */
-function generateDefaultFractureNetwork(geologicalScenario: GeologicalScenario): Fracture[] {
-  const fractures: Fracture[] = [];
-  // 每个裂缝入口在地表的不同XZ位置，方向总体向下
-  const surfaceEntries: { origin: [number, number, number]; dirInward: [number, number, number] }[] = [
-    { origin: [-35, 18, -20], dirInward: [0.3, -1, 0.2] },
-    { origin: [10, 19, -15], dirInward: [-0.2, -1, -0.1] },
-    { origin: [-10, 20, 20], dirInward: [0.1, -1, -0.3] },
-    { origin: [30, 18, 5], dirInward: [-0.3, -1, 0.1] },
-    { origin: [-40, 19, 10], dirInward: [0.2, -1, -0.2] },
-    { origin: [20, 20, -30], dirInward: [-0.1, -1, 0.3] },
-  ];
-
-  for (let i = 0; i < surfaceEntries.length; i++) {
-    const { origin, dirInward } = surfaceEntries[i];
-    const path = generateSurfacePath(origin, dirInward, rand(25, 65), rand(0.3, 1.2));
-    fractures.push(buildFracture(i, path, geologicalScenario, true, null));
-  }
-
-  // === 12 条分支裂缝：从主裂缝的测点分叉 ===
-  for (let i = 0; i < 12; i++) {
-    const parent = pick(fractures.slice(0, 6));
-    const branchOrigin = pick(parent.nodes).position;
-    const path = generateBranchPath(branchOrigin as [number, number, number], rand(5, 25), rand(0.3, 1.0));
-    fractures.push(buildFracture(6 + i, path, geologicalScenario, false, parent.id));
-  }
-
   return fractures;
 }
 
@@ -707,7 +626,7 @@ export function getScenarioSensorSummary(scenario: ScenarioType): string {
     .filter(([k]) => ranges[k])
     .map(([k, label]) => `- ${label}: ${ranges[k][0]} ~ ${ranges[k][1]}`);
 
-  return `当前场景类型: ${scenario === 'coal' ? '煤矿' : scenario === 'gold' ? '金矿' : '油气'}\n传感器参数范围:\n${lines.join('\n')}`;
+  return `当前场景类型: 煤矿\n传感器参数范围:\n${lines.join('\n')}`;
 }
 
 export { SCENARIO_RANGES };

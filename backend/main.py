@@ -20,9 +20,9 @@ import subprocess
 import tempfile
 import os
 import numpy as np
-from typing import List, Optional
+from typing import List, Literal, Optional
 from pathlib import Path
-from fastapi import FastAPI, UploadFile, File, Query, HTTPException
+from fastapi import FastAPI, UploadFile, File, Query, HTTPException, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
@@ -57,6 +57,13 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+def coal_scenario(scenario: str = Query("coal")) -> str:
+    """scenario 参数仅接受 coal。"""
+    if scenario != "coal":
+        raise HTTPException(400, "仅支持 scenario=coal")
+    return scenario
+
+
 # 初始化处理器
 pc_processor = PointCloudProcessor()
 slam_adapter = SlamAdapter()
@@ -79,9 +86,9 @@ else:
 # ====================================================================
 
 @app.get("/api/fractures")
-async def get_fractures(scenario: str = Query("coal")):
+async def get_fractures(scenario: str = Depends(coal_scenario)):
     """
-    GET /api/fractures?scenario=coal|gold|oil
+    GET /api/fractures?scenario=coal
     返回 Fracture[] — 裂缝网络数据
 
     优先返回真实数据（通过点云处理管线上传的），
@@ -94,7 +101,7 @@ async def get_fractures(scenario: str = Query("coal")):
 
 
 @app.get("/api/fractures/{fracture_id}")
-async def get_fracture_by_id(fracture_id: str, scenario: str = Query("coal")):
+async def get_fracture_by_id(fracture_id: str, scenario: str = Depends(coal_scenario)):
     """GET /api/fractures/:id — 单条裂缝详情"""
     real = data_store.get_fractures(scenario)
     fractures = real if real else generate_fractures(scenario)
@@ -105,7 +112,7 @@ async def get_fracture_by_id(fracture_id: str, scenario: str = Query("coal")):
 
 
 @app.get("/api/scene/nodes")
-async def get_scene_nodes(scenario: str = Query("coal")):
+async def get_scene_nodes(scenario: str = Depends(coal_scenario)):
     """GET /api/scene/nodes → SceneNode[]"""
     return generate_scene_nodes(scenario)
 
@@ -120,7 +127,7 @@ async def get_scene_geometry():
 
 
 @app.get("/api/scene/stats")
-async def get_scene_stats_endpoint(scenario: str = Query("coal")):
+async def get_scene_stats_endpoint(scenario: str = Depends(coal_scenario)):
     """GET /api/scene/stats → SceneStats"""
     return get_scene_stats(scenario)
 
@@ -145,16 +152,6 @@ async def get_robots(
     return robots
 
 
-@app.get("/api/robots/{robot_id}")
-async def get_robot_by_id(robot_id: str):
-    """GET /api/robots/:id → Robot"""
-    robots = generate_robots()
-    for r in robots:
-        if r["id"] == robot_id:
-            return r
-    raise HTTPException(404, f"机器人 {robot_id} 不存在")
-
-
 @app.get("/api/robots/stats")
 async def get_robot_stats():
     """GET /api/robots/stats → RobotFleetStats"""
@@ -171,8 +168,18 @@ async def get_robot_stats():
     }
 
 
+@app.get("/api/robots/{robot_id}")
+async def get_robot_by_id(robot_id: str):
+    """GET /api/robots/:id → Robot"""
+    robots = generate_robots()
+    for r in robots:
+        if r["id"] == robot_id:
+            return r
+    raise HTTPException(404, f"机器人 {robot_id} 不存在")
+
+
 @app.get("/api/pois")
-async def get_pois(scenario: str = Query("coal")):
+async def get_pois(scenario: str = Depends(coal_scenario)):
     """GET /api/pois → POI[]"""
     return generate_pois(scenario)
 
@@ -191,7 +198,7 @@ async def health():
     """健康检查"""
     return {
         "status": "ok",
-        "service": "HIVE-backend",
+        "service": "smart-mine-safety-backend",
         "version": "2.0.0",
         "open3d_available": pc_processor.o3d is not None,
         "has_real_data": data_store.has_real_data,
@@ -216,7 +223,7 @@ class RegisterRequest(BaseModel):
 
 class FractureRequest(BaseModel):
     points: List[List[float]]
-    scenario: str = "coal"
+    scenario: Literal["coal"] = "coal"
     voxel_size: float = 0.05
     poisson_depth: int = 8
 

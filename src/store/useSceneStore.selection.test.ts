@@ -32,13 +32,13 @@ const reading: SensorReading = {
 function robot(id = 'R-083'): Robot {
   return {
     id,
-    model: 'floatwalker',
+    model: 'tracked',
     status: 'online',
     position: [1, -2, 3],
     battery: 86,
     meshRole: 'edge',
     meshConnected: true,
-    task: '暗流通道巡检',
+    task: '巷道巡检',
     depth: 245,
     signalStrength: -70,
     sensors: { ch4: 0.2, temperature: 24, humidity: 82 },
@@ -186,7 +186,7 @@ describe('useSceneStore selection handoff', () => {
     resetSelection();
     seedCrossSceneEvidence();
 
-    useSceneStore.getState().setScenario('pipeline');
+    useSceneStore.getState().setScenario('coal');
 
     assertCrossSceneEvidenceCleared();
   });
@@ -195,7 +195,7 @@ describe('useSceneStore selection handoff', () => {
     resetSelection();
     seedCrossSceneEvidence();
 
-    useSceneStore.getState().setDataSource('nuclear');
+    useSceneStore.getState().setDataSource('fracture');
 
     assertCrossSceneEvidenceCleared();
   });

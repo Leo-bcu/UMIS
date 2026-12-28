@@ -69,6 +69,16 @@ export function MonitorFleet() {
   const { data: stats } = useMonitorStats(dataSource, scenario);
   const { data: monitors, loading, total } = useFilteredMonitors(filter, dataSource, scenario);
   const locale = useSceneStore((s) => s.locale);
+  const selectedMonitor = useSceneStore((s) => s.selectedMonitor);
+  const openMonitorDetail = useSceneStore((s) => s.openMonitorDetail);
+  const flyTo = useSceneStore((s) => s.flyTo);
+  const highlightWithTimer = useSceneStore((s) => s.highlightWithTimer);
+
+  const handleSelectMonitor = (monitor: Monitor) => {
+    openMonitorDetail(monitor);
+    flyTo({ position: monitor.position, region: `monitor-${monitor.id}`, zoom: 'close' });
+    highlightWithTimer(monitor.position, monitor.coverageRadius, 4000);
+  };
 
   const STAT_ITEMS = [
     { label: locale === 'zh-CN' ? '在线' : 'Online', value: stats?.online ?? 0, color: '#00FF66' },
@@ -110,7 +120,15 @@ export function MonitorFleet() {
           </div>
           <div className="text-[9px] text-[#667085]/50 text-center">{loading ? (locale === 'zh-CN' ? '加载中...' : 'Loading...') : (locale === 'zh-CN' ? `显示 ${monitors.length} / ${total} 个` : `Showing ${monitors.length} / ${total}`)}</div>
           <div className="max-h-[240px] overflow-y-auto space-y-1 pr-0.5 custom-scroll">
-            {monitors.map((monitor) => <MonitorCard key={monitor.id} monitor={monitor} isFocused={false} onClick={() => undefined} locale={locale} />)}
+            {monitors.map((monitor) => (
+              <MonitorCard
+                key={monitor.id}
+                monitor={monitor}
+                isFocused={selectedMonitor?.id === monitor.id}
+                onClick={() => handleSelectMonitor(monitor)}
+                locale={locale}
+              />
+            ))}
             {!loading && monitors.length === 0 && <div className="text-[10px] text-[#667085]/40 text-center py-4">{locale === 'zh-CN' ? '无匹配监控器' : 'No matching monitors'}</div>}
           </div>
         </CardContent>

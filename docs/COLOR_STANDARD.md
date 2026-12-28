@@ -11,24 +11,18 @@
 
 1. **所有 3D 渲染颜色必须引用 `src/lib/sceneColors.ts` 中的常量**，禁止在组件中硬编码十六进制色值。
 2. 本标准基于以下工业/国家标准：
-   - ANSI/ASME A13.1-2015 — 管道流体识别色
    - DZ/T 0179-2025 — 地质图用色标准（国标）
    - GB/T 958-2015 — 区域地质图图例
-   - IS 2379 — 管道流体识别色（印度标准，分类最细）
    - Turbo Colormap — 科学可视化通用数据色图
 3. 色彩分为四大体系：**结构身份色**、**科学数据色**、**状态色**、**交互色**。
 
 ---
 
-## 二、五大模拟场景着色映射
+## 二、场景着色映射
 
-| 模拟数据 | 场景 | 结构色来源 | 管道/通道渲染 | 岩体渲染 |
-|---------|------|-----------|-------------|---------|
-| 一·地下裂缝 | coal / gold / oil | `GEO_IDENTITY` | `FractureSurface` (vertexColors) | `GEO_IDENTITY.sedimentary` |
-| 二·油气管线 | pipeline | `PIPE_IDENTITY.flammable` | `PipeMesh` (flat color) | 不渲染岩体 |
-| 三·核反应堆 | nuclear | `NUCLEAR_IDENTITY` | `PipeMesh` (flat color) | `ReactorContainment` |
-| 四·炼油化工 | refinery | `PIPE_IDENTITY.hotAlloy` | `PipeMesh` (flat color) | 不渲染岩体 |
-| 五·地下暗流 | underground | `GEO_IDENTITY.groundwater` | `UndergroundChannelMesh` (vertexColors) | `GEO_IDENTITY.deepRock` |
+| 模拟数据 | 场景 | 结构色来源 | 裂缝渲染 | 岩体渲染 |
+|---------|------|-----------|---------|---------|
+| 煤矿瓦斯裂缝 | coal | `GEO_IDENTITY` | `FractureSurface` (vertexColors) | `GEO_IDENTITY.sedimentary` |
 
 ---
 
@@ -61,20 +55,7 @@
 | `ROBOT_STATUS.error` | `#FF3333` 红 | 故障 |
 | `ROBOT_STATUS.maintenance` | `#4DA6FF` 蓝 | 维护中 |
 
-### 3.4 管道身份色 `PIPE_IDENTITY`（ANSI/ASME A13.1 + IS 2379）
-
-| 常量 | 色值 | 标准依据 | 介质 |
-|------|------|---------|------|
-| `PIPE_IDENTITY.water` | `#006B3F` 绿 | ANSI 绿 | 冷却水/给水 |
-| `PIPE_IDENTITY.flammable` | `#6B4A2B` 棕 | ANSI 棕 | 原油/天然气/柴油 |
-| `PIPE_IDENTITY.toxic` | `#FF8200` 橙 | ANSI 橙 | H₂S/酸/碱 |
-| `PIPE_IDENTITY.fireProtect` | `#C8102E` 红 | ANSI 红 | 消防水/泡沫 |
-| `PIPE_IDENTITY.compressed` | `#007BA7` 蓝 | ANSI 蓝 | 压缩气体/仪表风 |
-| `PIPE_IDENTITY.steam` | `#B0B8C0` 银灰 | BS 1710 | 蒸汽 |
-| `PIPE_IDENTITY.stainless` | `#4499AA` 青灰 | 工业惯例 | 核反应堆一回路 |
-| `PIPE_IDENTITY.hotAlloy` | `#CC8844` 琥珀 | 行业惯例 | 高温炉管 |
-
-### 3.5 地质身份色 `GEO_IDENTITY`（DZ/T 0179 + GB/T 958）
+### 3.4 地质身份色 `GEO_IDENTITY`（DZ/T 0179 + GB/T 958）
 
 | 常量 | 色值 | 含义 |
 |------|------|------|
@@ -84,22 +65,10 @@
 | `GEO_IDENTITY.metamorphic` | `#5A6B5A` | 变质岩 |
 | `GEO_IDENTITY.deepRock` | `#3A3028` | 深部岩体 |
 | `GEO_IDENTITY.basement` | `#2A2218` | 基岩/基底 |
-| `GEO_IDENTITY.groundwater` | `#1A5588` | 地下水/暗流 |
-| `GEO_IDENTITY.waterGlow` | `#22AACC` | 暗流流光效 |
 | `GEO_IDENTITY.fault` | `#8B2020` | 断层/裂缝 |
 | `GEO_IDENTITY.vein` | `#8B7355` | 矿脉 |
 
-### 3.6 核设施身份色 `NUCLEAR_IDENTITY`
-
-| 常量 | 色值 | 含义 |
-|------|------|------|
-| `NUCLEAR_IDENTITY.containment` | `#8A8A8A` | 安全壳混凝土 |
-| `NUCLEAR_IDENTITY.rpv` | `#555566` | 反应堆压力容器 |
-| `NUCLEAR_IDENTITY.sg` | `#666677` | 蒸汽发生器 |
-| `NUCLEAR_IDENTITY.rcp` | `#777788` | 主泵 |
-| `NUCLEAR_IDENTITY.prz` | `#888899` | 稳压器 |
-
-### 3.7 科学数据色 — Turbo Colormap `valueToColor()`
+### 3.5 科学数据色 — Turbo Colormap `valueToColor()`
 
 ```
 低值 → 蓝(#1199E6) → 青(#11CC99) → 绿(#44DD66) → 黄(#FFDD33) → 红(#FF2211) ← 高值
@@ -115,26 +84,11 @@
 
 | 常量 | 色值 | 场景 |
 |------|------|------|
-| `ENTRANCE.pipe` | `#FF6600` 橙 | 管道入口 |
-| `ENTRANCE.underground` | `#22AACC` 水蓝 | 地下暗流入口 |
 | `ENTRANCE.fracture` | `#FFE600` 黄 | 裂缝入口 |
 
 ---
 
-## 五、地下暗流通道可见性规则
-
-地下暗流通道嵌在半透明深色岩体内部，必须遵守以下规则确保远视角可见性：
-
-1. **通道材质**：使用 `meshStandardMaterial`（**禁止使用 `meshPhysicalMaterial` 的 `transmission`**）
-   - 原因：`transmission` 需要环境贴图(Environment Map)，无环境贴图时会导致通道变黑
-2. **基础自发光**：通道默认 `emissive = GEO_IDENTITY.waterGlow`，`emissiveIntensity >= 0.2`
-   - 确保远视角下通道自发光可见，不被暗色岩体吞没
-3. **岩体外壳透明度**：地下场景外层岩壳 `opacity <= 0.5`（不得高于 0.5）
-4. **渲染顺序**：通道 `renderOrder = 2`，岩体 `renderOrder = 0`
-
----
-
-## 六、编码规范
+## 五、编码规范
 
 1. **禁止**在 `.tsx` 组件中出现硬编码十六进制颜色（如 `color="#3A3028"`）
 2. 所有颜色必须从 `src/lib/sceneColors.ts` 导入常量

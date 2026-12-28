@@ -36,8 +36,7 @@ interface AuditOptions {
   };
 }
 
-const INDUSTRIAL_SCENARIOS = new Set<ScenarioType>(['pipeline', 'nuclear', 'refinery']);
-const NATURAL_SCENARIOS = new Set<ScenarioType>(['coal', 'gold', 'oil', 'underground']);
+const NATURAL_SCENARIOS = new Set<ScenarioType>(['coal']);
 
 function dist(a: Pt3, b: Pt3): number {
   return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
@@ -45,18 +44,6 @@ function dist(a: Pt3, b: Pt3): number {
 
 function sub(a: Pt3, b: Pt3): Pt3 {
   return [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
-}
-
-function vectorLength(v: Pt3): number {
-  return Math.hypot(v[0], v[1], v[2]);
-}
-
-function angleDeg(a: Pt3, b: Pt3): number {
-  const la = vectorLength(a);
-  const lb = vectorLength(b);
-  if (la < 1e-6 || lb < 1e-6) return 180;
-  const cos = Math.max(-1, Math.min(1, (a[0] * b[0] + a[1] * b[1] + a[2] * b[2]) / (la * lb)));
-  return Math.acos(cos) * 180 / Math.PI;
 }
 
 function pointSegmentDistance(p: Pt3, a: Pt3, b: Pt3): number {
@@ -91,82 +78,16 @@ function inBounds(point: Pt3, options: AuditOptions): boolean {
     && point[2] >= options.bounds.z[0] && point[2] <= options.bounds.z[1];
 }
 
-function scenarioAuditOptions(scenario: ScenarioType): AuditOptions {
-  if (scenario === 'pipeline') {
-    return {
-      endpointTolerance: 0.35,
-      nodeTolerance: 0.2,
-      minAngleDeg: 42,
-      requireBranchAttachment: true,
-      bounds: { x: [-50, 75], y: [-12, 22], z: [-45, 45] },
-      allowSurfaceEntry: (p) => p[1] >= 17,
-      allowTerminalEndpoint: (_p, f, endpoint) =>
-        endpoint === 'end' && (f.name.includes('盲端') || f.name.includes('出口') || f.name.includes('排放') || f.name.includes('总管')),
-    };
-  }
-  if (scenario === 'nuclear') {
-    return {
-      endpointTolerance: 0.75,
-      nodeTolerance: 0.25,
-      minAngleDeg: 35,
-      requireBranchAttachment: false,
-      bounds: { x: [-32, 32], y: [-22, 12], z: [-32, 32] },
-      allowSurfaceEntry: () => false,
-      allowTerminalEndpoint: (_p, f) =>
-        f.name.includes('主蒸汽') || f.name.includes('主给水') || f.name.includes('SG汽侧出口') || f.name.includes('给水→SG冷侧')
-        || f.name.includes('卸压') || f.name.includes('喷雾')
-        || f.name.includes('安注') || f.name.includes('CVCS') || f.name.includes('CCWS') || f.name.includes('排污')
-        || f.name.includes('蓄压') || f.name.includes('RHR'),
-    };
-  }
-  if (scenario === 'refinery') {
-    return {
-      endpointTolerance: 0.75,
-      nodeTolerance: 0.25,
-      minAngleDeg: 35,
-      requireBranchAttachment: false,
-      bounds: { x: [-42, 32], y: [-16, 38], z: [-18, 18] },
-      allowSurfaceEntry: () => false,
-      allowTerminalEndpoint: (_p, f) =>
-        f.name.includes('出口') || f.name.includes('排放') || f.name.includes('人孔') || f.name.includes('侧线')
-        || f.name.includes('检修入口') || f.name.includes('回流') || f.name.includes('入口集合管')
-        || f.name.includes('内壁段') || f.name.includes('罐内空间') || f.name.includes('罐内通道')
-        || f.name.includes('顶部集合') || f.name.includes('反应釜') || f.name.includes('通道-') || f.name.includes('跨层通道')
-        || f.name.includes('集合总管') || f.name.includes('集合管') || f.name.includes('分配管'),
-    };
-  }
-  if (scenario === 'underground') {
-    return {
-      endpointTolerance: 1.1,
-      nodeTolerance: 0.3,
-      requireBranchAttachment: true,
-      bounds: { x: [-65, 65], y: [-68, 6], z: [-55, 55] },
-      allowSurfaceEntry: (p, f) => f.type === 'main' && p[1] >= -4,
-      allowTerminalEndpoint: (_p, f, endpoint) =>
-        endpoint === 'end' && (f.name.includes('盲端') || f.name.includes('支流') || f.name.includes('主干')),
-    };
-  }
-  if (scenario === 'coal') {
-    return {
-      endpointTolerance: 1.4,
-      nodeTolerance: 0.35,
-      requireBranchAttachment: true,
-      bounds: { x: [-58, 58], y: [-60, 14], z: [-48, 48] },
-      allowSurfaceEntry: (p, f) => (f.type === 'main' && p[1] >= 8) || (f.morphology === 'tunnel' && p[1] >= 8),
-      allowTerminalEndpoint: (_p, f, endpoint) =>
-        endpoint === 'end'
-        && (f.name.includes('盲巷') || f.name.includes('盲端') || f.name.includes('排水硐室') || f.name.includes('注浆孔') || f.name.includes('采空区边界')),
-      cavityAttachExtra: 2.0,
-    };
-  }
+function scenarioAuditOptions(_scenario: ScenarioType): AuditOptions {
   return {
     endpointTolerance: 1.4,
     nodeTolerance: 0.35,
     requireBranchAttachment: true,
-    bounds: { x: [-58, 58], y: [-21, 21], z: [-48, 48] },
-    allowSurfaceEntry: (p, f) => (f.type === 'main' && p[1] >= 17) || (f.morphology === 'tunnel' && p[1] >= 15),
-    allowTerminalEndpoint: (_p, f, endpoint) => endpoint === 'end' && f.type === 'main',
-    // 煤矿巷道端点贴附腔体用更大容差（腔体半径 + 余量）
+    bounds: { x: [-58, 58], y: [-60, 14], z: [-48, 48] },
+    allowSurfaceEntry: (p, f) => (f.type === 'main' && p[1] >= 8) || (f.morphology === 'tunnel' && p[1] >= 8),
+    allowTerminalEndpoint: (_p, f, endpoint) =>
+      endpoint === 'end'
+      && (f.name.includes('盲巷') || f.name.includes('盲端') || f.name.includes('排水硐室') || f.name.includes('注浆孔') || f.name.includes('采空区边界')),
     cavityAttachExtra: 2.0,
   };
 }
@@ -195,17 +116,6 @@ export function auditScenarioTopology(scenario: ScenarioType, fractures: Fractur
     for (let i = 1; i < path.length; i++) {
       if (dist(path[i - 1], path[i]) < 0.05) {
         push('ZERO_LENGTH_SEGMENT', `路径点 ${i - 1}→${i} 形成近零长度段。`);
-      }
-    }
-
-    if (INDUSTRIAL_SCENARIOS.has(scenario) && options.minAngleDeg) {
-      for (let i = 1; i < path.length - 1; i++) {
-        const a = sub(path[i - 1], path[i]);
-        const b = sub(path[i + 1], path[i]);
-        const angle = angleDeg(a, b);
-        if (angle < options.minAngleDeg) {
-          push('UNREALISTIC_BEND', `路径点 ${i} 出现 ${angle.toFixed(1)}° 锐角，像折断管而不是标准弯头。`);
-        }
       }
     }
 

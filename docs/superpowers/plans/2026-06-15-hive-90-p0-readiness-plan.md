@@ -1,5 +1,7 @@
 # HIVE 90+ P0 Readiness Implementation Plan
 
+> **归档说明（2026-12-28）**：本文档为 2026-06-15（旧名 `HIVE`、多场景阶段）的历史实施计划。当前产品已收敛为「智慧矿山安全监测系统」（仅保留 `coal` / 煤矿瓦斯巡测场景）。
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Bring the demo-critical HIVE surface above the 90-point threshold by eliminating P0 risks that would undermine a customer or academic conference demonstration.

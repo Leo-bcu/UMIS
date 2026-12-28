@@ -2,10 +2,6 @@ import type { DataSourceType, Fracture, Robot, ScenarioType, SensorReading, Moni
 import type { SceneStats, RobotFleetStats, MonitorFleetStats } from '../types/api';
 import { buildSceneMetricSummary } from './sceneMetricSummary';
 import { generateFractureNetwork } from '../data/fractureDataGenerator';
-import { generatePipelineNetwork } from '../data/pipelineDataGenerator';
-import { generateNuclearNetwork } from '../data/nuclearDataGenerator';
-import { generateRefineryNetwork } from '../data/refineryDataGenerator';
-import { generateUndergroundNetwork } from '../data/undergroundDataGenerator';
 import { generateMockRobots, generateMockMonitors } from '../data/robotDataGenerator';
 import { generateMockAlerts, type AlertEvent } from '../data/alertDataGenerator';
 import { sanitizeSensorReading } from '../lib/sensorSanitizer';
@@ -33,20 +29,8 @@ export interface SceneDataset {
 
 const datasetCache = new Map<string, SceneDataset>();
 
-function getFractures(dataSource: DataSourceType, scenario: ScenarioType): Fracture[] {
-  switch (dataSource) {
-    case 'pipeline':
-      return generatePipelineNetwork();
-    case 'nuclear':
-      return generateNuclearNetwork();
-    case 'refinery':
-      return generateRefineryNetwork();
-    case 'underground':
-      return generateUndergroundNetwork();
-    case 'fracture':
-    default:
-      return generateFractureNetwork(scenario);
-  }
+function getFractures(_dataSource: DataSourceType, scenario: ScenarioType): Fracture[] {
+  return generateFractureNetwork(scenario);
 }
 
 function sanitizeFractures(fractures: Fracture[], scenario: ScenarioType): Fracture[] {
@@ -127,7 +111,7 @@ export function buildSceneDataset(
   dataSource: DataSourceType,
   scenario: ScenarioType,
 ): SceneDataset {
-  const key = dataSource === 'fracture' ? `${dataSource}:${scenario}` : dataSource;
+  const key = `${dataSource}:${scenario}`;
   const cached = datasetCache.get(key);
   if (cached) return cached;
 

@@ -37,16 +37,10 @@ const C: Record<string, RGB> = {
 };
 const SC: Record<Robot['status'], RGB> = { online: C.green, offline: C.dim, low_battery: C.orange, error: C.red, maintenance: C.blue };
 const SL = { online: '在线', offline: '离线', low_battery: '低电量', error: '故障', maintenance: '维护中' };
-const ML = { tracked: '履带', wheeled: '轮式', climbing: '攀爬', snake: '蛇形', aerial: '飞行', spider: '蛛型', floatwalker: '浮走' };
+const ML: Record<string, string> = { tracked: '履带', wheeled: '轮式', climbing: '攀爬', snake: '蛇形', aerial: '飞行', spider: '蛛型' };
 const MS = { gateway: '网关', relay: '中继', edge: '边缘', leaf: '叶节点' };
 const SG: Record<ScenarioType, string> = {
   coal: '煤矿',
-  gold: '金矿',
-  oil: '油气',
-  pipeline: '小口径管道',
-  nuclear: '核反应堆',
-  refinery: '化工密闭空间',
-  underground: '地下暗流',
 };
 
 // ── 图片压缩 PNG → JPEG ──
@@ -128,10 +122,10 @@ export async function exportPDF(screenshotFn: (() => string | null) | null, d: R
   fillR(p, 0, 0, PW, PH, C.bg);
   fillR(p, 0, 0, PW, 5, C.yellow);
   fillR(p, MG, 18, 12, 12, C.yellow);
-  p.setTextColor(...C.bg); p.setFontSize(14); p.setFont('helvetica', 'bold'); p.text('H', MG + 3, 27);
-  p.setTextColor(...C.yellow); p.setFontSize(26); p.text('HIVE', MG + 17, 27);
+  p.setTextColor(...C.bg); p.setFontSize(14); p.setFont('helvetica', 'bold'); p.text('S', MG + 3.5, 27);
+  p.setTextColor(...C.yellow); p.setFontSize(22); p.text('SmartMine', MG + 17, 27);
   p.setFontSize(10); p.setTextColor(...C.muted); p.setFont('helvetica', 'normal');
-  p.text('群智数字孪生主控舱 | DIGITAL TWIN CONTROL CABIN', MG + 17, 33);
+  p.text('智慧矿山安全监测系统 | SMART MINE SAFETY MONITORING', MG + 17, 33);
   line(p, MG, 40, PW - MG, 40, C.line);
 
   p.setTextColor(...C.text); p.setFontSize(20); p.setFont('helvetica', 'bold');
@@ -374,8 +368,8 @@ export async function exportPDF(screenshotFn: (() => string | null) | null, d: R
     let dy = PH - 12;
     for (const ln of lines.slice(0, 2)) { p.text(ln, MG, dy); dy += 4; }
     p.setTextColor(...C.dim); p.setFont('helvetica', 'normal'); p.setFontSize(6);
-    p.text(`HIVE Digital Twin | Page ${i}/${pc}`, PW - MG - 35, PH - 5);
+    p.text(`Smart Mine Safety | Page ${i}/${pc}`, PW - MG - 40, PH - 5);
   }
 
-  p.save(`HIVE-Report-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.pdf`);
+  p.save(`SmartMine-Report-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.pdf`);
 }

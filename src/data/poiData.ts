@@ -59,7 +59,7 @@ export const poiData: POI[] = [
     position: [-40, 19, 10],
     label: '5号裂缝入口',
     type: 'crack',
-    description: 'F-005 主裂缝地表入口，HIVE 群智机器人 R-07 当前驻留探测',
+    description: 'F-005 主裂缝地表入口，井下巡检机器人 R-07 当前驻留探测',
     sensors: {
       ch4_concentration_pct: 0.6,
       temperature_celsius: 26.5,

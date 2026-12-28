@@ -22,7 +22,7 @@
 
 - **裂缝数据**：基于真实论文参数范围（如 Huang et al. 2024 的开度 38-68µm），使用 `Math.random()` 在参数区间内随机生成
 - **裂缝路径**：使用随机游走算法（Random Walk），从岩体表面向下延伸，每步叠加随机扰动
-- **传感器数值**：按场景类型（煤矿/金矿/油气）在预设范围内随机取值
+- **传感器数值**：按煤矿瓦斯（`coal`）场景在预设范围内随机取值
 - **缓存策略**：`generateFractureNetwork()` 全局缓存，首次生成后永远返回同一份数据
 
 ### 切换到真实数据
@@ -161,15 +161,13 @@ interface SensorReading {
   microseismic_count: number;     // 微震事件（次/h），>10预警，>15危险
   acoustic_emission_mv: number;   // 声发射（mV·s），>3000预警
 
-  // === 金矿场景重点 ===
-  displacement_mm: number;        // 位移（mm），>5预警
-  rock_strength_mpa: number;      // 岩体强度（MPa）
-
-  // === 油气场景重点 ===
-  pore_pressure_mpa: number;      // 孔隙压力（MPa），>30危险
-  porosity_pct: number;           // 孔隙度（%）
-  fluid_ph: number;               // 流体pH值
-  water_saturation_pct: number;   // 含水饱和度（%）
+  // === 兼容扩展字段（煤矿场景默认传0或保留底层结构） ===
+  displacement_mm: number;
+  rock_strength_mpa: number;
+  pore_pressure_mpa: number;
+  porosity_pct: number;
+  fluid_ph: number;
+  water_saturation_pct: number;
 }
 ```
 
@@ -267,7 +265,7 @@ interface SceneAction {
 | `activateTool` | 激活标注工具 | "测距" / "框选" / "剖面" |
 | `selectFracture` | 选中并聚焦裂缝 | "选中F-005" |
 | `setGasThreshold` | 设置瓦斯阈值 | "阈值调到2%" |
-| `switchScenario` | 切换场景 | "切到金矿场景" |
+| `switchScenario` | 切换场景（当前仅保留 `coal`） | "切到煤矿场景" |
 | `fitAll` | 重置视角到全景 | "全景视图" |
 | `clearMarkers` | 清除所有标记 | "清除标记" |
 
@@ -285,7 +283,7 @@ interface AIMarker {
 
 ---
 
-## 四、各场景传感器数据参数范围
+## 四、传感器数据参数范围
 
 ### 煤矿场景（coal）
 
@@ -301,30 +299,6 @@ interface AIMarker {
 | stress_mpa | MPa | 5 ~ 25 | — | — |
 | permeability_md | mD | 0.01 ~ 4.0 | — | — |
 | fracture_aperture_um | µm | 38 ~ 68 | — | — |
-
-### 金矿场景（gold）
-
-| 字段 | 单位 | 范围 | 预警阈值 | 危险阈值 |
-|------|------|------|---------|---------|
-| microseismic_count | 次/h | 0 ~ 30 | > 8 | > 15 |
-| acoustic_emission_mv | mV·s | 0 ~ 8000 | > 5000 | — |
-| displacement_mm | mm | 0 ~ 12 | > 5 | — |
-| stress_mpa | MPa | 8 ~ 35 | — | > 25 |
-| rock_strength_mpa | MPa | 30 ~ 120 | — | — |
-| permeability_md | mD | 0.001 ~ 2.0 | — | — |
-| fracture_aperture_um | µm | 20 ~ 55 | — | — |
-
-### 油气场景（oil）
-
-| 字段 | 单位 | 范围 | 预警阈值 | 危险阈值 |
-|------|------|------|---------|---------|
-| pore_pressure_mpa | MPa | 5 ~ 35 | > 20 | > 30 |
-| permeability_md | mD | 0.01 ~ 100 | — | — |
-| porosity_pct | % | 2 ~ 25 | — | — |
-| fracture_aperture_um | µm | 10 ~ 300 | — | — |
-| temperature_c | °C | 30 ~ 90 | — | — |
-| fluid_ph | — | 5.5 ~ 8.5 | — | — |
-| water_saturation_pct | % | 10 ~ 60 | — | — |
 
 ---
 
@@ -348,7 +322,7 @@ interface AIMarker {
 当 AI 对话开启时，以下场景上下文会注入到 System Prompt：
 
 ```
-- 当前场景类型：煤矿 / 金矿 / 油气
+- 当前场景类型：煤矿（coal）
 - 裂缝总数：18 条
 - 每条裂缝的：ID、名称、类型、坐标范围、传感器数值
 - 瓦斯阈值设置

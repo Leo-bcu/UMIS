@@ -1,4 +1,4 @@
-# HIVE 产品标准索引 (Product Standards Index)
+# 智慧矿山安全监测系统 产品标准索引 (Product Standards Index)
 
 > **本文件是所有产品标准、规范、强制规则的唯一入口。**
 >
@@ -20,9 +20,8 @@
 | S5 | [SCENE_PACK_STANDARD.md](./SCENE_PACK_STANDARD.md) | 场景包与客户定制展示接入规范 | 🔴 强制 | `src/lib/sceneSemantics.ts` `src/domain/sceneDataset.ts` `src/api/normalizers.ts` | 2026-06-15 |
 
 ### S1. 色彩标准摘要
-- 四大色系: 身份色(管道/岩石/核设施工业标准色) → 数据色(turbo colormap) → 状态色(红绿灯) → 交互色(黄色)
+- 四大色系: 身份色(岩石/地质色) → 数据色(turbo colormap) → 状态色(红绿灯) → 交互色(黄色)
 - 禁止组件内硬编码色值，必须从 `sceneColors.ts` 引用
-- 地下暗流通道可见性: 禁用 transmission / 必须 emissive≥0.2 / 岩体 opacity≤0.5
 
 ### S2. 导出标准摘要
 - 四大格式: PDF(管理层) / LAS 1.4(测绘工程师/Trimble) / OBJ+MTL(3D建模/3D打印) / CSV(ERP/SCADA)
@@ -75,7 +74,7 @@
 | 规则 | 出处 | 代码检查方式 |
 |------|------|-------------|
 | 3D 颜色禁止硬编码，必须引用 `sceneColors.ts` | S1 | grep `#[0-9A-Fa-f]{6}` in `src/components/scene/` |
-| 管道/裂缝/河道必须图论连通 (0 漂浮段) | 本索引 + `src/domain/topologyAudit.ts` | `node scripts/run-node-tests.mjs src/domain/topologyAudit.test.ts` |
+| 巷道/裂缝必须图论连通 (0 漂浮段) | 本索引 + `src/domain/topologyAudit.ts` | `node scripts/run-node-tests.mjs src/domain/topologyAudit.test.ts` |
 | LAS 导出必须含正确文件头和 ASPRS 分类码 | S2 | 检查 `exportLAS.ts` 输出 |
 | CSV 必须以 UTF-8 BOM 开头 | S2 | 检查 `exportCSV.ts` 输出首字节 |
 | OBJ 必须同时输出 .obj + .mtl | S2 | 检查 `exportOBJ.ts` 双文件下载 |

@@ -10,7 +10,7 @@
  *
  * 数据来源：
  *   - live 模式：后端 PotreeConverter 转换的真实点云八叉树
- *   - mock 模式：不加载无关示例点云，避免把外部 demo 当作 HIVE 证据
+ *   - mock 模式：不加载无关示例点云，避免把外部 demo 当作系统证据
  */
 
 import { useEffect, useRef, useState } from 'react';

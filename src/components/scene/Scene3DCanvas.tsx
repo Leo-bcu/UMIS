@@ -17,8 +17,6 @@ import { POIMarkers } from './POIMarkers';
 import { AIMarkers3D, AIMarkerScreenOverlay } from './AIMarkers3D';
 import { SceneErrorBoundary } from './SceneErrorBoundary';
 import { RockMass } from './RockMass';
-import { ReactorContainment } from './ReactorContainment';
-import { RefineryVessels } from './RefineryVessels';
 import { ScenarioStructureLayer, COAL_STRUCTURE_DEFINITIONS } from './ScenarioStructureLayer';
 import { FractureNetwork } from './FractureNetwork';
 import { PotreeViewer, PotreeCameraSync } from './PotreeViewer';
@@ -58,7 +56,7 @@ interface PickCandidateEventDetail {
   candidates: PickCandidate[];
 }
 
-const PICK_CANDIDATE_EVENT = 'hive:pick-candidates';
+const PICK_CANDIDATE_EVENT = 'smart-mine:pick-candidates';
 
 function asOrbitControls(value: unknown): OrbitControlsLike | null {
   if (
@@ -86,17 +84,17 @@ function DevProjectionBridge() {
     if (!import.meta.env.DEV) return;
 
     const win = window as Window & {
-      __HIVE_DEV_VIEW__?: {
+      __SMART_MINE_DEV_VIEW__?: {
         projectPoint: (point: [number, number, number]) => { x: number; y: number; visible: boolean };
       };
     };
 
-    win.__HIVE_DEV_VIEW__ = {
+    win.__SMART_MINE_DEV_VIEW__ = {
       projectPoint: (point) => projectWorldToScreen(point, camera, gl.domElement),
     };
 
     return () => {
-      delete win.__HIVE_DEV_VIEW__;
+      delete win.__SMART_MINE_DEV_VIEW__;
     };
   }, [camera, gl]);
 
@@ -189,6 +187,7 @@ export function Scene3DCanvas() {
   const clearAIMarkers = useSceneStore((s) => s.clearAIMarkers);
   const resetSceneView = useSceneStore((s) => s.resetSceneView);
   const locale = useSceneStore((s) => s.locale);
+  const activeNav = useSceneStore((s) => s.activeNav);
   const isCoalScene = dataSource === 'fracture' && scenario === 'coal';
   const initialCameraPosition: [number, number, number] = isCoalScene ? [10, -25, 74] : [30, 42, 50];
   const initialControlTarget: [number, number, number] = isCoalScene ? [6, -35, 10] : [0, 0, 0];
@@ -223,8 +222,6 @@ export function Scene3DCanvas() {
 
           {/* 岩体 + 裂缝网络 — 核心场景 */}
           <RockMass />
-          <ReactorContainment />
-          <RefineryVessels />
           <ScenarioStructureLayer />
           <FractureNetwork />
           {/* R3F 原生热力图（瓦斯/温度）— 跟随场景旋转/平移 */}
@@ -235,7 +232,7 @@ export function Scene3DCanvas() {
 
           {layers.robots && <RobotMarkers />}
           <MonitorMarkers />
-          {/* 旧 POI 数据只适合金矿/油气裂缝入口；煤矿新版使用原始巷道/机器人/测点数据表达异常。 */}
+          {/* 煤矿新版使用原始巷道/机器人/测点数据表达异常，不显示旧 POI 数据。 */}
           {layers.poi && dataSource === 'fracture' && scenario !== 'coal' && <POIMarkers />}
           <AIMarkers3D />
           <HighlightRegion />
@@ -277,50 +274,36 @@ export function Scene3DCanvas() {
 
       <OverlapPickMenu />
 
-      <AIMarkerScreenOverlay />
+      {activeNav === 'ai' && <AIMarkerScreenOverlay />}
 
       {/* 任务回放控制条 */}
       <PlaybackBar />
 
-      {/* 右下角坐标信息（替代原来的开发者标签） */}
-      <div className="absolute bottom-3 left-3 z-20 pointer-events-none">
-        <span className="text-[9px] px-1.5 py-0.5 bg-[#1A1D2A]/80 text-[#3FB950]/70 rounded border border-white/5 font-mono">
-          ● LIVE
-        </span>
-      </div>
-
-      {/* 浮动场景控制工具栏 — 右上角 */}
-      <div className="absolute top-3 right-3 z-30 flex flex-col gap-1.5">
-        <button
-          onClick={() => resetSceneView()}
-          title={locale === 'zh-CN' ? '重置视角 · 清除所有标记和高亮' : 'Reset camera and clear markers'}
-          className="flex items-center gap-1.5 px-2.5 py-1.5 text-[10px] bg-[#1A1D2A]/85 backdrop-blur-md text-[#E0E0E8] hover:text-[#FFE600] rounded-lg border border-white/10 hover:border-[#FFE600]/30 transition-all shadow-lg"
+      {/* 右上角快捷清除按钮仅在有高亮/标记时避开右侧面板显示 */}
+      {(highlightActive || aiMarkerCount > 0) && (
+        <div
+          className="absolute top-3 z-30 flex flex-col gap-1.5 transition-all duration-300"
+          style={{ right: activeNav === 'ai' ? '12px' : '316px' }}
         >
-          <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M3 12l9-9 9 9M5 10v10h14V10" />
-          </svg>
-          {locale === 'zh-CN' ? '全景' : 'Overview'}
-        </button>
-
-        {highlightActive && (
-          <button
-            onClick={() => clearHighlight()}
-            title={locale === 'zh-CN' ? '关闭高亮球体' : 'Clear highlight'}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 text-[10px] bg-[#1A1D2A]/85 backdrop-blur-md text-[#FFE600] hover:text-[#FFF] rounded-lg border border-[#FFE600]/30 hover:border-[#FFE600]/50 transition-all shadow-lg animate-fade-in"
-          >
-            <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <circle cx="12" cy="12" r="9" />
-              <path d="M9 9l6 6M15 9l-6 6" />
-            </svg>
-            {locale === 'zh-CN' ? '取消高亮' : 'Clear Highlight'}
-          </button>
-        )}
+          {highlightActive && (
+            <button
+              onClick={() => clearHighlight()}
+              title={locale === 'zh-CN' ? '关闭高亮球体' : 'Clear highlight'}
+              className="hud-pill text-[#FFAE33] border-[#FFAE33]/40 animate-fade-in"
+            >
+              <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M9 9l6 6M15 9l-6 6" />
+              </svg>
+              {locale === 'zh-CN' ? '取消高亮' : 'Clear Highlight'}
+            </button>
+          )}
 
         {aiMarkerCount > 0 && (
           <button
             onClick={() => clearAIMarkers()}
             title={locale === 'zh-CN' ? '清除AI分析标记' : 'Clear AI markers'}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 text-[10px] bg-[#1A1D2A]/85 backdrop-blur-md text-[#FF6666] hover:text-[#FF9999] rounded-lg border border-[#FF3333]/30 hover:border-[#FF3333]/50 transition-all shadow-lg animate-fade-in"
+            className="hud-pill text-[#FF6B6B] border-[#FF4D4F]/40 animate-fade-in"
           >
             <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M12 2v6m0 0l-3-3m3 3l3-3M5 14v6h14v-6M3 14h18" />
@@ -328,7 +311,8 @@ export function Scene3DCanvas() {
             {locale === 'zh-CN' ? `清除标记 (${aiMarkerCount})` : `Clear Markers (${aiMarkerCount})`}
           </button>
         )}
-      </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -421,7 +405,7 @@ function findNearestPointOnStructure(
 function findNearestRobot(
   point: [number, number, number],
   robots: Robot[],
-  maxDistance = 3.5
+  maxDistance = 1.8
 ): Robot | null {
   const maxDistanceSq = maxDistance * maxDistance;
   let best: Robot | null = null;
@@ -443,7 +427,7 @@ function findNearestRobotByScreen(
   robots: Robot[],
   camera: THREE.Camera,
   dom: HTMLCanvasElement,
-  maxDistancePx = 90,
+  maxDistancePx = 22,
 ): { robot: Robot; distanceSq: number } | null {
   const maxDistanceSq = maxDistancePx * maxDistancePx;
   let best: Robot | null = null;
@@ -467,66 +451,14 @@ function findNearestFractureSelectionByScreen(
   fractures: ReturnType<typeof useSceneStore.getState>['fractures'],
   camera: THREE.Camera,
   dom: HTMLCanvasElement,
-  maxDistancePx = 70,
+  maxDistancePx = 18,
 ): { fractureId: string; nodeId: string | null; point: [number, number, number]; distanceSq: number } | null {
-  const nodeMaxDistanceSq = Math.max(maxDistancePx, 92) ** 2;
+  const nodeMaxDistanceSq = Math.max(maxDistancePx, 24) ** 2;
   const pathMaxDistanceSq = maxDistancePx * maxDistancePx;
   let bestNode: { fractureId: string; nodeId: string; point: [number, number, number]; distanceSq: number } | null = null;
   let bestNodeSq = nodeMaxDistanceSq;
   let bestPath: { fractureId: string; nodeId: null; point: [number, number, number]; distanceSq: number } | null = null;
   let bestPathSq = pathMaxDistanceSq;
-
-  for (const monitor of monitors) {
-    const projected = projectWorldToScreen(monitor.position, camera, dom);
-    if (!projected.visible) continue;
-    const distanceSq = squaredDistance2D(screen, projected);
-    if (distanceSq > maxDistanceSq) continue;
-    candidates.push({
-      kind: 'monitor',
-      id: `monitor:${monitor.id}`,
-      label: monitor.id,
-      subtitle: monitor.task,
-      distanceSq,
-      point: monitor.position,
-      monitorId: monitor.id,
-    });
-  }
-
-  for (const structure of COAL_STRUCTURE_DEFINITIONS) {
-    let bestStructurePoint: [number, number, number] | null = null;
-    let bestStructureDistanceSq = maxDistanceSq;
-    for (let i = 0; i < structure.points.length; i += 1) {
-      const point = structure.points[i];
-      const projected = projectWorldToScreen(point, camera, dom);
-      if (!projected.visible) continue;
-      if (i === 0) {
-        const distanceSq = squaredDistance2D(screen, projected);
-        if (distanceSq <= bestStructureDistanceSq) {
-          bestStructureDistanceSq = distanceSq;
-          bestStructurePoint = point;
-        }
-        continue;
-      }
-      const prev = structure.points[i - 1];
-      const prevProjected = projectWorldToScreen(prev, camera, dom);
-      if (!prevProjected.visible) continue;
-      const distanceSq = squaredDistanceToSegment2D(screen, prevProjected, projected);
-      if (distanceSq <= bestStructureDistanceSq) {
-        bestStructureDistanceSq = distanceSq;
-        bestStructurePoint = point;
-      }
-    }
-    if (!bestStructurePoint) continue;
-    candidates.push({
-      kind: 'coalStructure',
-      id: structure.id,
-      label: structure.id,
-      subtitle: structure.name,
-      distanceSq: bestStructureDistanceSq,
-      point: bestStructurePoint,
-      coalStructureId: structure.id,
-    });
-  }
 
   for (const fracture of fractures) {
     for (const node of fracture.nodes) {
@@ -567,7 +499,7 @@ function collectPickCandidates(
   fractures: ReturnType<typeof useSceneStore.getState>['fractures'],
   camera: THREE.Camera,
   dom: HTMLCanvasElement,
-  radiusPx = 46,
+  radiusPx = 20,
 ): PickCandidate[] {
   const maxDistanceSq = radiusPx * radiusPx;
   const candidates: PickCandidate[] = [];
@@ -754,38 +686,38 @@ function OverlapPickMenu() {
   return (
     <div
       data-testid="overlap-pick-menu"
-      className="absolute z-40 w-[240px] rounded-lg border border-[#D9E1EA] bg-white shadow-xl"
+      className="absolute z-40 w-[256px] hud-panel shadow-[0_16px_42px_rgba(0,0,0,0.65)]"
       style={{ left: menu.x, top: menu.y }}
     >
-      <div className="flex items-center justify-between border-b border-[#E5EAF1] px-2.5 py-2">
-        <div className="text-[11px] font-semibold text-[#182230]">
+      <div className="flex items-center justify-between border-b border-[#6EC8FF]/16 px-3 py-2 bg-[#07244A]/65">
+        <div className="text-[12px] font-semibold text-[#F0F9FF]">
           {locale === 'zh-CN' ? '选择重叠对象' : 'Select Object'}
         </div>
         <button
           data-testid="overlap-pick-close"
-          className="rounded px-1.5 py-0.5 text-[11px] text-[#667085] hover:bg-[#F2F4F7]"
+          className="rounded px-1.5 py-0.5 text-[10px] font-mono text-[#8EB7DC] hover:bg-[#00D4FF]/20 hover:text-white transition-colors"
           onClick={() => setMenu(null)}
         >
           ESC
         </button>
       </div>
-      <div className="max-h-[176px] overflow-auto p-1.5">
+      <div className="max-h-[196px] overflow-auto p-1.5 space-y-1">
         {menu.candidates.map((candidate, index) => (
           <button
             key={candidate.id}
             data-testid={`overlap-pick-option-${index}`}
             data-pick-kind={candidate.kind}
             data-pick-id={candidate.id}
-            className="mb-1 w-full rounded-md border border-transparent px-2 py-1.5 text-left hover:border-[#C99A2E]/30 hover:bg-[#FFFAF0]"
+            className="w-full rounded-md px-2.5 py-2 text-left bg-[#061D3A]/60 hover:bg-[#00A8FF]/25 transition-colors"
             onClick={() => chooseCandidate(candidate)}
           >
-            <div className="flex items-center gap-1.5">
-              <span className="rounded bg-[#F2F4F7] px-1.5 py-0.5 text-[9px] font-semibold text-[#667085]">
+            <div className="flex items-center gap-2">
+              <span className="rounded bg-[#00D4FF]/18 px-1.5 py-0.5 text-[10px] font-semibold text-[#7CEBFF] shrink-0">
                 {candidateKindLabel(candidate.kind, locale)}
               </span>
-              <span className="truncate text-[11px] font-mono font-semibold text-[#182230]">{candidate.label}</span>
+              <span className="truncate text-[12px] font-mono font-semibold text-white">{candidate.label}</span>
             </div>
-            <div className="mt-0.5 truncate text-[9px] text-[#667085]">{candidate.subtitle}</div>
+            <div className="mt-0.5 truncate text-[10px] text-[#8EB7DC]">{candidate.subtitle}</div>
           </button>
         ))}
       </div>
@@ -803,6 +735,7 @@ function SceneSelectionController() {
   const openRobotDetail = useSceneStore((s) => s.openRobotDetail);
   const selectFracture = useSceneStore((s) => s.selectFracture);
   const selectFractureNode = useSceneStore((s) => s.selectFractureNode);
+  const selectCoalStructure = useSceneStore((s) => s.selectCoalStructure);
   const highlightWithTimer = useSceneStore((s) => s.highlightWithTimer);
   const closeRobotDetail = useSceneStore((s) => s.closeRobotDetail);
   const clearSelection = useSceneStore((s) => s.clearSelection);
@@ -832,12 +765,13 @@ function SceneSelectionController() {
       downRef.current = null;
       if (!down) return;
 
+      if (e.target !== gl.domElement) return;
       const delta = Math.hypot(e.clientX - down.x, e.clientY - down.y);
       writeDebug({
         lastUp: JSON.stringify({ x: e.clientX, y: e.clientY }),
         lastDelta: delta.toFixed(2),
       });
-      if (delta > 6) return;
+      if (delta > 4) return;
 
       const screenPoint = { x: e.clientX, y: e.clientY };
       const directHit = detail.hit;
@@ -1116,9 +1050,7 @@ function CameraFlyToHandler() {
     } else if (cameraTarget.fitAll) {
       // fitAll 但 fractures 尚未加载：按场景已知中心 + 大偏移降级（足够展示全貌）
       const fallbackCenters: Record<string, [number, number, number]> = {
-        coal: [-5, 0, -5], gold: [-5, 0, -5], oil: [-5, 0, -5],
-        pipeline: [15, 6, -8], nuclear: [0, -5, 0],
-        refinery: [-5, 12, 0], underground: [-4, -30, 4],
+        coal: [-5, 0, -5],
       };
       const fc = fallbackCenters[storeState.scenario] ?? [0, 0, 0];
       cx = fc[0]; cy = fc[1]; cz = fc[2];

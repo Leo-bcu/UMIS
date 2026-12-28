@@ -70,32 +70,6 @@ function sensor(overrides: Partial<SensorReading> = {}): SensorReading {
   };
 }
 
-function pipelineContext() {
-  const fractures: Fracture[] = [
-    {
-      id: 'P-001',
-      name: 'DN80 酸性气支线',
-      type: 'main',
-      path: [[0, 0, 0], [4, 0, 0], [8, 0, 0]],
-      length: 8,
-      aperture_um: 80,
-      porosity: 0.1,
-      fractal_dim: 1.1,
-      tortuosity: 1.05,
-      dip_angle: 0,
-      azimuth_angle: 90,
-      roughness_coeff: 0.1,
-      connectivity: 2,
-      sensorReading: sensor({ ch4_pct: 24, h2s_ppm: 120, displacement_mm: 3.5 }),
-      nodes: [
-        { id: 'P-001-N1', position: [0, 0, 0], sensors: sensor({ ch4_pct: 24 }), timestamp: 1, robotId: 'R-101' },
-      ],
-      parentFractureId: null,
-    },
-  ];
-  return { fractures, scenario: 'pipeline' as const, gasThreshold: 20 };
-}
-
 function coalContext() {
   const fractures: Fracture[] = [
     {
@@ -210,27 +184,27 @@ describe('streamChat live LLM fallback behavior', () => {
     globalThis.fetch = async () => sseResponse('好的');
 
     const response = await streamChat(
-      [{ role: 'user', content: '找出危险管段' }],
+      [{ role: 'user', content: '找出危险点位' }],
       () => undefined,
       undefined,
-      pipelineContext()
+      coalContext()
     );
 
     assert.notEqual(response.message.trim(), '好的');
-    assert.match(response.message, /危险管段|高风险|P-001/);
+    assert.match(response.message, /危险|高风险|C-001/);
     assert.ok(response.actions?.length);
   });
 
   it('keeps substantive live replies unchanged', async () => {
     installLiveSettings();
-    const liveText = '当前最高风险管段是 P-001，H₂S 与可燃气体均需要复核。';
+    const liveText = '当前最高风险巷道是 C-001，CH₄ 与 CO 均需要复核。';
     globalThis.fetch = async () => sseResponse(liveText);
 
     const response = await streamChat(
-      [{ role: 'user', content: '找出危险管段' }],
+      [{ role: 'user', content: '找出危险点位' }],
       () => undefined,
       undefined,
-      pipelineContext()
+      coalContext()
     );
 
     assert.equal(response.message, liveText);

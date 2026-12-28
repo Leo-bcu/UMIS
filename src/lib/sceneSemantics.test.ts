@@ -3,7 +3,7 @@ import { describe, it } from 'node:test';
 import { getLocalizedNetworkLabel, getLocalizedSceneObjectLabel, getLocalizedTrendLabels, getSceneSemantics, SCENE_SEMANTICS } from './sceneSemantics';
 import type { ScenarioType } from '../types';
 
-const SCENARIOS: ScenarioType[] = ['coal', 'gold', 'oil', 'pipeline', 'nuclear', 'refinery', 'underground'];
+const SCENARIOS: ScenarioType[] = ['coal'];
 
 describe('scene semantics', () => {
   it('defines trend and threshold semantics for every scenario', () => {
@@ -17,37 +17,10 @@ describe('scene semantics', () => {
     }
   });
 
-  it('keeps underground flow terminology out of fracture and CH4 defaults', () => {
-    const semantics = getSceneSemantics('underground');
-    const visibleCopy = [
-      semantics.objectLabel,
-      semantics.networkLabel,
-      semantics.regionPrefix,
-      semantics.status.overThresholdLabel,
-      semantics.threshold.label,
-      semantics.threshold.tooltip,
-      semantics.trend.primary.label,
-      semantics.trend.aux.label,
-      semantics.export.objectDescription,
-      semantics.export.sensorMatrixDescription,
-    ].join(' ');
-
-    assert.match(visibleCopy, /暗流|通道|含水层|渗透率|地温/);
-    assert.doesNotMatch(visibleCopy, /裂缝|瓦斯|CH4|CH₄|孔压/);
-  });
-
-  it('uses explicit industrial object labels in english for non-fracture scenes', () => {
-    assert.equal(getLocalizedSceneObjectLabel('pipeline', 'en-US'), 'Pipe Segment');
-    assert.equal(getLocalizedSceneObjectLabel('nuclear', 'en-US'), 'Reactor Pipe');
-    assert.equal(getLocalizedSceneObjectLabel('refinery', 'en-US'), 'Confined Space');
-    assert.equal(getLocalizedSceneObjectLabel('underground', 'en-US'), 'Underground Channel');
-  });
-
-  it('localizes network labels without mixed Chinese and English fragments', () => {
-    assert.equal(getLocalizedNetworkLabel('underground', 'en-US'), 'Underground Channel Network');
-    assert.equal(getLocalizedNetworkLabel('pipeline', 'en-US'), 'Small-Bore Pipe Network');
-    assert.equal(getLocalizedNetworkLabel('nuclear', 'en-US'), 'Reactor Piping System');
-    assert.equal(getLocalizedNetworkLabel('underground', 'zh-CN'), '地下暗流通道网络');
+  it('uses coal roadway object and network labels in english', () => {
+    assert.equal(getLocalizedSceneObjectLabel('coal', 'en-US'), 'Mine Roadway');
+    assert.equal(getLocalizedNetworkLabel('coal', 'en-US'), 'Coal-Gas Roadway Network');
+    assert.equal(getLocalizedNetworkLabel('coal', 'zh-CN'), '煤矿巷道瓦斯巡测网络');
   });
 
   it('localizes trend labels without Chinese fragments in English mode', () => {

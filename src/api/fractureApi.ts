@@ -5,7 +5,7 @@
  * Live 模式：从后端 GET /fractures?scenario= 获取
  *
  * 后端接口定义：
- *   GET /fractures?scenario=coal|gold|oil  → Fracture[]
+ *   GET /fractures?scenario=coal  → Fracture[]
  *   GET /fractures/:id                     → Fracture
  */
 
@@ -17,16 +17,12 @@ import { normalizeFractureRecord } from './normalizers';
 // Mock 实现：延迟导入，仅 mock 模式加载
 async function getMockFractures(scenario: ScenarioType): Promise<Fracture[]> {
   const { buildSceneDataset } = await import('../domain/sceneDataset');
-  const dataSource =
-    scenario === 'pipeline' || scenario === 'nuclear' || scenario === 'refinery' || scenario === 'underground'
-      ? scenario
-      : 'fracture';
-  return buildSceneDataset(dataSource, scenario).fractures;
+  return buildSceneDataset('fracture', scenario).fractures;
 }
 
 /**
  * 获取裂缝网络数据
- * GET /fractures?scenario=coal|gold|oil
+ * GET /fractures?scenario=coal
  */
 export async function fetchFractures(
   scenario: ScenarioType = 'coal',

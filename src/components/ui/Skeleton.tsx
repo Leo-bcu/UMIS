@@ -13,7 +13,7 @@ export function Skeleton({ className = '', width, height }: { className?: string
         height,
         background: 'linear-gradient(90deg, #E9EEF3 25%, #F4F7FA 50%, #E9EEF3 75%)',
         backgroundSize: '200% 100%',
-        animation: 'hive-skeleton-shimmer 1.4s ease-in-out infinite',
+        animation: 'sm-skeleton-shimmer 1.4s ease-in-out infinite',
       }}
     />
   );

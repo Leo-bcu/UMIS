@@ -210,7 +210,7 @@ function normalizeMeshRole(raw: string): MeshRole {
 
 function normalizeScenario(raw: string): ScenarioType {
   const lowered = raw.trim().toLowerCase();
-  if (['coal', 'gold', 'oil', 'pipeline', 'nuclear', 'refinery', 'underground'].includes(lowered)) return lowered as ScenarioType;
+  if (['coal'].includes(lowered)) return lowered as ScenarioType;
   return 'coal';
 }
 

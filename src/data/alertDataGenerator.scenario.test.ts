@@ -7,7 +7,7 @@ import type { Robot } from '../types';
 function robot(id: string): Robot {
   return {
     id,
-    model: 'floatwalker',
+    model: 'snake',
     status: 'online',
     position: [12, -8, -210],
     battery: 84,
@@ -35,27 +35,18 @@ function withDeterministicRandom<T>(fn: () => T): T {
   }
 }
 
-test('gold fracture scenario alerts use gold mine terminology instead of coal gas terminology', () => {
-  const alerts = withDeterministicRandom(() => generateMockAlerts([robot('R-AU-001')], 'fracture', 'gold'));
+test('coal fracture scenario alerts use coal gas terminology', () => {
+  const alerts = withDeterministicRandom(() => generateMockAlerts([robot('R-001')], 'fracture', 'coal'));
   const text = alerts.map((alert) => `${alert.title} ${alert.description}`).join('\n');
 
-  assert.match(text, /微震|岩爆|应力/);
-  assert.doesNotMatch(text, /CH₄|CH4|瓦斯/);
-});
-
-test('oil fracture scenario alerts use reservoir terminology instead of coal gas terminology', () => {
-  const alerts = withDeterministicRandom(() => generateMockAlerts([robot('R-OIL-001')], 'fracture', 'oil'));
-  const text = alerts.map((alert) => `${alert.title} ${alert.description}`).join('\n');
-
-  assert.match(text, /孔隙压力|储层|MPa/);
-  assert.doesNotMatch(text, /CH₄|CH4|瓦斯/);
+  assert.match(text, /CH₄|CH4|瓦斯/);
 });
 
 test('system startup alert reports the actual robot list size', () => {
-  const robots = generateMockRobots('pipeline', 'pipeline');
-  const alerts = withDeterministicRandom(() => generateMockAlerts(robots, 'pipeline', 'pipeline'));
+  const robots = generateMockRobots('fracture', 'coal');
+  const alerts = withDeterministicRandom(() => generateMockAlerts(robots, 'fracture', 'coal'));
   const startup = alerts.find((alert) => alert.type === 'system' && alert.title === '系统启动完成');
 
   assert.ok(startup);
-  assert.match(startup.description, new RegExp(`${robots.length} 台机器人已注册`));
+  assert.match(startup!.description, new RegExp(`${robots.length} 台机器人已注册`));
 });

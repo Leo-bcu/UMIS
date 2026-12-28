@@ -27,44 +27,8 @@ describe('summarizeRisk', () => {
     assert.ok(r.primaryMetrics.some((m) => m.over));
   });
 
-  it('gold 微震偏高+应力超限判定为非 safe', () => {
-    const r = summarizeRisk({ ...EMPTY, microseismic_count: 12, stress_sigma1: 26 }, 'gold');
-    assert.notEqual(r.level, 'safe');
-    assert.ok(r.score < 80);
-  });
-
-  it('oil 孔压正常判定非 danger', () => {
-    const r = summarizeRisk({ ...EMPTY, pore_pressure_mpa: 15, permeability_md: 1, temperature_c: 60 }, 'oil');
-    assert.notEqual(r.level, 'danger');
-    assert.ok(r.score >= 60);
-  });
-
-  it('pipeline 泄漏超标判定为 danger', () => {
-    const r = summarizeRisk({ ...EMPTY, ch4_pct: 25, h2s_ppm: 60 }, 'pipeline');
-    assert.equal(r.level, 'danger');
-    assert.ok(r.reason.includes('可燃气体'));
-  });
-
-  it('nuclear 剂量率超标判定为 danger', () => {
-    const r = summarizeRisk({ ...EMPTY, ch4_pct: 30 }, 'nuclear');
-    assert.equal(r.level, 'danger');
-    assert.ok(r.reason.includes('剂量'));
-  });
-
-  it('refinery 壁厚严重损失判定为 danger', () => {
-    const r = summarizeRisk({ ...EMPTY, rock_strength_mpa: 6 }, 'refinery');
-    assert.equal(r.level, 'danger');
-    assert.ok(r.reason.includes('壁厚'));
-  });
-
-  it('underground 渗透率极高判定为 danger', () => {
-    const r = summarizeRisk({ ...EMPTY, permeability_md: 12000, water_pressure_mpa: 9 }, 'underground');
-    assert.equal(r.level, 'danger');
-    assert.ok(r.reason.includes('渗透'));
-  });
-
   it('每个场景核心指标都返回 3 项', () => {
-    const scenarios: ScenarioType[] = ['coal', 'gold', 'oil', 'pipeline', 'nuclear', 'refinery', 'underground'];
+    const scenarios: ScenarioType[] = ['coal'];
     for (const sc of scenarios) {
       const r = summarizeRisk(EMPTY, sc);
       assert.equal(r.primaryMetrics.length, 3, `${sc} 应返回 3 个核心指标`);
@@ -73,10 +37,10 @@ describe('summarizeRisk', () => {
   });
 
   it('returns English risk reason and metric labels in English locale', () => {
-    const r = summarizeRisk({ ...EMPTY, ch4_pct: 25, h2s_ppm: 60 }, 'pipeline', 'en-US');
+    const r = summarizeRisk({ ...EMPTY, ch4_pct: 3.5, microseismic_count: 16 }, 'coal', 'en-US');
 
-    assert.equal(r.reason, 'Combustible gas is high; leak risk');
-    assert.deepEqual(r.primaryMetrics.map((m) => m.label), ['Combustible Gas', 'Wall Loss', 'H2S']);
+    assert.equal(r.reason, 'CH4 is critically high; explosion risk');
+    assert.deepEqual(r.primaryMetrics.map((m) => m.label), ['CH₄', 'Temperature', 'Microseismic']);
     assert.ok(!/[\u4e00-\u9fff]/.test(r.reason));
     assert.ok(r.primaryMetrics.every((m) => !/[\u4e00-\u9fff]/.test(m.label)));
   });
@@ -85,7 +49,7 @@ describe('summarizeRisk', () => {
     const r1 = summarizeRisk({ ...EMPTY, ch4_pct: 5, microseismic_count: 20 }, 'coal');
     assert.ok(r1.score >= 0 && r1.score <= 100);
     if (r1.score < 40) assert.equal(r1.level, 'danger');
-    const r2 = summarizeRisk(EMPTY, 'pipeline');
+    const r2 = summarizeRisk(EMPTY, 'coal');
     if (r2.score >= 80) assert.equal(r2.level, 'safe');
   });
 });

@@ -1,6 +1,6 @@
 # 数据导出合规标准文档
 
-> **适用范围**: HIVE 群智数字孪生主控舱 — 数据导出 / 交付中心 (Export Hub)
+> **适用范围**: 智慧矿山安全监测系统 — 数据导出 / 交付中心 (Export Hub)
 >
 > **强制等级**: 所有导出功能必须遵循本文档标准。PR Review 时需检查合规性。
 
@@ -21,12 +21,12 @@
 
 ### 2.1 文件头 (Public Header Block)
 
-| 字段 | 偏移 | 长度 | HIVE 取值 | 合规说明 |
+| 字段 | 偏移 | 长度 | 当前取值 | 合规说明 |
 |------|------|------|----------|---------|
 | File Signature | 0 | 4 | `LASF` | ASPRS 固定魔数 |
 | Version Major.Minor | 24-25 | 1+1 | `1.4` | LAS 1.4 标准 |
-| System Identifier | 26 | 32 | `HIVE_DIGITAL_TWIN_LIDAR` | 标识数据来源系统 |
-| Generating Software | 58 | 32 | `HIVE_EXPORT_HUB_v1.0` | 标识生成软件 |
+| System Identifier | 26 | 32 | `SMART_MINE_LIDAR` | 标识数据来源系统（与 `src/lib/exportLAS.ts` 一致） |
+| Generating Software | 58 | 32 | `SMART_MINE_EXPORT_HUB_v1.0` | 标识生成软件（与 `src/lib/exportLAS.ts` 一致） |
 | Point Data Format ID | 104 | 1 | `2` | 格式 2 = 含 RGB，无 GPS 时间 |
 | Point Data Record Length | 105 | 2 | `26` 字节 | 固定大小 |
 | Scale/Offset X/Y/Z | 131-163 | 3×8+3×8 | 自动计算 | 确保整数精度无损 |
@@ -46,7 +46,7 @@
 
 ### 2.3 ASPRS 分类码映射
 
-| 码值 | ASPRS 定义 | HIVE 数据来源 |
+| 码值 | ASPRS 定义 | 系统数据来源 |
 |------|-----------|-------------|
 | 1 | Unclassified | 体素点云原始扫描点 |
 | 2 | Ground | 主裂缝路径 (地面可见裂缝) |
@@ -68,34 +68,34 @@ CH4 浓度按 turbo colormap 映射:
 ### 3.1 文件结构
 
 ```
-HIVE-Mesh-{scenario}-{timestamp}.obj   ← 主网格文件
-HIVE-Mesh-{scenario}-{timestamp}.mtl   ← 材质库
+SmartMine-Mesh-{scenario}-{timestamp}.obj   ← 主网格文件
+SmartMine-Mesh-{scenario}-{timestamp}.mtl   ← 材质库
 ```
 
 ### 3.2 OBJ 文件头
 
 ```obj
-# HIVE Digital Twin - OBJ Export
-# Scenario: {coal|gold|oil|pipeline|nuclear|refinery|underground}
+# Smart Mine Safety Monitoring System - OBJ Export
+# Scenario: coal
 # Exported: {ISO 8601 timestamp}
 # Fractures: {count}
 # Robots: {online count}
-mtllib hive_export.mtl
+mtllib smart_mine_export.mtl
 ```
 
 ### 3.3 对象命名规范
 
 | 对象前缀 | 含义 | 材质 |
 |---------|------|------|
-| `main_fracture_{id}` | 主裂缝管道 | `mat_fracture_main` (黄 Kd 1.0 0.9 0.0) |
-| `branch_fracture_{id}` | 分支裂缝管道 | `mat_fracture_branch` (橙 Kd 1.0 0.6 0.0) |
+| `main_fracture_{id}` | 主裂缝几何体 | `mat_fracture_main` (黄 Kd 1.0 0.9 0.0) |
+| `branch_fracture_{id}` | 分支裂缝几何体 | `mat_fracture_branch` (橙 Kd 1.0 0.6 0.0) |
 | `voxel_surface` | 体素表面 | `mat_voxel` (棕 Kd 0.42 0.34 0.21) |
 | `robot_{id}` | 机器人 | `mat_robot` (绿 Kd 0.0 1.0 0.4) |
 
 ### 3.4 几何参数
 
-- 管道半径: 主缝 0.4m, 分支 0.2m
-- 管道段数: `max(8, path.length * 2)`
+- 管状半径: 主缝 0.4m, 分支 0.2m
+- 细分段数: `max(8, path.length * 2)`
 - 径向分段: 8
 - 机器人: OctahedronGeometry 半径 0.8m
 - 体素表面: 采样 2000 点, 四点四面

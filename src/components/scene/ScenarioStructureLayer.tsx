@@ -4,54 +4,8 @@ import { useLoader } from '@react-three/fiber';
 import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js';
 import { useSceneStore } from '../../store/useSceneStore';
 import { useAllRobots } from '../../hooks/useRobots';
-import { generateMockMonitors } from '../../data/robotDataGenerator';
-import type { Monitor } from '../../types';
 import { computePlaybackState } from '../../lib/playbackEngine';
-import { GEO_IDENTITY, INTERACTION, PIPE_IDENTITY, STATUS } from '../../lib/sceneColors';
-
-function TransparentShell({
-  color,
-  opacity,
-}: {
-  color: string;
-  opacity: number;
-}) {
-  return (
-    <meshStandardMaterial
-      color={color}
-      transparent
-      opacity={opacity}
-      roughness={0.88}
-      metalness={0.04}
-      side={THREE.DoubleSide}
-      depthWrite={false}
-    />
-  );
-}
-
-function HazardMarker({
-  position,
-  radius,
-  color,
-}: {
-  position: [number, number, number];
-  radius: number;
-  color: string;
-}) {
-  const ringRadius = Math.min(Math.max(radius * 0.12, 0.22), 0.48);
-  return (
-    <group position={position}>
-      <mesh rotation={[Math.PI / 2, 0, 0]} renderOrder={3}>
-        <ringGeometry args={[ringRadius * 0.78, ringRadius, 28]} />
-        <meshBasicMaterial color={color} transparent opacity={0.48} side={THREE.DoubleSide} depthWrite={false} />
-      </mesh>
-      <mesh renderOrder={3}>
-        <sphereGeometry args={[Math.max(0.12, ringRadius * 0.18), 10, 10]} />
-        <meshBasicMaterial color={color} transparent opacity={0.82} depthWrite={false} />
-      </mesh>
-    </group>
-  );
-}
+import { GEO_IDENTITY, STATUS } from '../../lib/sceneColors';
 
 function MineRoadway({
   points,
@@ -416,132 +370,10 @@ function CoalMineWorkings() {
   );
 }
 
-function GoldStopes() {
-  return (
-    <group renderOrder={1}>
-      <mesh position={[0, -2, 0]}>
-        <boxGeometry args={[100, 32, 74]} />
-        <TransparentShell color="#3A2D21" opacity={0.13} />
-      </mesh>
-      {[
-        [-34, -9, -12, 10, 28, 11],
-        [-2, -7, 3, 12, 30, 13],
-        [28, -9, 16, 9, 24, 10],
-      ].map(([x, y, z, w, h, d]) => (
-        <mesh
-          key={`${x}-${z}`}
-          position={[x, y, z]}
-          rotation={[0.08, 0, 0.05]}
-        >
-          <boxGeometry args={[w, h, d]} />
-          <TransparentShell color="#6E5133" opacity={0.12} />
-        </mesh>
-      ))}
-      <mesh position={[0, -5, 2]}>
-        <boxGeometry args={[86, 5, 10]} />
-        <TransparentShell color="#1A1D22" opacity={0.08} />
-      </mesh>
-      <HazardMarker position={[14, -2, 13]} radius={4.4} color={STATUS.caution} />
-      <HazardMarker position={[-26, -6, -12]} radius={3.2} color={STATUS.warning} />
-    </group>
-  );
-}
-
-function OilReservoirCutaway() {
-  return (
-    <group renderOrder={1}>
-      <mesh position={[0, -10, 0]}>
-        <boxGeometry args={[122, 38, 92]} />
-        <TransparentShell color="#3D2A1C" opacity={0.12} />
-      </mesh>
-      <mesh position={[0, -9, 0]} rotation={[0, 0, -0.04]}>
-        <boxGeometry args={[92, 9, 54]} />
-        <meshBasicMaterial color={GEO_IDENTITY.waterGlow} transparent opacity={0.13} depthWrite={false} />
-      </mesh>
-      <mesh position={[-5, -2, 5]} rotation={[0, 0, 0.05]}>
-        <boxGeometry args={[76, 7, 42]} />
-        <meshBasicMaterial color={PIPE_IDENTITY.flammable} transparent opacity={0.12} depthWrite={false} />
-      </mesh>
-      <HazardMarker position={[12, 4, 8]} radius={5} color={STATUS.warning} />
-      <mesh position={[-29, -4, -11]} rotation={[0, 0.25, 0]}>
-        <boxGeometry args={[18, 1.4, 30]} />
-        <meshBasicMaterial color={INTERACTION.hover} transparent opacity={0.1} depthWrite={false} />
-      </mesh>
-    </group>
-  );
-}
-
-function UndergroundAquifer() {
-  return (
-    <group renderOrder={1}>
-      <mesh position={[0, -18, 0]}>
-        <boxGeometry args={[132, 88, 112]} />
-        <TransparentShell color="#31241A" opacity={0.1} />
-      </mesh>
-      <HazardMarker position={[2, -19, -2]} radius={3.8} color={STATUS.caution} />
-    </group>
-  );
-}
-
-function MonitorRing({ monitors }: { monitors: Monitor[] }) {
-  return (
-    <group renderOrder={6}>
-      {monitors.map((monitor, index) => (
-        <group key={monitor.id} position={monitor.position}>
-          <mesh>
-            <sphereGeometry args={[0.22, 12, 12]} />
-            <meshBasicMaterial color={monitor.status === 'warning' ? STATUS.warning : STATUS.caution} transparent opacity={0.8} depthWrite={false} />
-          </mesh>
-          <mesh rotation={[Math.PI / 2, 0, 0]}>
-            <ringGeometry args={[0.45, 0.58 + (index % 3) * 0.06, 24]} />
-            <meshBasicMaterial color={monitor.status === 'online' ? STATUS.success : STATUS.warning} transparent opacity={0.35} side={THREE.DoubleSide} depthWrite={false} />
-          </mesh>
-          <mesh position={[0, 0.08, 0]}>
-            <cylinderGeometry args={[0.08, 0.1, 0.6, 10]} />
-            <meshBasicMaterial color="#CDBA8A" transparent opacity={0.9} depthWrite={false} />
-          </mesh>
-        </group>
-      ))}
-    </group>
-  );
-}
-
-function PipelineInspectionBay() {
-  return (
-    <group renderOrder={1}>
-      <mesh position={[0, -8.2, 0]}>
-        <boxGeometry args={[142, 9, 30]} />
-        <TransparentShell color="#202830" opacity={0.08} />
-      </mesh>
-      <mesh position={[-35, -4, 0]}>
-        <boxGeometry args={[18, 14, 22]} />
-        <TransparentShell color="#465565" opacity={0.12} />
-      </mesh>
-      <mesh position={[35, -4, 0]}>
-        <boxGeometry args={[18, 14, 22]} />
-        <TransparentShell color="#465565" opacity={0.1} />
-      </mesh>
-      {[-46, -23, 0, 23, 46].map((x) => (
-        <mesh key={x} position={[x, -1.5, 0]} rotation={[0, Math.PI / 2, 0]}>
-          <torusGeometry args={[1.55, 0.08, 10, 48]} />
-          <meshStandardMaterial color={PIPE_IDENTITY.hotAlloy} roughness={0.5} metalness={0.3} />
-        </mesh>
-      ))}
-      <HazardMarker position={[8, -1.5, 0.25]} radius={2.3} color={STATUS.warning} />
-      <HazardMarker position={[44, -1.2, -0.2]} radius={1.8} color={STATUS.danger} />
-    </group>
-  );
-}
-
 export function ScenarioStructureLayer() {
   const dataSource = useSceneStore((s) => s.dataSource);
   const scenario = useSceneStore((s) => s.scenario);
 
-  if (dataSource === 'nuclear' || dataSource === 'refinery') return null;
-  if (dataSource === 'pipeline') return <PipelineInspectionBay />;
-  if (dataSource === 'underground') return <UndergroundAquifer />;
   if (dataSource === 'fracture' && scenario === 'coal') return <CoalMineWorkings />;
-  if (dataSource === 'fracture' && scenario === 'gold') return <GoldStopes />;
-  if (dataSource === 'fracture' && scenario === 'oil') return <OilReservoirCutaway />;
   return null;
 }

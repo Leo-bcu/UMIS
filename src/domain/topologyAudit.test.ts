@@ -5,12 +5,6 @@ import { auditScenarioTopology } from './topologyAudit';
 
 const scenarios = [
   ['fracture', 'coal'],
-  ['fracture', 'gold'],
-  ['fracture', 'oil'],
-  ['pipeline', 'pipeline'],
-  ['nuclear', 'nuclear'],
-  ['refinery', 'refinery'],
-  ['underground', 'underground'],
 ] as const;
 
 test('all scenario networks satisfy physical topology audit', () => {

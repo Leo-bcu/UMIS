@@ -52,24 +52,20 @@ export function MonitorDetailPanel() {
   const detectedAt = currentFrame?.detectedAt ?? currentFrame?.capturedAt ?? monitor?.lastUpdate ?? Date.now();
   const detectionDurationMs = currentFrame?.detectionDurationMs ?? (currentFrame && monitor ? Math.max(0, detectedAt - currentFrame.capturedAt) : 0);
 
+  if (!monitor) return null;
 
   return (
     <ScrollArea className="h-full">
       <div className="p-3 space-y-3">
-        <div className="flex items-start justify-between gap-2">
-          <div>
-            <div className="flex items-center gap-2">
-              <Camera className="w-4 h-4 text-[#2E90FA]" />
-              <span className="text-sm font-semibold text-[#182230]">{monitor.id}</span>
-              <Badge variant="neutral" className="text-[9px]">{monitor.status}</Badge>
-            </div>
-            <div className="mt-1 text-[10px] text-[#667085]">
-              {locale === 'zh-CN' ? '监控器画面预留区' : 'Monitor preview area'}
-            </div>
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <Camera className="w-4 h-4 text-[#00D4FF] shrink-0" />
+            <span className="text-sm font-mono font-semibold text-[#182230] truncate">{monitor.id}</span>
+            <Badge variant="neutral" className="text-[9px] shrink-0">{monitor.status}</Badge>
           </div>
-          <button onClick={closeMonitorDetail} className="p-1 rounded hover:bg-[#F2F4F7]">
-            <X className="w-4 h-4 text-[#667085]" />
-          </button>
+          <span className="text-[9px] text-[#667085] shrink-0">
+            {locale === 'zh-CN' ? '实时监测节点' : 'Live Node'}
+          </span>
         </div>
 
         <div className="grid grid-cols-2 gap-2">

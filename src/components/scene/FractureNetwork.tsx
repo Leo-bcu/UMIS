@@ -2,7 +2,7 @@ import { useMemo, useState, useRef, useEffect } from 'react';
 import * as THREE from 'three';
 import { useSceneStore } from '../../store/useSceneStore';
 import type { Fracture, FractureNode, ScenarioType, SensorReading } from '../../types';
-import { SCENARIO_BASE_COLOR, STATUS, INTERACTION, ENTRANCE, GEO_IDENTITY, NUCLEAR_IDENTITY } from '../../lib/sceneColors';
+import { STATUS, INTERACTION, ENTRANCE, GEO_IDENTITY } from '../../lib/sceneColors';
 import { computePlaybackState } from '../../lib/playbackEngine';
 import { useAllRobots } from '../../hooks/useRobots';
 
@@ -74,15 +74,9 @@ function valueToColor(
 }
 
 function getSensorMetric(
-  sensors: SensorReading, scenario: string
+  sensors: SensorReading, _scenario: string
 ): { value: number; min: number; max: number; threshold?: number } {
-  if (scenario === 'coal') return { value: sensors.ch4_pct, min: 0, max: 5, threshold: 1.5 };
-  if (scenario === 'gold') return { value: sensors.microseismic_count, min: 0, max: 30, threshold: 15 };
-  if (scenario === 'pipeline') return { value: sensors.rock_strength_mpa, min: 0, max: 60, threshold: 20 };
-  if (scenario === 'nuclear') return { value: sensors.ch4_pct, min: 0, max: 100, threshold: 25 };
-  if (scenario === 'refinery') return { value: sensors.h2s_ppm, min: 0, max: 150, threshold: 50 };
-  if (scenario === 'underground') return { value: sensors.permeability_md, min: 0, max: 10000, threshold: 5000 };
-  return { value: sensors.pore_pressure_mpa, min: 5, max: 35, threshold: 30 };
+  return { value: sensors.ch4_pct, min: 0, max: 5, threshold: 1.5 };
 }
 
 export function FractureNetwork() {
@@ -105,8 +99,6 @@ export function FractureNetwork() {
 
   if (!visible || fractures.length === 0) return null;
 
-  const isPipeMode = scenario === 'pipeline' || scenario === 'nuclear' || scenario === 'refinery';
-  const isUndergroundMode = scenario === 'underground';
   const isCoalWorkings = scenario === 'coal';
 
   const renderChannel = (fracture: Fracture) => {
@@ -153,29 +145,6 @@ export function FractureNetwork() {
         />
       );
     }
-    if (isUndergroundMode) {
-      return (
-        <UndergroundChannelMesh
-          key={fracture.id}
-          fracture={fracture}
-          isSelected={isSelected}
-          isHighlighted={isHighlighted}
-          revealRatio={revealRatio}
-        />
-      );
-    }
-    if (isPipeMode) {
-      return (
-        <PipeMesh
-          key={fracture.id}
-          fracture={fracture}
-          isSelected={isSelected}
-          isHighlighted={isHighlighted}
-          scenario={scenario}
-          revealRatio={revealRatio}
-        />
-      );
-    }
     return (
       <FractureSurface
         key={fracture.id}
@@ -191,15 +160,13 @@ export function FractureNetwork() {
   return (
     <group>
       {fractures.map(renderChannel)}
-      {/* 入口标记 — 仅在真实地表/可部署入口的主管道起点显示
-          深层连通管道（如地下暗流的 Trunk3）起点在岩层深处，机器人无法从此处部署，不显示入口 */}
+      {/* 入口标记 — 仅在真实地表/可部署入口的主通道起点显示 */}
       {(() => {
         const mains = fractures.filter(f => f.type === 'main');
         if (mains.length === 0) return null;
         const startYs = mains.map(f => f.path[0][1]);
         const surfaceY = Math.max(...startYs);
         const ySpan = surfaceY - Math.min(...startYs);
-        // 阈值 = max(5, Y跨度的25%)，只有近地表的主管道起点才视为可部署入口
         const surfaceThreshold = Math.max(5, ySpan * 0.25);
         return mains
           .filter(f => f.path[0][1] >= surfaceY - surfaceThreshold)
@@ -207,11 +174,7 @@ export function FractureNetwork() {
             const revealRatio = revealRatios?.[fracture.id] ?? 1;
             if (revealRatios && revealRatio <= 0) return null;
             if (isCoalWorkings) return null;
-            return isPipeMode ? (
-              <PipeEntrance key={`entrance-${fracture.id}`} position={fracture.path[0]} name={fracture.name} />
-            ) : isUndergroundMode ? (
-              <UndergroundEntrance key={`entrance-${fracture.id}`} position={fracture.path[0]} name={fracture.name} />
-            ) : (
+            return (
               <FractureEntrance key={`entrance-${fracture.id}`} position={fracture.path[0]} name={fracture.name} />
             );
           });
@@ -294,303 +257,6 @@ function PlaybackScanPoints({ fractures, revealRatios }: { fractures: Fracture[]
       <sphereGeometry args={[0.12, 4, 4]} />
       <meshBasicMaterial color="#FFE600" transparent opacity={0.55} depthWrite={false} />
     </instancedMesh>
-  );
-}
-
-// ==================== 管道渲染 ====================
-
-/** 计算管道颜色（基于传感器数据，使用标准状态色） */
-function getPipeColor(fracture: Fracture, scenario: string): string {
-  const sr = fracture.sensorReading;
-  if (scenario === 'pipeline') {
-    if (sr.ch4_pct > 20 || sr.h2s_ppm > 50) return STATUS.danger;
-    if (sr.ch4_pct > 10 || sr.h2s_ppm > 20) return STATUS.warning;
-    if (sr.permeability_md > 0.25) return STATUS.caution;
-    return SCENARIO_BASE_COLOR.pipeline;
-  }
-  if (scenario === 'nuclear') {
-    if (sr.ch4_pct > 25 || sr.h2s_ppm > 5) return STATUS.danger;
-    if (sr.ch4_pct > 10 || sr.h2s_ppm > 2) return STATUS.warning;
-    if (sr.permeability_md > 0.1) return STATUS.caution;
-    return SCENARIO_BASE_COLOR.nuclear;
-  }
-  if (scenario === 'refinery') {
-    if (sr.ch4_pct > 20 || sr.rock_strength_mpa > 5 || sr.acoustic_emission_mv > 2000) return STATUS.danger;
-    if (sr.ch4_pct > 10 || sr.rock_strength_mpa > 3 || sr.acoustic_emission_mv > 1000) return STATUS.warning;
-    if (sr.permeability_md > 0.3 || sr.humidity_pct < 70) return STATUS.caution;
-    return SCENARIO_BASE_COLOR.refinery;
-  }
-  if (scenario === 'underground') {
-    if (sr.permeability_md > 5000 || sr.temperature_c > 90) return STATUS.danger;
-    if (sr.permeability_md > 2000 || sr.temperature_c > 70) return STATUS.warning;
-    if (sr.permeability_md > 500 || sr.temperature_c > 50) return STATUS.safe;
-    return SCENARIO_BASE_COLOR.underground;
-  }
-  return SCENARIO_BASE_COLOR.pipeline;
-}
-
-/** 3D 管道渲染 — TubeGeometry，管径基于 porosity（实际管径 m） */
-function PipeMesh({
-  fracture,
-  isSelected,
-  isHighlighted,
-  scenario,
-  revealRatio = 1,
-}: {
-  fracture: Fracture;
-  isSelected: boolean;
-  isHighlighted: boolean | null;
-  scenario: ScenarioType;
-  revealRatio?: number;
-}) {
-  const [hovered, setHovered] = useState(false);
-
-  const { tubeGeo, hitGeo, joints } = useMemo(() => {
-    const allPoints = fracture.path.map((p) => new THREE.Vector3(...p));
-    if (allPoints.length < 2) {
-      return {
-        tubeGeo: null as THREE.TubeGeometry | null,
-        hitGeo: null as THREE.TubeGeometry | null,
-        joints: [] as { pos: THREE.Vector3; r: number }[],
-      };
-    }
-
-    // 回放揭示：截断路径到已发现部分
-    const cutCount = Math.max(2, Math.ceil(allPoints.length * revealRatio));
-    const points = allPoints.slice(0, cutCount);
-
-    const curve = new THREE.CatmullRomCurve3(points);
-    // porosity 存储真实管径(m)。3D 演示层需要按场景压缩比例，避免大口径设备把内部测点/机器人完全遮挡。
-    const diameter = fracture.porosity;
-    const baseR =
-      scenario === 'refinery'
-        ? Math.min(0.42, Math.max(0.12, diameter * 0.18))
-        : Math.max(0.2, diameter * 1.1);
-    const radius = fracture.type === 'main' ? baseR : baseR * (scenario === 'refinery' ? 0.75 : 0.6);
-    const segments = Math.max(16, Math.min(60, points.length * 2));
-    const geo = new THREE.TubeGeometry(curve, segments, radius, 14, false);
-    const hit = new THREE.TubeGeometry(curve, segments, Math.max(radius * 2.2, scenario === 'refinery' ? 0.35 : 0.7), 10, false);
-
-    // 球形接头（管端连接点）— 替代法兰环，使管道看起来像有连接节点而非封堵
-    const jointR = scenario === 'refinery' ? radius * 0.72 : radius * 1.3;
-    const joints = [
-      { pos: points[0], r: jointR },
-      { pos: points[points.length - 1], r: jointR },
-    ];
-    return { tubeGeo: geo, hitGeo: hit, joints };
-  }, [fracture, revealRatio, scenario]);
-
-  if (!tubeGeo || !hitGeo) return null;
-
-  const baseColor = getPipeColor(fracture, scenario);
-  const inRegion = isHighlighted === true;
-  const filtered = isHighlighted !== null;
-
-  const opacity = filtered ? (inRegion ? 0.95 : 0.15) : (isSelected ? 0.95 : hovered ? 0.85 : scenario === 'refinery' ? 0.58 : 0.75);
-  const emissive = isSelected ? INTERACTION.selected : hovered ? INTERACTION.hover : (filtered && inRegion) ? INTERACTION.selected : '#000000';
-  const emissiveIntensity = isSelected ? 0.3 : hovered ? 0.15 : (filtered && inRegion) ? 0.25 : 0;
-  const jointColor = isSelected || hovered ? INTERACTION.selected : scenario === 'refinery' ? '#D8B45A' : NUCLEAR_IDENTITY.sg;
-  const jointOpacity = scenario === 'refinery' ? Math.min(0.72, opacity + 0.08) : opacity;
-
-  return (
-    <group
-      onPointerOver={() => setHovered(true)}
-      onPointerOut={() => setHovered(false)}
-    >
-      {/* 管体 */}
-      <mesh geometry={tubeGeo} userData={{ selectableKind: 'fracture', fractureId: fracture.id, nodeId: null }}>
-        <meshStandardMaterial
-          color={baseColor}
-          transparent
-          opacity={opacity}
-          emissive={emissive}
-          emissiveIntensity={emissiveIntensity}
-          roughness={0.45}
-          metalness={0.65}
-          depthWrite={opacity > 0.5}
-        />
-      </mesh>
-      <mesh geometry={hitGeo} userData={{ selectableKind: 'fracture', fractureId: fracture.id, nodeId: null }}>
-        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
-      </mesh>
-      {/* 球形接头（管端连接节点） */}
-      {joints.map((j, i) => (
-        <mesh key={`joint-${i}`} position={j.pos} userData={{ selectableKind: 'fracture', fractureId: fracture.id, nodeId: null }}>
-          <sphereGeometry args={[j.r, 12, 10]} />
-          <meshStandardMaterial color={jointColor} roughness={0.5} metalness={scenario === 'refinery' ? 0.25 : 0.7} transparent opacity={jointOpacity} depthWrite={false} />
-        </mesh>
-      ))}
-    </group>
-  );
-}
-
-/** 管道入口标记 — 红色法兰+标签 */
-function PipeEntrance({ position, name: _name }: { position: [number, number, number]; name: string }) {
-  const [hovered, setHovered] = useState(false);
-  return (
-    <group position={position} onPointerOver={() => setHovered(true)} onPointerOut={() => setHovered(false)}>
-      <mesh rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[hovered ? 1.5 : 1.0, 0.15, 8, 20]} />
-        <meshBasicMaterial color={ENTRANCE.pipe} transparent opacity={hovered ? 0.9 : 0.5} />
-      </mesh>
-      <mesh>
-        <sphereGeometry args={[0.3, 8, 8]} />
-        <meshBasicMaterial color={ENTRANCE.pipe} />
-      </mesh>
-    </group>
-  );
-}
-
-// ==================== 地下暗流通道渲染 ====================
-
-/**
- * 地下暗流/油藏通道 — 水流/流体通道质感（非金属管道）
- *
- * 视觉特征：
- * - 半透明水流质感（非金属），蓝色/暗琥珀色
- * - 内部发光，模拟流体流动或传感器追踪
- * - 无球形接头（那看起来像管道法兰）
- * - 管径从 porosity 取值，但做额外缩放
- */
-function UndergroundChannelMesh({
-  fracture,
-  isSelected,
-  isHighlighted,
-  revealRatio = 1,
-}: {
-  fracture: Fracture;
-  isSelected: boolean;
-  isHighlighted: boolean | null;
-  revealRatio?: number;
-}) {
-  const [hovered, setHovered] = useState(false);
-
-  const { tubeGeo, hitGeo } = useMemo(() => {
-    const allPoints = fracture.path.map((p) => new THREE.Vector3(...p));
-    if (allPoints.length < 2) return { tubeGeo: null as THREE.TubeGeometry | null, hitGeo: null as THREE.TubeGeometry | null };
-
-    // 回放揭示：截断路径
-    const cutCount = Math.max(2, Math.ceil(allPoints.length * revealRatio));
-    const points = allPoints.slice(0, cutCount);
-
-    const curve = new THREE.CatmullRomCurve3(points);
-    // porosity 存储管径(m)，直接作为管半径
-    const radius = Math.max(0.05, fracture.porosity * 0.9);
-    const tubularSegments = Math.max(16, Math.min(60, points.length * 2));
-    const radialSegments = 12;
-    const geo = new THREE.TubeGeometry(curve, tubularSegments, radius, radialSegments, false);
-
-    // 顶点着色 — 沿路径渐变，基于传感器数据（渗透率）
-    const nodeSensors = fracture.nodes.map((n) => getSensorMetric(n.sensors, 'underground'));
-    const vertCount = (tubularSegments + 1) * (radialSegments + 1);
-    const colors = new Float32Array(vertCount * 3);
-    for (let i = 0; i <= tubularSegments; i++) {
-      const t = i / tubularSegments;
-      let value: number;
-      if (nodeSensors.length === 0) {
-        value = getSensorMetric(fracture.sensorReading, 'underground').value;
-      } else {
-        const idx = t * (nodeSensors.length - 1);
-        const lo = Math.floor(idx);
-        const hi = Math.min(lo + 1, nodeSensors.length - 1);
-        const frac = idx - lo;
-        value = nodeSensors[lo].value * (1 - frac) + nodeSensors[hi].value * frac;
-      }
-      const metric = nodeSensors.length > 0 ? nodeSensors[0] : getSensorMetric(fracture.sensorReading, 'underground');
-      const c = valueToColor(value, metric.min, metric.max, metric.threshold);
-      for (let j = 0; j <= radialSegments; j++) {
-        const vi = (i * (radialSegments + 1) + j) * 3;
-        colors[vi] = c.r;
-        colors[vi + 1] = c.g;
-        colors[vi + 2] = c.b;
-      }
-    }
-    geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-    const hit = new THREE.TubeGeometry(curve, tubularSegments, Math.max(radius * 2.4, 0.8), 10, false);
-
-    return { tubeGeo: geo, hitGeo: hit };
-  }, [fracture, revealRatio]);
-
-  if (!tubeGeo || !hitGeo) return null;
-
-  const glowColor = GEO_IDENTITY.waterGlow;
-
-  const inRegion = isHighlighted === true;
-  const filtered = isHighlighted !== null;
-
-  const opacity = filtered
-    ? (inRegion ? 0.85 : 0.1)
-    : (isSelected ? 0.85 : hovered ? 0.75 : 0.7);
-
-  // 基础发光 — 始终自发光，确保远视角下通道可见（不被暗色岩体吞没）
-  const emissive = isSelected
-    ? INTERACTION.selected
-    : hovered
-    ? glowColor
-    : filtered && inRegion
-    ? INTERACTION.selected
-    : filtered && !inRegion
-    ? '#000000'
-    : glowColor;
-  const emissiveIntensity = isSelected
-    ? 0.35
-    : hovered
-    ? 0.25
-    : filtered && inRegion
-    ? 0.3
-    : filtered && !inRegion
-    ? 0
-    : 0.22;
-
-  return (
-    <group onPointerOver={() => setHovered(true)} onPointerOut={() => setHovered(false)}>
-      <mesh
-        geometry={tubeGeo}
-        renderOrder={2}
-        userData={{ selectableKind: 'fracture', fractureId: fracture.id, nodeId: null }}
-      >
-        <meshStandardMaterial
-          vertexColors
-          transparent
-          opacity={opacity}
-          emissive={emissive}
-          emissiveIntensity={emissiveIntensity}
-          roughness={0.2}
-          metalness={0.0}
-          depthWrite={opacity > 0.5}
-        />
-      </mesh>
-      <mesh geometry={hitGeo} userData={{ selectableKind: 'fracture', fractureId: fracture.id, nodeId: null }}>
-        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
-      </mesh>
-    </group>
-  );
-}
-
-/** 地下暗流入口标记 — 水蓝色光圈 */
-function UndergroundEntrance({
-  position,
-  name: _name,
-}: {
-  position: [number, number, number];
-  name: string;
-}) {
-  const [hovered, setHovered] = useState(false);
-  return (
-    <group
-      position={position}
-      onPointerOver={() => setHovered(true)}
-      onPointerOut={() => setHovered(false)}
-    >
-      <mesh rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[hovered ? 1.2 : 0.8, 0.08, 8, 16]} />
-        <meshBasicMaterial color={ENTRANCE.underground} transparent opacity={hovered ? 0.9 : 0.6} />
-      </mesh>
-      <mesh>
-        <sphereGeometry args={[0.2, 8, 8]} />
-        <meshBasicMaterial color={ENTRANCE.underground} />
-      </mesh>
-    </group>
   );
 }
 
@@ -841,73 +507,37 @@ function FractureNodeMarker({
   const [hovered, setHovered] = useState(false);
 
   const color = useMemo(() => {
-    if (scenario === 'coal') {
-      const ch4 = node.sensors.ch4_pct;
-      if (ch4 > 3.0) return STATUS.danger;
-      if (ch4 > 1.5) return STATUS.warning;
-      if (ch4 > 1.0) return STATUS.caution;
-    }
-    if (scenario === 'gold') {
-      if (node.sensors.microseismic_count > 15) return STATUS.danger;
-      if (node.sensors.microseismic_count > 8) return STATUS.warning;
-    }
-    if (scenario === 'oil') {
-      if (node.sensors.pore_pressure_mpa > 30) return STATUS.danger;
-      if (node.sensors.pore_pressure_mpa > 20) return STATUS.warning;
-    }
-    if (scenario === 'pipeline') {
-      if (node.sensors.ch4_pct > 20 || node.sensors.h2s_ppm > 50) return STATUS.danger;
-      if (node.sensors.ch4_pct > 10 || node.sensors.h2s_ppm > 20) return STATUS.warning;
-    }
-    if (scenario === 'nuclear') {
-      if (node.sensors.ch4_pct > 25 || node.sensors.water_pressure_mpa > 60) return STATUS.danger;
-      if (node.sensors.ch4_pct > 10 || node.sensors.water_pressure_mpa > 40) return STATUS.warning;
-    }
-    if (scenario === 'refinery') {
-      if (node.sensors.ch4_pct > 20 || node.sensors.rock_strength_mpa > 5 || node.sensors.acoustic_emission_mv > 2000) return STATUS.danger;
-      if (node.sensors.ch4_pct > 10 || node.sensors.rock_strength_mpa > 3 || node.sensors.acoustic_emission_mv > 1000) return STATUS.warning;
-    }
-    if (scenario === 'underground') {
-      if (node.sensors.permeability_md > 5000 || node.sensors.temperature_c > 90) return STATUS.danger;
-      if (node.sensors.permeability_md > 2000 || node.sensors.temperature_c > 70) return STATUS.warning;
-      return STATUS.safe;
-    }
+    const ch4 = node.sensors.ch4_pct;
+    if (ch4 > 3.0) return STATUS.danger;
+    if (ch4 > 1.5) return STATUS.warning;
+    if (ch4 > 1.0) return STATUS.caution;
     return STATUS.safe;
-  }, [node.sensors, scenario]);
+  }, [node.sensors]);
 
   if (!node.robotId) return null;
-  const isRefinery = scenario === 'refinery';
   const nodeSeq = Number(node.id.split('-N')[1] ?? 0);
-  const isRefineryHighRisk =
-    node.sensors.ch4_pct > 10 ||
-    node.sensors.rock_strength_mpa > 3 ||
-    node.sensors.acoustic_emission_mv > 1000;
-  if (isRefinery && !isRefineryHighRisk && nodeSeq % 4 !== 0) return null;
-
   const isCoal = scenario === 'coal';
   if (isCoal) {
     const coalHighRisk = node.sensors.ch4_pct > 1.5 || node.sensors.co_ppm > 50;
     if (!coalHighRisk && nodeSeq % 5 !== 0) return null;
   }
 
-  const visibleRadius = isRefinery
-    ? (hovered ? 0.2 : 0.11)
-    : isCoal
-      ? (hovered ? 0.18 : 0.1)
-      : (hovered ? 0.55 : 0.3);
-  const hitRadius = isRefinery ? 0.45 : isCoal ? 0.36 : 0.8;
-  const pickRadius = isRefinery ? 0.62 : isCoal ? 0.5 : 1.1;
-  const opacity = isRefinery ? (isRefineryHighRisk ? 0.82 : 0.45) : isCoal ? 0.42 : 0.7;
+  const visibleRadius = isCoal
+    ? (hovered ? 0.18 : 0.1)
+    : (hovered ? 0.55 : 0.3);
+  const hitRadius = isCoal ? 0.36 : 0.8;
+  const pickRadius = isCoal ? 0.5 : 1.1;
+  const opacity = isCoal ? 0.42 : 0.7;
 
   return (
-    <group position={node.position} renderOrder={isRefinery ? 7 : 0}>
+    <group position={node.position}>
       <mesh
         userData={{ selectableKind: 'fracture', fractureId: node.id.split('-N')[0], nodeId: node.id }}
         onPointerOver={() => setHovered(true)}
         onPointerOut={() => setHovered(false)}
       >
         <sphereGeometry args={[visibleRadius, 6, 6]} />
-        <meshBasicMaterial color={color} transparent opacity={opacity} depthTest={!isRefinery} depthWrite={false} />
+        <meshBasicMaterial color={color} transparent opacity={opacity} depthWrite={false} />
       </mesh>
       <mesh userData={{ selectableKind: 'fracture', fractureId: node.id.split('-N')[0], nodeId: node.id }}>
         <sphereGeometry args={[hitRadius, 8, 8]} />

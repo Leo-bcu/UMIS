@@ -1,5 +1,7 @@
 # Project Recon Findings
 
+> **归档说明（2026-12-28）**：本文件为 2026 年 6 月项目侦察的历史快照（当时产品名为 `HIVE`，含煤矿/金矿/油气/核电/炼油/地下暗流等多场景）。当前系统已收敛为「智慧矿山安全监测系统」，仅保留 `coal`（煤矿瓦斯巡测）场景；最新规范请以 [README.md](./README.md)、[API_CONTRACT.md](./API_CONTRACT.md) 与 [docs/README.md](./docs/README.md) 为准。
+
 ## Root Snapshot
 
 - Workspace: `/Volumes/HD/robot`

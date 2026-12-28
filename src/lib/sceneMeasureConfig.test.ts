@@ -4,15 +4,13 @@ import { getLocalizedMeasureCopy } from './sceneMeasureConfig';
 
 describe('sceneMeasureConfig localization', () => {
   it('returns fully localized English copy for area and profile workflows', () => {
-    const pipeline = getLocalizedMeasureCopy('pipeline', 'en-US', 20);
-    const underground = getLocalizedMeasureCopy('underground', 'en-US', 5000);
+    const coal = getLocalizedMeasureCopy('coal', 'en-US', 1.5);
 
-    assert.equal(pipeline.profileTitle, 'Pipe cross-section');
-    assert.equal(pipeline.densityLabel, 'pipe segment density');
-    assert.equal(pipeline.secondaryLabel, 'avg corrosion rate');
-    assert.equal(underground.areaTitle, 'Underground-flow zone analysis');
-    assert.equal(underground.pointLabel, 'channel checkpoints');
-    assert.equal(underground.slopeAngleLabel, 'channel dip');
+    assert.equal(coal.areaTitle, 'Coal gas patrol analysis');
+    assert.equal(coal.profileTitle, 'Roadway cross-section');
+    assert.equal(coal.densityLabel, 'roadway density');
+    assert.equal(coal.secondaryLabel, 'avg CO');
+    assert.equal(coal.slopeAngleLabel, 'slope angle');
   });
 
   it('keeps original Chinese copy in zh locale', () => {

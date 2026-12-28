@@ -1,9 +1,9 @@
-// HIVE 全量浏览器测试 — 7场景/数据/交互/AI/导出/拓扑/UI/UX
+// 智慧矿山安全监测系统 全量浏览器测试 — 煤矿场景/数据/交互/AI/导出/拓扑/UI/UX
 // 依赖: 本地 dev server (http://127.0.0.1:5173) + playwright
 import { chromium } from 'playwright';
 
-const BASE_URL = process.env.HIVE_UI_BASE_URL || 'http://127.0.0.1:5173/';
-const SCENARIOS = ['coal', 'gold', 'oil', 'pipeline', 'nuclear', 'refinery', 'underground'];
+const BASE_URL = process.env.SMART_MINE_UI_BASE_URL || 'http://127.0.0.1:5173/';
+const SCENARIOS = ['coal'];
 
 const results = {
   summary: { total: 0, passed: 0, failed: 0, warnings: 0 },
@@ -24,12 +24,12 @@ function record(section, name, status, detail = '') {
 }
 
 async function waitDevReady(page) {
-  await page.waitForFunction(() => !!(window.__HIVE_STORE__ && window.__HIVE_TEST_API__), { timeout: 15000 });
+  await page.waitForFunction(() => !!(window.__SMART_MINE_STORE__ && window.__SMART_MINE_TEST_API__), { timeout: 15000 });
 }
 
 async function getStore(page) {
   return await page.evaluate(() => {
-    const s = window.__HIVE_STORE__?.getState();
+    const s = window.__SMART_MINE_STORE__?.getState();
     if (!s) return null;
     return {
       locale: s.locale, dataSource: s.dataSource, scenario: s.scenario,
@@ -78,7 +78,7 @@ async function checkTopology(page, scenario, fracturesCount) {
   return await page.evaluate(async ([sc]) => {
     const { auditScenarioTopology } = await import('/src/domain/topologyAudit.ts');
     const { buildSceneDataset } = await import('/src/domain/sceneDataset.ts');
-    const dataSource = ['coal', 'gold', 'oil'].includes(sc) ? 'fracture' : sc;
+    const dataSource = 'fracture';
     const d = buildSceneDataset(dataSource, sc);
     const issues = auditScenarioTopology(sc, d.fractures);
     const errors = issues.filter(i => i.severity === 'error');
@@ -87,7 +87,7 @@ async function checkTopology(page, scenario, fracturesCount) {
 }
 
 async function screenshot(page, name) {
-  const path = `/tmp/hive-test-${name}.png`;
+  const path = `/tmp/smart-mine-test-${name}.png`;
   await page.screenshot({ path, fullPage: false });
   results.screenshots.push({ name, path });
 }
@@ -121,21 +121,21 @@ async function run() {
   await screenshot(page, '00-initial');
 
   console.log('▶ 阶段 1: 语言切换 (i18n)');
-  await page.evaluate(() => window.__HIVE_STORE__.getState().setLocale('en-US'));
+  await page.evaluate(() => window.__SMART_MINE_STORE__.getState().setLocale('en-US'));
   await page.waitForTimeout(1500);
   const bodyEn = await page.locator('body').innerText();
   record('i18n', 'EN 欢迎语', bodyEn.includes('System Ready') ? 'pass' : 'fail', '');
   record('i18n', 'EN Robot Fleet', bodyEn.includes('Robot Fleet') ? 'pass' : 'fail', '');
   record('i18n', 'EN 无中文残留', !bodyEn.includes('系统就绪') ? 'pass' : 'fail', '');
-  await page.evaluate(() => window.__HIVE_STORE__.getState().setLocale('zh-CN'));
+  await page.evaluate(() => window.__SMART_MINE_STORE__.getState().setLocale('zh-CN'));
   await page.waitForTimeout(800);
 
-  console.log('▶ 阶段 2: 7 场景数据 + 语义一致性');
+  console.log('▶ 阶段 2: 煤矿场景数据 + 语义一致性');
   const scenarioData = {};
   for (const sc of SCENARIOS) {
-    const dataSource = ['coal', 'gold', 'oil'].includes(sc) ? 'fracture' : sc;
+    const dataSource = 'fracture';
     await page.evaluate(([ds, s]) => {
-      const st = window.__HIVE_STORE__.getState();
+      const st = window.__SMART_MINE_STORE__.getState();
       st.setDataSource(ds); st.setScenario(s);
       st.clearSelection();
     }, [dataSource, sc]);
@@ -165,24 +165,20 @@ async function run() {
     // 语义文本校验
     const scText = await page.locator('body').innerText();
     if (sc === 'coal') record('语义', 'coal 含 CH₄', scText.includes('CH₄') ? 'pass' : 'fail', '');
-    if (sc === 'pipeline') record('语义', 'pipeline 含管段', scText.includes('管段') || scText.includes('管道') ? 'pass' : 'fail', '');
-    if (sc === 'nuclear') record('语义', 'nuclear 含剂量/安全壳', scText.includes('剂量') || scText.includes('安全壳') ? 'pass' : 'fail', '');
-    if (sc === 'refinery') record('语义', 'refinery 含 H₂S/密闭', scText.includes('H₂S') || scText.includes('密闭') ? 'pass' : 'fail', '');
-    if (sc === 'underground') record('语义', 'underground 含渗透/暗流', scText.includes('渗透') || scText.includes('暗流') ? 'pass' : 'fail', '');
 
     await screenshot(page, `02-${sc}`);
   }
 
   console.log('▶ 阶段 3: 3D 点选 + 链路交互 (机器人/裂缝/节点)');
   for (const sc of SCENARIOS) {
-    const dataSource = ['coal', 'gold', 'oil'].includes(sc) ? 'fracture' : sc;
+    const dataSource = 'fracture';
     await page.evaluate(([ds, s]) => {
-      const st = window.__HIVE_STORE__.getState();
+      const st = window.__SMART_MINE_STORE__.getState();
       st.setDataSource(ds); st.setScenario(s); st.clearSelection();
     }, [dataSource, sc]);
     await page.waitForTimeout(2000);
 
-    const targets = await page.evaluate(async () => window.__HIVE_TEST_API__.getInteractiveTargets());
+    const targets = await page.evaluate(async () => window.__SMART_MINE_TEST_API__.getInteractiveTargets());
     const robots = targets.robots || [];
     const nodes = targets.fractureNodes || [];
 
@@ -206,7 +202,7 @@ async function run() {
     }
 
     // 关闭详情后试节点
-    await page.evaluate(() => window.__HIVE_STORE__.getState().clearSelection());
+    await page.evaluate(() => window.__SMART_MINE_STORE__.getState().clearSelection());
     await page.waitForTimeout(300);
     if (nodes.length > 0) {
       const n = nodes[0];
@@ -219,7 +215,7 @@ async function run() {
 
   console.log('▶ 阶段 4: AI 对话 (mock)');
   await page.evaluate(() => {
-    const st = window.__HIVE_STORE__.getState();
+    const st = window.__SMART_MINE_STORE__.getState();
     st.setDataSource('fracture'); st.setScenario('coal'); st.clearSelection();
   });
   await page.waitForTimeout(1500);
@@ -241,15 +237,13 @@ async function run() {
     record('AI', `mock 响应 "${r.q}"`, r.hasMsg && r.msgLen > 10 ? 'pass' : 'fail', `len=${r.msgLen}, actions=${r.actions.join(',')}`);
   }
 
-  // 多场景 AI 路由
+  // 场景 AI 路由
   const aiRoute = await page.evaluate(async () => {
     const { generateMockAIResponse } = await import('/src/lib/mockAI.ts');
     const { buildSceneDataset } = await import('/src/domain/sceneDataset.ts');
     const out = {};
     const cases = [
       ['coal', 'fracture', '哪里最危险'],
-      ['pipeline', 'pipeline', '哪里最危险'],
-      ['underground', 'underground', '水压异常'],
     ];
     for (const [sc, ds, q] of cases) {
       const d = buildSceneDataset(ds, sc);
@@ -259,17 +253,15 @@ async function run() {
     return out;
   });
   record('AI', 'coal 路由含 CH₄/瓦斯', aiRoute.coal?.snippet?.includes('CH₄') || aiRoute.coal?.snippet?.includes('瓦斯') ? 'pass' : 'warn', aiRoute.coal?.snippet);
-  record('AI', 'pipeline 路由含管段/泄漏', aiRoute.pipeline?.snippet?.includes('管') || aiRoute.pipeline?.snippet?.includes('泄漏') ? 'pass' : 'warn', aiRoute.pipeline?.snippet);
-  record('AI', 'underground 路由含水/渗透', aiRoute.underground?.snippet?.includes('水') || aiRoute.underground?.snippet?.includes('渗透') ? 'pass' : 'warn', aiRoute.underground?.snippet);
 
   console.log('▶ 阶段 5: 测量工具激活');
   for (const tool of ['distance', 'profile', 'area', 'text']) {
-    await page.evaluate((t) => window.__HIVE_STORE__.getState().setActiveTool(t), tool);
+    await page.evaluate((t) => window.__SMART_MINE_STORE__.getState().setActiveTool(t), tool);
     await page.waitForTimeout(500);
     const txt = await page.locator('body').innerText();
     const ok = /确认|重选|点击|Click|Confirm|Reselect|Enter/i.test(txt);
     record('工具', `激活 ${tool}`, ok ? 'pass' : 'warn', '');
-    await page.evaluate(() => window.__HIVE_STORE__.getState().setActiveTool('none'));
+    await page.evaluate(() => window.__SMART_MINE_STORE__.getState().setActiveTool('none'));
     await page.waitForTimeout(200);
   }
 
@@ -311,10 +303,10 @@ async function run() {
   record('角色面板', '4 角色生成', roleCheck.roles.length >= 4 ? 'pass' : 'fail', roleCheck.roles.join(','));
 
   console.log('▶ 阶段 7: 拓扑连通性 (Union-Find)');
-  for (const sc of ['coal', 'pipeline', 'nuclear', 'refinery', 'underground']) {
+  for (const sc of ['coal']) {
     const conn = await page.evaluate(async ([s]) => {
       const { buildSceneDataset } = await import('/src/domain/sceneDataset.ts');
-      const ds = ['coal', 'gold', 'oil'].includes(s) ? 'fracture' : s;
+      const ds = 'fracture';
       const d = buildSceneDataset(ds, s);
       const TOL = 1.5;
       // 采样路径点
@@ -338,7 +330,7 @@ async function run() {
 
   console.log('▶ 阶段 8: UI/UX 控件存在性');
   await page.evaluate(() => {
-    const st = window.__HIVE_STORE__.getState();
+    const st = window.__SMART_MINE_STORE__.getState();
     st.setDataSource('fracture'); st.setScenario('coal'); st.setLocale('zh-CN'); st.clearSelection();
   });
   await page.waitForTimeout(1500);
@@ -358,10 +350,10 @@ async function run() {
 
   // 图层切换
   const layerToggle = await page.evaluate(() => {
-    const st = window.__HIVE_STORE__.getState();
+    const st = window.__SMART_MINE_STORE__.getState();
     const before = st.layers.pointCloud;
     st.setLayer('pointCloud', !before);
-    const after = window.__HIVE_STORE__.getState().layers.pointCloud;
+    const after = window.__SMART_MINE_STORE__.getState().layers.pointCloud;
     st.setLayer('pointCloud', before);
     return { before, after, ok: after === !before };
   });
@@ -369,9 +361,9 @@ async function run() {
 
   // 阈值滑块
   const thresholdChange = await page.evaluate(() => {
-    const st = window.__HIVE_STORE__.getState();
+    const st = window.__SMART_MINE_STORE__.getState();
     st.setGasThreshold(3.5);
-    const v = window.__HIVE_STORE__.getState().gasThreshold;
+    const v = window.__SMART_MINE_STORE__.getState().gasThreshold;
     return v === 3.5;
   });
   record('UI/UX', '阈值调整生效', thresholdChange ? 'pass' : 'fail', '');
@@ -380,29 +372,29 @@ async function run() {
 
   console.log('▶ 阶段 9: 回放 + 重置');
   const playback = await page.evaluate(() => {
-    const st = window.__HIVE_STORE__.getState();
+    const st = window.__SMART_MINE_STORE__.getState();
     st.startPlayback();
-    const playing = window.__HIVE_STORE__.getState().isPlaying;
-    const active = window.__HIVE_STORE__.getState().playbackActive;
-    const prog = window.__HIVE_STORE__.getState().playbackProgress;
+    const playing = window.__SMART_MINE_STORE__.getState().isPlaying;
+    const active = window.__SMART_MINE_STORE__.getState().playbackActive;
+    const prog = window.__SMART_MINE_STORE__.getState().playbackProgress;
     st.stopPlayback();
     return { playing, active, prog };
   });
   record('回放', 'startPlayback', playback.playing && playback.active && playback.prog === 0 ? 'pass' : 'fail', JSON.stringify(playback));
 
   const reset = await page.evaluate(() => {
-    const st = window.__HIVE_STORE__.getState();
+    const st = window.__SMART_MINE_STORE__.getState();
     st.setAIMarkers([{ id: 'x', position: [0, 0, 0], label: 't', level: 'danger', createdAt: 0 }]);
     st.resetSceneView();
-    return window.__HIVE_STORE__.getState().aiMarkers.length;
+    return window.__SMART_MINE_STORE__.getState().aiMarkers.length;
   });
   record('回放', 'resetSceneView 清空标记', reset === 0 ? 'pass' : 'fail', `${reset} 残留`);
 
   console.log('▶ 阶段 10: 截图各场景最终态 (中/英)');
-  for (const sc of ['coal', 'pipeline', 'nuclear', 'refinery', 'underground']) {
-    const ds = ['coal', 'gold', 'oil'].includes(sc) ? 'fracture' : sc;
+  for (const sc of ['coal']) {
+    const ds = 'fracture';
     await page.evaluate(([d, s]) => {
-      const st = window.__HIVE_STORE__.getState();
+      const st = window.__SMART_MINE_STORE__.getState();
       st.setDataSource(d); st.setScenario(s); st.setLocale('zh-CN'); st.clearSelection();
     }, [ds, sc]);
     await page.waitForTimeout(2000);
@@ -412,7 +404,7 @@ async function run() {
   await browser.close();
 
   // 输出
-  console.log('\n========== HIVE 全量测试结果 ==========');
+  console.log('\n========== 智慧矿山安全监测系统 全量测试结果 ==========');
   console.log(`总计: ${results.summary.total} | ✅ 通过: ${results.summary.passed} | ❌ 失败: ${results.summary.failed} | ⚠️ 警告: ${results.summary.warnings}`);
   console.log(`\n控制台错误数: ${results.consoleErrors.length}`);
 
@@ -432,8 +424,8 @@ async function run() {
 
   // 写 JSON 报告
   const { writeFileSync } = await import('fs');
-  writeFileSync('/tmp/hive-test-report.json', JSON.stringify(results, null, 2));
-  console.log('\n报告已写入 /tmp/hive-test-report.json');
+  writeFileSync('/tmp/smart-mine-test-report.json', JSON.stringify(results, null, 2));
+  console.log('\n报告已写入 /tmp/smart-mine-test-report.json');
   console.log(`截图 ${results.screenshots.length} 张: ${results.screenshots.map(s => s.path).join(', ')}`);
 
   process.exit(results.summary.failed > 0 ? 1 : 0);

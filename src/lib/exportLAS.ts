@@ -112,12 +112,12 @@ export function buildLASBuffer(
   off = writeUint8(buf, off, 1);
   off = writeUint8(buf, off, 2);
   // System Identifier (32 bytes)
-  const sysId = 'HIVE_DIGITAL_TWIN_LIDAR';
+  const sysId = 'SMART_MINE_LIDAR';
   for (let i = 0; i < 32; i++) {
     off = writeUint8(buf, off, i < sysId.length ? sysId.charCodeAt(i) : 0);
   }
   // Generating Software (32 bytes)
-  const genSoft = 'HIVE_EXPORT_HUB_v1.0';
+  const genSoft = 'SMART_MINE_EXPORT_HUB_v1.0';
   for (let i = 0; i < 32; i++) {
     off = writeUint8(buf, off, i < genSoft.length ? genSoft.charCodeAt(i) : 0);
   }
@@ -202,7 +202,7 @@ export function exportLAS(
   const a = document.createElement('a');
   a.href = url;
   const ts = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
-  a.download = `HIVE-PointCloud-${scenario}-${ts}.las`;
+  a.download = `SmartMine-PointCloud-${scenario}-${ts}.las`;
   a.click();
   URL.revokeObjectURL(url);
 

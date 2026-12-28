@@ -10,6 +10,6 @@ describe('App dev bootstrap source', () => {
     assert.match(source, /function normalizeDevScenario/);
     assert.match(source, /scenario === 'fracture'/);
     assert.match(source, /return 'coal'/);
-    assert.match(source, /const validScenarios: ScenarioType\[] = \['coal', 'gold', 'oil', 'pipeline', 'nuclear', 'refinery', 'underground'\]/);
+    assert.match(source, /const validScenarios: ScenarioType\[] = \['coal'\]/);
   });
 });

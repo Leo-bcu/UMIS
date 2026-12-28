@@ -39,7 +39,7 @@ VITE_WS_URL=ws://host/ws  # WebSocket 实时推送地址（预留；当前 backe
 ### 1. 获取裂缝网络数据（核心接口）
 
 ```
-GET /fractures?scenario={coal|gold|oil}
+GET /fractures?scenario=coal
 ```
 
 **这是前端 3D 热力图和裂缝网络的主要数据源。**
@@ -93,18 +93,7 @@ GET /fractures?scenario={coal|gold|oil}
       "microseismic_count": 8,        // 微震事件（次/h），超过10为预警，超过15为危险
       "acoustic_emission_mv": 2500,   // 声发射（mV·s），超过3000为预警
 
-      // 金矿场景重点字段
-      "displacement_mm": 3.50,        // 位移（mm），超过5mm为预警
-      "rock_strength_mpa": 85.0,      // 岩体强度（MPa）
-
-      // 油气场景重点字段
-      "pore_pressure_mpa": 22.50,     // 孔隙压力（MPa），超过30为危险
-      "porosity_pct": 12.5,           // 孔隙度（%）
-      "fluid_ph": 7.2,                // 流体pH值
-      "water_saturation_pct": 35.0,   // 含水饱和度（%）
-
-      // 以下字段可传0
-      "water_pressure_mpa": 0,
+      // 其他兼容字段（煤矿场景可传0）
       "displacement_mm": 0,
       "rock_strength_mpa": 0,
       "pore_pressure_mpa": 0,
@@ -393,7 +382,7 @@ WS /ws
 
 ---
 
-## 各场景传感器数据字段要求
+## 传感器数据字段要求
 
 ### 煤矿场景（coal）— 重点字段
 
@@ -409,30 +398,6 @@ WS /ws
 | `stress_mpa` | number | MPa | 5 ~ 25 | — | — |
 | `permeability_md` | number | mD | 0.01 ~ 4.0 | — | — |
 | `fracture_aperture_um` | number | µm | 38 ~ 68 | — | — |
-
-### 金矿场景（gold）— 重点字段
-
-| 字段 | 类型 | 单位 | 采集范围 | 预警阈值 | 危险阈值 |
-|------|------|------|---------|---------|---------|
-| `microseismic_count` | integer | 次/h | 0 ~ 30 | > 8 | > 15 |
-| `acoustic_emission_mv` | integer | mV·s | 0 ~ 8000 | > 5000 | — |
-| `displacement_mm` | number | mm | 0 ~ 12 | > 5 | — |
-| `stress_mpa` | number | MPa | 8 ~ 35 | — | > 25 |
-| `rock_strength_mpa` | number | MPa | 30 ~ 120 | — | — |
-| `permeability_md` | number | mD | 0.001 ~ 2.0 | — | — |
-| `fracture_aperture_um` | number | µm | 20 ~ 55 | — | — |
-
-### 油气场景（oil）— 重点字段
-
-| 字段 | 类型 | 单位 | 采集范围 | 预警阈值 | 危险阈值 |
-|------|------|------|---------|---------|---------|
-| `pore_pressure_mpa` | number | MPa | 5 ~ 35 | > 20 | > 30 |
-| `permeability_md` | number | mD | 0.01 ~ 100 | — | — |
-| `porosity_pct` | number | % | 2 ~ 25 | — | — |
-| `fracture_aperture_um` | number | µm | 10 ~ 300 | — | — |
-| `temperature_c` | number | °C | 30 ~ 90 | — | — |
-| `fluid_ph` | number | — | 5.5 ~ 8.5 | — | — |
-| `water_saturation_pct` | number | % | 10 ~ 60 | — | — |
 
 ---
 

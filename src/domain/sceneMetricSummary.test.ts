@@ -26,8 +26,8 @@ const reading: SensorReading = {
   water_saturation_pct: 99,
 };
 
-function channel(id: string, permeability: number): Fracture {
-  const sensors = { ...reading, permeability_md: permeability };
+function channel(id: string, ch4: number): Fracture {
+  const sensors = { ...reading, ch4_pct: ch4 };
   return {
     id,
     name: id,
@@ -52,17 +52,14 @@ function channel(id: string, permeability: number): Fracture {
 }
 
 describe('buildSceneMetricSummary', () => {
-  it('summarizes underground scene from channel sensor readings, not CH4 defaults', () => {
-    const summary = buildSceneMetricSummary([channel('UC-1', 6200), channel('UC-2', 900)], 'underground', 5000);
+  it('summarizes coal scene from channel sensor readings', () => {
+    const summary = buildSceneMetricSummary([channel('C-1', 2.4), channel('C-2', 0.6)], 'coal', 1.5);
 
     assert.equal(summary.totalNodes, 4);
-    assert.equal(summary.primaryLabel, '渗透率');
-    assert.equal(summary.primaryUnit, 'mD');
-    assert.equal(summary.auxLabel, '水压');
-    assert.equal(summary.auxUnit, 'MPa');
-    assert.equal(summary.avgAux, 7.8);
+    assert.equal(summary.primaryLabel, 'CH₄ 浓度');
+    assert.equal(summary.primaryUnit, '%');
     assert.equal(summary.overThreshold, 2);
-    assert.ok(summary.avgPrimary > 3000);
+    assert.ok(summary.avgPrimary > 1.0);
     assert.ok(summary.avgTemperature > 70);
   });
 });

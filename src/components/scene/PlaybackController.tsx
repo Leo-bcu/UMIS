@@ -75,9 +75,12 @@ export function PlaybackBar() {
     return () => window.removeEventListener('keydown', onKey);
   }, [handleStart, isPlaying, playbackActive, progress, setPlaying]);
 
+  // 仅在激活回放时浮在底部快捷控制条上方，避免与主界面底栏重叠
+  if (!playbackActive) return null;
+
   return (
-    <div className="absolute bottom-2 left-1/2 -translate-x-1/2 z-30">
-      <div className="flex items-center gap-3 px-4 py-2.5 bg-[#0A0C14]/90 backdrop-blur-xl rounded-2xl border border-[#FFE600]/20 shadow-2xl">
+    <div className="absolute bottom-[58px] left-1/2 -translate-x-1/2 z-30">
+      <div className="flex items-center gap-3 px-4 py-2 hud-panel rounded-xl shadow-2xl">
         {/* 播放/暂停按钮 */}
         <button
           onClick={() => {

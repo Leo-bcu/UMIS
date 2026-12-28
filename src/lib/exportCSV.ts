@@ -145,7 +145,7 @@ export function exportCSV(
   const a = document.createElement('a');
   a.href = url;
   const ts = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
-  a.download = `HIVE-Sensors-${scenario}-${ts}.csv`;
+  a.download = `SmartMine-Sensors-${scenario}-${ts}.csv`;
   a.click();
   URL.revokeObjectURL(url);
 }

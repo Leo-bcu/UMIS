@@ -6,7 +6,7 @@ await rm('node_modules/.tmp/check-all-connect', { recursive: true, force: true }
 await mkdir('node_modules/.tmp/check-all-connect', { recursive: true });
 
 await esbuild.build({
-  entryPoints: ['src/data/fractureDataGenerator.ts', 'src/data/pipelineDataGenerator.ts', 'src/data/nuclearDataGenerator.ts', 'src/data/refineryDataGenerator.ts', 'src/data/undergroundDataGenerator.ts'],
+  entryPoints: ['src/data/fractureDataGenerator.ts'],
   bundle: true,
   format: 'esm',
   platform: 'node',
@@ -16,19 +16,9 @@ await esbuild.build({
 await writeFile('node_modules/.tmp/check-all-connect/package.json', '{"type":"module"}');
 
 const { generateFractureNetwork } = await import(pathToFileURL('node_modules/.tmp/check-all-connect/fractureDataGenerator.js'));
-const { generatePipelineNetwork } = await import(pathToFileURL('node_modules/.tmp/check-all-connect/pipelineDataGenerator.js'));
-const { generateNuclearNetwork } = await import(pathToFileURL('node_modules/.tmp/check-all-connect/nuclearDataGenerator.js'));
-const { generateRefineryNetwork } = await import(pathToFileURL('node_modules/.tmp/check-all-connect/refineryDataGenerator.js'));
-const { generateUndergroundNetwork } = await import(pathToFileURL('node_modules/.tmp/check-all-connect/undergroundDataGenerator.js'));
 
 const scenarios = [
   ['coal', () => generateFractureNetwork('coal')],
-  ['gold', () => generateFractureNetwork('gold')],
-  ['oil', () => generateFractureNetwork('oil')],
-  ['pipeline', () => generatePipelineNetwork()],
-  ['nuclear', () => generateNuclearNetwork()],
-  ['refinery', () => generateRefineryNetwork()],
-  ['underground', () => generateUndergroundNetwork()],
 ];
 
 for (const [sc, gen] of scenarios) {

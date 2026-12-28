@@ -7,7 +7,7 @@ describe('App dev test API source', () => {
     const fs = await import('node:fs/promises');
     const source = await fs.readFile(path.join(process.cwd(), 'src/App.tsx'), 'utf8');
 
-    assert.match(source, /__HIVE_TEST_API__/);
+    assert.match(source, /__SMART_MINE_TEST_API__/);
     assert.match(source, /data-testid="dev-state"/);
     assert.match(source, /data-selected-robot=/);
     assert.match(source, /data-selected-fracture=/);
@@ -22,6 +22,6 @@ describe('App dev test API source', () => {
     assert.match(source, /switchScenario/);
     assert.match(source, /setActiveTool/);
     assert.match(source, /getInteractiveTargets/);
-    assert.match(source, /__HIVE_DEV_VIEW__/);
+    assert.match(source, /__SMART_MINE_DEV_VIEW__/);
   });
 });

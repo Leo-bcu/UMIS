@@ -4,12 +4,6 @@ import { buildSceneDataset } from './sceneDataset';
 
 const scenarios = [
   ['fracture', 'coal'],
-  ['fracture', 'gold'],
-  ['fracture', 'oil'],
-  ['pipeline', 'pipeline'],
-  ['nuclear', 'nuclear'],
-  ['refinery', 'refinery'],
-  ['underground', 'underground'],
 ] as const;
 
 test('scene dataset keeps robot stats consistent with robot list', () => {
@@ -27,7 +21,7 @@ test('scene dataset keeps robot stats consistent with robot list', () => {
 });
 
 test('scene dataset keeps alert summary consistent with alerts list', () => {
-  const dataset = buildSceneDataset('fracture', 'gold');
+  const dataset = buildSceneDataset('fracture', 'coal');
 
   assert.equal(dataset.summary.alerts.total, dataset.alerts.length);
   assert.equal(
@@ -39,19 +33,11 @@ test('scene dataset keeps alert summary consistent with alerts list', () => {
 });
 
 test('scene dataset scene stats and robots stay aligned across scenario consumers', () => {
-  const dataset = buildSceneDataset('fracture', 'oil');
+  const dataset = buildSceneDataset('fracture', 'coal');
 
   assert.equal(dataset.summary.scene.totalNodes > 0, true);
   assert.equal(dataset.summary.robotFleet.total, dataset.robots.length);
   assert.equal(dataset.summary.scene.onlineSensors, dataset.summary.scene.totalNodes);
-});
-
-test('scene dataset keeps underground scenario vocabulary and valid depth-driven summaries', () => {
-  const dataset = buildSceneDataset('underground', 'underground');
-
-  assert.equal(dataset.summary.scene.overThreshold >= 0, true);
-  assert.equal(dataset.robots.every((robot) => robot.depth >= 0), true);
-  assert.equal(dataset.summary.alerts.unacknowledged <= dataset.alerts.length, true);
 });
 
 test('scene dataset data confidence is derived from node evidence instead of a fixed display value', () => {

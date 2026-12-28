@@ -1,6 +1,6 @@
 import { chromium } from 'playwright';
 
-const BASE_URL = process.env.HIVE_UI_BASE_URL || 'http://127.0.0.1:5174/';
+const BASE_URL = process.env.SMART_MINE_UI_BASE_URL || 'http://127.0.0.1:5174/';
 
 function assert(condition, message, failures) {
   if (!condition) failures.push(message);
@@ -75,7 +75,7 @@ async function readDevState(page) {
 
 async function readStoreSnapshot(page) {
   return await page.evaluate(() => {
-    const state = window.__HIVE_STORE__?.getState();
+    const state = window.__SMART_MINE_STORE__?.getState();
     if (!state) return null;
     return {
       locale: state.locale,
@@ -120,7 +120,7 @@ async function try3DTargets(page, scenario, getCandidates, isPass) {
   const attempts = [];
   for (let i = 0; i < 8; i += 1) {
     await loadDevScenario(page, scenario);
-    const targets = await page.evaluate(async () => window.__HIVE_TEST_API__.getInteractiveTargets());
+    const targets = await page.evaluate(async () => window.__SMART_MINE_TEST_API__.getInteractiveTargets());
     const candidates = getCandidates(targets).slice(0, 8);
     const target = candidates.find((candidate) => !attempts.some((attempt) => attempt.id === candidate.id));
     if (!target) break;
@@ -132,7 +132,7 @@ async function try3DTargets(page, scenario, getCandidates, isPass) {
 }
 
 async function run3DSelectionChecks(page, failures, notes) {
-  const scenarios = ['gold', 'pipeline', 'nuclear', 'refinery', 'coal', 'oil', 'underground'];
+  const scenarios = ['coal'];
 
   for (const scenario of scenarios) {
     const robotResult = await try3DTargets(
@@ -179,7 +179,7 @@ async function run3DSelectionChecks(page, failures, notes) {
       (targets) => chooseTargets(
         targets.fracturePaths,
         [...targets.robots, ...targets.fractureNodes],
-        scenario === 'underground' ? 0 : 48,
+        48,
       ),
       (target, state) => (
         Boolean(state.selectedFracture) || Boolean(state.selectedRobot)
@@ -206,11 +206,11 @@ async function run3DSelectionChecks(page, failures, notes) {
 }
 
 async function runOverlapPickerCheck(page, failures, notes) {
-  const scenarios = ['oil', 'underground', 'pipeline', 'nuclear', 'gold', 'coal', 'refinery'];
+  const scenarios = ['coal'];
 
   for (const scenario of scenarios) {
     await loadDevScenario(page, scenario);
-    const overlap = await page.evaluate(async () => window.__HIVE_TEST_API__.getOverlappingTargets?.() ?? null);
+    const overlap = await page.evaluate(async () => window.__SMART_MINE_TEST_API__.getOverlappingTargets?.() ?? null);
     if (!overlap?.screen?.visible) continue;
 
     await page.mouse.click(overlap.screen.x, overlap.screen.y);
@@ -247,103 +247,7 @@ const scenarioExpectations = [
     dataSource: 'fracture',
     threshold: 1.5,
     mustContain: ['煤矿瓦斯', 'CH₄', '瓦斯报警红线', '巷道'],
-    mustNotContain: ['剂量率控制阈值', '壁厚损失阈值', '渗透率预警阈值', 'Reactor Piping'],
-  },
-  {
-    key: 'gold',
-    locale: 'zh-CN',
-    dataSource: 'fracture',
-    threshold: 15,
-    mustContain: ['金矿', '微震', '微震报警阈值', '应力'],
-    mustNotContain: ['瓦斯报警红线', '剂量率控制阈值', '壁厚损失阈值', '地下暗流'],
-    quickMustContain: ['裂缝概览', '微震分析', '应力集中'],
-    quickMustNotContain: ['CH4巡检', '巷道概览'],
-  },
-  {
-    key: 'oil',
-    locale: 'zh-CN',
-    dataSource: 'fracture',
-    threshold: 30,
-    mustContain: ['油气储层', '孔隙压力', '孔隙压力阈值', '渗透率'],
-    mustNotContain: ['瓦斯报警红线', '剂量率控制阈值', '壁厚损失阈值', '地下暗流'],
-    quickMustContain: ['储层概览', '孔压分析', '渗透率评估'],
-    quickMustNotContain: ['CH4巡检', '巷道概览'],
-  },
-  {
-    key: 'pipeline',
-    locale: 'zh-CN',
-    dataSource: 'pipeline',
-    threshold: 20,
-    mustContain: ['小口径管道', '管线巡检AI助手', '管段'],
-    mustNotContain: ['剂量率控制阈值', '北部裂缝带', '瓦斯报警红线', '岩层围岩'],
-  },
-  {
-    key: 'nuclear',
-    locale: 'zh-CN',
-    dataSource: 'nuclear',
-    threshold: 25,
-    mustContain: ['核反应堆', '剂量率', '冷却剂温度', '安全壳'],
-    mustNotContain: ['裂缝带', '渗透率预警阈值', '瓦斯报警红线', '岩层围岩'],
-  },
-  {
-    key: 'refinery',
-    locale: 'zh-CN',
-    dataSource: 'refinery',
-    threshold: 50,
-    mustContain: ['化工密闭空间', 'H₂S', '可燃气体', '密闭空间'],
-    mustNotContain: ['剂量率控制阈值', '瓦斯报警红线', '北部裂缝带', '地下暗流'],
-  },
-  {
-    key: 'underground',
-    locale: 'zh-CN',
-    dataSource: 'underground',
-    threshold: 5000,
-    mustContain: ['地下暗流', '渗透率', '水压'],
-    mustNotContain: ['北部裂缝带', '瓦斯报警红线', '岩溶围岩'],
-  },
-  {
-    key: 'gold',
-    locale: 'en-US',
-    dataSource: 'fracture',
-    threshold: 15,
-    mustContain: ['Gold Mine Safety AI', 'Microseismic Risk Zones', 'Stress'],
-    mustNotContain: ['CH4 Alarm Threshold', 'Dose-Rate Control Threshold', 'Wall-Loss Threshold', '地下暗流'],
-    quickMustContain: ['Fracture Overview', 'Microseismic Review', 'Stress Concentration'],
-    quickMustNotContain: ['Roadway Overview', 'CH4 Review', 'CO Review'],
-  },
-  {
-    key: 'oil',
-    locale: 'en-US',
-    dataSource: 'fracture',
-    threshold: 30,
-    mustContain: ['Reservoir Analysis AI', 'Pore Pressure Risk Zones', 'Permeability'],
-    mustNotContain: ['CH4 Alarm Threshold', 'Dose-Rate Control Threshold', 'Wall-Loss Threshold', '地下暗流'],
-    quickMustContain: ['Reservoir Overview', 'Pore-Pressure Review', 'Permeability Review'],
-    quickMustNotContain: ['Roadway Overview', 'CH4 Review', 'CO Review'],
-  },
-  {
-    key: 'pipeline',
-    locale: 'en-US',
-    dataSource: 'pipeline',
-    threshold: 20,
-    mustContain: ['Small-Bore Pipe', 'Pipeline Inspection AI', 'Pipe Segment Details'],
-    mustNotContain: ['Roof displacement', 'CH4 Alarm Threshold', 'Dose-Rate Control Threshold', '北部裂缝带'],
-  },
-  {
-    key: 'nuclear',
-    locale: 'en-US',
-    dataSource: 'nuclear',
-    threshold: 25,
-    mustContain: ['Reactor', 'Coolant Temperature', 'Containment Building'],
-    mustNotContain: ['Rock Mass', 'Permeability Warning Threshold', 'Wall-Loss Threshold', '北部裂缝带'],
-  },
-  {
-    key: 'underground',
-    locale: 'en-US',
-    dataSource: 'underground',
-    threshold: 5000,
-    mustContain: ['Underground Channel', 'Aquifer Background'],
-    mustNotContain: ['Fracture Zone', 'CH4 Alarm Threshold', 'Karst Surrounding Rock', '北部裂缝带'],
+    mustNotContain: [],
   },
 ];
 
@@ -361,7 +265,7 @@ async function run() {
   assert(body.includes('传感器趋势'), '默认中文控制台缺少传感器趋势模块', failures);
 
   await page.evaluate(() => {
-    const store = window.__HIVE_STORE__;
+    const store = window.__SMART_MINE_STORE__;
     store?.getState().setLocale('en-US');
   });
   await page.waitForTimeout(1200);
@@ -376,7 +280,7 @@ async function run() {
 
   for (const scenario of scenarioExpectations) {
     await page.evaluate((config) => {
-      const store = window.__HIVE_STORE__;
+      const store = window.__SMART_MINE_STORE__;
       const state = store?.getState();
       if (!state) return;
       state.setLocale(config.locale);
@@ -413,7 +317,7 @@ async function run() {
   await runOverlapPickerCheck(page, failures, notes);
 
   await page.evaluate(() => {
-    const store = window.__HIVE_STORE__;
+    const store = window.__SMART_MINE_STORE__;
     store?.getState().setActiveTool('profile');
   });
   await page.waitForTimeout(600);
@@ -430,7 +334,7 @@ async function run() {
   );
 
   await page.evaluate(() => {
-    const store = window.__HIVE_STORE__;
+    const store = window.__SMART_MINE_STORE__;
     store?.getState().setActiveTool('distance');
   });
   await page.waitForTimeout(400);

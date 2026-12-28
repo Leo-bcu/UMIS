@@ -4,8 +4,8 @@ import { t, tf } from './i18nCatalog';
 
 describe('i18nCatalog', () => {
   it('returns Chinese and English labels', () => {
-    assert.equal(t('app.title', 'zh-CN'), '群智数字孪生主控舱');
-    assert.equal(t('app.title', 'en-US'), 'HIVE Swarm Intelligence Control Cabin');
+    assert.equal(t('app.title', 'zh-CN'), '智慧矿山安全监测系统');
+    assert.equal(t('app.title', 'en-US'), 'Smart Mine Safety Monitoring System');
     assert.equal(t('control.console', 'en-US'), 'Console');
     assert.equal(t('status.system', 'en-US'), 'System Status');
     assert.equal(t('mission.snapshot', 'en-US'), 'Mission Delivery');

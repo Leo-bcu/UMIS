@@ -29,21 +29,9 @@ export function ChatPanel() {
   const aiTitle = useMemo(() => {
     if (locale === 'en-US') {
       if (scenario === 'coal') return 'Coal Mine Gas Inspection AI';
-      if (scenario === 'pipeline') return 'Pipeline Inspection AI';
-      if (scenario === 'nuclear') return 'Reactor Maintenance AI';
-      if (scenario === 'refinery') return 'Chemical Confined-Space AI';
-      if (scenario === 'gold') return 'Gold Mine Safety AI';
-      if (scenario === 'oil') return 'Reservoir Analysis AI';
-      if (scenario === 'underground') return 'Underground Flow Detection AI';
       return 'Inspection AI';
     }
     if (scenario === 'coal') return '煤矿巡检AI助手';
-    if (scenario === 'pipeline') return '管线巡检AI助手';
-    if (scenario === 'nuclear') return '核反应堆检修AI助手';
-    if (scenario === 'refinery') return '化工密闭空间AI助手';
-    if (scenario === 'gold') return '金矿安全AI助手';
-    if (scenario === 'oil') return '油气储层AI助手';
-    if (scenario === 'underground') return '地下暗流探测AI助手';
     return '巡检AI助手';
   }, [locale, scenario]);
 
@@ -76,6 +64,12 @@ export function ChatPanel() {
 
     try {
       const state = useSceneStore.getState();
+      // 兜底确保裂缝网络已加载，避免首次对话出现“尚未加载数据”误报
+      let fractures = state.fractures;
+      if (fractures.length === 0) {
+        fractures = await fetchFractures(state.scenario);
+        useSceneStore.getState().setFractures(fractures);
+      }
       const response = await streamChat(
         coreMessages,
         (delta) => {
@@ -84,7 +78,7 @@ export function ChatPanel() {
         },
         undefined,
         {
-          fractures: state.fractures,
+          fractures,
           scenario: state.scenario,
           gasThreshold: state.gasThreshold,
         }

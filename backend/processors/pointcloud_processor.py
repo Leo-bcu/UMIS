@@ -408,7 +408,7 @@ class PointCloudProcessor:
 
         参数：
             points: 原始点云 (N, 3)
-            scenario: 场景类型 "coal" | "gold" | "oil"
+            scenario: 场景类型 "coal"
             voxel_size: 体素大小
             poisson_depth: Poisson 重建深度
 

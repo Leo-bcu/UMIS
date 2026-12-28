@@ -4,6 +4,7 @@ import { Scene3DCanvas } from './components/scene/Scene3DCanvas';
 import { ChatPanel } from './components/chat/ChatPanel';
 import { WatermarkOverlay } from './components/scene/WatermarkOverlay';
 import { OnboardingTour } from './components/onboarding/OnboardingTour';
+import { StartupSplash } from './components/layout/StartupSplash';
 import { useSceneStore } from './store/useSceneStore';
 import { t } from './domain/i18nCatalog';
 import { getSceneSemantics } from './lib/sceneSemantics';
@@ -28,17 +29,17 @@ function normalizeDevScenario(scenario: string | null): ScenarioType | null {
   if (!scenario) return null;
   if (scenario === 'fracture') return 'coal';
 
-  const validScenarios: ScenarioType[] = ['coal', 'gold', 'oil', 'pipeline', 'nuclear', 'refinery', 'underground'];
+  const validScenarios: ScenarioType[] = ['coal'];
   return validScenarios.includes(scenario as ScenarioType) ? scenario as ScenarioType : null;
 }
 
 function installDevTestApi() {
   const win = window as Window & {
-    __HIVE_STORE__?: typeof useSceneStore;
-    __HIVE_DEV_VIEW__?: {
+    __SMART_MINE_STORE__?: typeof useSceneStore;
+    __SMART_MINE_DEV_VIEW__?: {
       projectPoint: (point: [number, number, number]) => DevProjectionPoint;
     };
-    __HIVE_TEST_API__?: {
+    __SMART_MINE_TEST_API__?: {
       setLocale: (locale: 'zh-CN' | 'en-US') => void;
       switchScenario: (scenario: ScenarioType) => void;
       selectRobotById: (id: string) => Promise<boolean>;
@@ -58,24 +59,14 @@ function installDevTestApi() {
       } | null>;
     };
   };
-  win.__HIVE_STORE__ = useSceneStore;
-  win.__HIVE_TEST_API__ = {
+  win.__SMART_MINE_STORE__ = useSceneStore;
+  win.__SMART_MINE_TEST_API__ = {
     setLocale: (locale) => {
       useSceneStore.getState().setLocale(locale);
     },
     switchScenario: (scenario) => {
       const state = useSceneStore.getState();
-      state.setDataSource(
-        scenario === 'pipeline'
-          ? 'pipeline'
-          : scenario === 'nuclear'
-            ? 'nuclear'
-            : scenario === 'refinery'
-              ? 'refinery'
-              : scenario === 'underground'
-                ? 'underground'
-                : 'fracture',
-      );
+      state.setDataSource('fracture');
       state.setScenario(scenario);
       state.setGasThreshold(getSceneSemantics(scenario).threshold.defaultValue);
     },
@@ -102,7 +93,7 @@ function installDevTestApi() {
     getInteractiveTargets: async () => {
       const { buildSceneDataset } = await import('./domain/sceneDataset');
       const state = useSceneStore.getState();
-      const view = win.__HIVE_DEV_VIEW__;
+      const view = win.__SMART_MINE_DEV_VIEW__;
       const dataset = buildSceneDataset(state.dataSource, state.scenario);
       const beacon = document.querySelector('[data-testid="dev-interactions"]');
 
@@ -160,7 +151,7 @@ function installDevTestApi() {
       return { robots, fractureNodes, fracturePaths };
     },
     getOverlappingTargets: async () => {
-      const targets = await win.__HIVE_TEST_API__?.getInteractiveTargets();
+      const targets = await win.__SMART_MINE_TEST_API__?.getInteractiveTargets();
       if (!targets) return null;
       const spatialTargets = [...targets.fractureNodes, ...targets.fracturePaths];
       let best: {
@@ -278,14 +269,14 @@ function DevUrlBootstrap() {
     const fractureId = params.get('dev-fracture');
 
     const api = (window as Window & {
-      __HIVE_TEST_API__?: {
+      __SMART_MINE_TEST_API__?: {
         setLocale: (locale: 'zh-CN' | 'en-US') => void;
         switchScenario: (scenario: ScenarioType) => void;
         selectRobotById: (id: string) => Promise<boolean>;
         selectFractureById: (id: string) => Promise<boolean>;
         setActiveTool: (tool: 'none' | 'profile' | 'area' | 'text' | 'distance') => void;
       };
-    }).__HIVE_TEST_API__;
+    }).__SMART_MINE_TEST_API__;
 
     if (!api) return;
 
@@ -324,7 +315,7 @@ export default function App() {
 
   return (
     <>
-      <MobileWarning />
+      <StartupSplash />
       {TEST_HOOKS && <DevUrlBootstrap />}
       {TEST_HOOKS && <DevStateBeacon />}
       {TEST_HOOKS && <DevInteractionBeacon />}
