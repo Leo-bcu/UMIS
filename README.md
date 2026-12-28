@@ -12,7 +12,7 @@
 [![Open3D](https://img.shields.io/badge/Open3D-0.18-00A4EF?style=flat-square)](https://www.open3d.org/)
 [![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](./LICENSE)
 
-[面向场景](#-面向场景) · [核心技术与架构](#-核心技术与架构) · [核心特色](#-核心特色) · [实现成果](#-实现成果) · [快速开始](#-快速开始) · [项目结构](#-项目结构) · [工程规范与文档](#-工程规范与文档)
+[面向场景](#-面向场景) · [核心特色](#-核心特色) · [实现成果](#-实现成果) · [核心技术与架构](#-核心技术与架构) · [快速开始](#-快速开始) · [项目结构](#-项目结构) · [工程规范与文档](#-工程规范与文档)
 
 </div>
 
@@ -30,60 +30,6 @@
 - **工程交付衔接困难**：测绘、三维建模与安监汇报需要直接导出符合行业标准的点云、网格、表格与 PDF 报告，而非停留在网页截图层面。
 
 **矿安智盾**正是围绕上述痛点打造的深蓝指挥舱风格三维数字孪生平台，为矿山工程与安全团队提供从**三维感知 → 法规研判 → 人工复核 → 工业交付**的完整安全检测指挥闭环。
-
----
-
-## 🛠 核心技术与架构
-
-系统采用**前后端解耦、数据源可平滑切换（Mock / Live）**的现代全栈架构，前端统一承载三维渲染、点云浏览、法规检索与多端交互，后端按需提供点云处理与视觉目标检测推理能力。
-
-```mermaid
-flowchart LR
-    subgraph Client["前端指挥舱 (React 18 + TypeScript + Vite)"]
-        UI["深蓝 HUD / 多角色工作台 / 移动端布局"]
-        State["Zustand 状态管理 + Zod 校验 + sceneDataset 单一真源"]
-        Engine3D["Three.js + R3F + Drei + Potree 1.8 + GLSL 热力"]
-        RegKB["私有矿山安全条例知识库 (397 条 / 36 类风险)"]
-        VisMap["11 类视觉目标风险映射 + 五级可信边界审计"]
-        Export["标准化导出中心 (PDF / LAS 1.4 / OBJ+MTL / CSV)"]
-        API["src/api 统一数据层 (Mock / Live)"]
-    end
-
-    subgraph Backend["可选后端服务 (Python)"]
-        FastAPI["FastAPI 数据与点云服务 (:8000)"]
-        Open3D["Open3D / NumPy / SciPy / scikit-learn"]
-        YOLO["YOLOv8 Mine.pt 视觉推理服务 (:8010)"]
-    end
-
-    LLM["多模型 LLM 接口 (DeepSeek / OpenAI / 通义千问 / 自定义)"]
-
-    UI --> State
-    UI --> Engine3D
-    UI --> Export
-    State --> API
-    State --> RegKB
-    State --> VisMap
-    API -->|VITE_API_MODE=live| FastAPI
-    FastAPI --> Open3D
-    API -->|VITE_MINE_API_BASE_URL| YOLO
-    API --> LLM
-    LLM <-->|工具调用检索条款| RegKB
-```
-
-| 层级 | 核心技术与版本 | 主要用途 |
-| :--- | :--- | :--- |
-| **前端框架** | React `18.3` · TypeScript `5.6` · Vite `5.4` | 组件化 UI、类型安全保障与工程化构建 |
-| **三维渲染** | Three.js `0.184` · React Three Fiber `8.17` · Drei `9.114` | 3D 巷道/裂缝场景、相机漫游、交互拾取与光照渲染 |
-| **点云引擎** | Potree `1.8`（八叉树 LOD） | 大规模激光点云流式加载与多级细节浏览 |
-| **热力图与噪声** | 自定义 GLSL Shader · `simplex-noise` | CH₄ 等空间浓度场插值可视化（遵循 Turbo 色彩标准）与地质纹理 |
-| **智能分析与知识库** | 多模型 LLM 接入 · 工具调用 · 本地条例检索引擎 | 快捷巡检、自然语言查规、条款/页码级溯源与防幻觉策略约束 |
-| **UI 与样式** | Radix UI · Tailwind CSS `3.4` · Lucide React | 无障碍基础组件、深蓝指挥舱主题、桌面与移动端双适配 |
-| **状态与校验** | Zustand `5.0` · Zod `4.4` | 全局状态管理、单一真源数据派生与运行时契约校验 |
-| **文档与导出** | jsPDF `4.2` · `react-markdown` · `remark-gfm` | PDF 报告生成、AI 结构化卡片渲染及 LAS/OBJ/CSV 工业导出 |
-| **后端服务（可选）** | FastAPI `0.115` · Uvicorn `0.30` · Pydantic `2.9` | REST API 数据服务、静态资源托管与接口校验 |
-| **点云处理（可选）** | Open3D `0.18` · NumPy `1.26` · SciPy `1.13` · scikit-learn `1.5` · laspy `2.5` | 点云去噪、法线估计、ICP 配准、Poisson 重建与 RANSAC 裂缝提取 |
-| **视觉推理（可选）** | Ultralytics `8.3`（YOLOv8）· OpenCV `4.10` | 井下监控画面 11 类目标检测推理（`Mine.pt`）、结果缓存与模型预热 |
-| **通信协议** | HTTP REST（默认 Mock，可切 Live）· WebSocket（预留） | 态势数据拉取、视觉推理调用与后续实时推送扩展 |
 
 ---
 
@@ -168,6 +114,60 @@ flowchart LR
 - **FastAPI 数据服务**：实现与 [API_CONTRACT.md](./API_CONTRACT.md) 一致的全部 REST 接口，支持从 Mock 平滑切换至 Live 模式。
 - **Open3D 点云管线**：提供点云去噪、法线估计、ICP 配准、Poisson 重建、RANSAC 裂缝提取与 SLAM 适配处理。
 - **独立监控目标检测服务**：基于 `ultralytics`（YOLOv8）与 `Mine.pt` 权重，支持单图/批量推理、结果缓存与模型预热。
+
+---
+
+## 🛠 核心技术与架构
+
+系统采用**前后端解耦、数据源可平滑切换（Mock / Live）**的现代全栈架构，前端统一承载三维渲染、点云浏览、法规检索与多端交互，后端按需提供点云处理与视觉目标检测推理能力。
+
+```mermaid
+flowchart LR
+    subgraph Client["前端指挥舱 (React 18 + TypeScript + Vite)"]
+        UI["深蓝 HUD / 多角色工作台 / 移动端布局"]
+        State["Zustand 状态管理 + Zod 校验 + sceneDataset 单一真源"]
+        Engine3D["Three.js + R3F + Drei + Potree 1.8 + GLSL 热力"]
+        RegKB["私有矿山安全条例知识库 (397 条 / 36 类风险)"]
+        VisMap["11 类视觉目标风险映射 + 五级可信边界审计"]
+        Export["标准化导出中心 (PDF / LAS 1.4 / OBJ+MTL / CSV)"]
+        API["src/api 统一数据层 (Mock / Live)"]
+    end
+
+    subgraph Backend["可选后端服务 (Python)"]
+        FastAPI["FastAPI 数据与点云服务 (:8000)"]
+        Open3D["Open3D / NumPy / SciPy / scikit-learn"]
+        YOLO["YOLOv8 Mine.pt 视觉推理服务 (:8010)"]
+    end
+
+    LLM["多模型 LLM 接口 (DeepSeek / OpenAI / 通义千问 / 自定义)"]
+
+    UI --> State
+    UI --> Engine3D
+    UI --> Export
+    State --> API
+    State --> RegKB
+    State --> VisMap
+    API -->|VITE_API_MODE=live| FastAPI
+    FastAPI --> Open3D
+    API -->|VITE_MINE_API_BASE_URL| YOLO
+    API --> LLM
+    LLM <-->|工具调用检索条款| RegKB
+```
+
+| 层级 | 核心技术与版本 | 主要用途 |
+| :--- | :--- | :--- |
+| **前端框架** | React `18.3` · TypeScript `5.6` · Vite `5.4` | 组件化 UI、类型安全保障与工程化构建 |
+| **三维渲染** | Three.js `0.184` · React Three Fiber `8.17` · Drei `9.114` | 3D 巷道/裂缝场景、相机漫游、交互拾取与光照渲染 |
+| **点云引擎** | Potree `1.8`（八叉树 LOD） | 大规模激光点云流式加载与多级细节浏览 |
+| **热力图与噪声** | 自定义 GLSL Shader · `simplex-noise` | CH₄ 等空间浓度场插值可视化（遵循 Turbo 色彩标准）与地质纹理 |
+| **智能分析与知识库** | 多模型 LLM 接入 · 工具调用 · 本地条例检索引擎 | 快捷巡检、自然语言查规、条款/页码级溯源与防幻觉策略约束 |
+| **UI 与样式** | Radix UI · Tailwind CSS `3.4` · Lucide React | 无障碍基础组件、深蓝指挥舱主题、桌面与移动端双适配 |
+| **状态与校验** | Zustand `5.0` · Zod `4.4` | 全局状态管理、单一真源数据派生与运行时契约校验 |
+| **文档与导出** | jsPDF `4.2` · `react-markdown` · `remark-gfm` | PDF 报告生成、AI 结构化卡片渲染及 LAS/OBJ/CSV 工业导出 |
+| **后端服务（可选）** | FastAPI `0.115` · Uvicorn `0.30` · Pydantic `2.9` | REST API 数据服务、静态资源托管与接口校验 |
+| **点云处理（可选）** | Open3D `0.18` · NumPy `1.26` · SciPy `1.13` · scikit-learn `1.5` · laspy `2.5` | 点云去噪、法线估计、ICP 配准、Poisson 重建与 RANSAC 裂缝提取 |
+| **视觉推理（可选）** | Ultralytics `8.3`（YOLOv8）· OpenCV `4.10` | 井下监控画面 11 类目标检测推理（`Mine.pt`）、结果缓存与模型预热 |
+| **通信协议** | HTTP REST（默认 Mock，可切 Live）· WebSocket（预留） | 态势数据拉取、视觉推理调用与后续实时推送扩展 |
 
 ---
 
